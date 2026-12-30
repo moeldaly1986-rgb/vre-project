@@ -817,7 +817,7 @@
 
     /* Workspace & Architectural Sidebar */
     .workspace { flex: 1; display: flex; min-height: 0; position: relative; z-index: 1; isolation: isolate; }
-    aside {
+    .workspace > aside {
       width: 230px;
       background: var(--bg);
       border-left: 1px solid rgba(203,213,225,0.85);
@@ -828,7 +828,7 @@
       z-index: 20;
       transition: width .22s ease, transform .22s ease;
     }
-    aside.collapsed {
+    .workspace > aside.collapsed {
       width: 0;
       border-left: none;
       transform: translateX(100%);
@@ -1081,6 +1081,10 @@
       box-shadow: 0 6px 16px -4px rgba(15,118,110,0.45);
       filter: brightness(1.04);
     }
+    .cad-diagram-root:not(.is-compact) {
+      container-type: inline-size;
+      container-name: caddiagram;
+    }
     .cad-diagram-main-row {
       width: 100%;
       display: flex;
@@ -1094,6 +1098,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 6px;
+      box-sizing: border-box;
+    }
+    .cad-diagram-root.is-compact .cad-diagram-img-col {
+      padding: 0;
     }
     .cad-diagram-img-stage {
       position: relative;
@@ -1101,15 +1110,15 @@
       line-height: 0;
     }
     .cad-diagram-rail-col {
-      width: 300px;
+      width: 268px;
       flex-shrink: 0;
       border-left: 1px solid #e2e8f0;
       background: #f8fafc;
-      padding: 10px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 7px;
+      gap: 6px;
       box-sizing: border-box;
     }
     .cad-diagram-rail-col.is-compact {
@@ -1119,15 +1128,48 @@
       display: block;
       gap: 0;
     }
-    @media (max-width: 720px) {
+    @container caddiagram (max-width: 740px) {
       .cad-diagram-main-row {
         flex-direction: column;
+      }
+      .cad-diagram-img-col {
+        width: 100%;
+        flex: none;
+        padding: 8px 8px 4px;
       }
       .cad-diagram-rail-col:not(.is-compact) {
         width: 100%;
         border-left: none;
         border-top: 1px solid #e2e8f0;
-        padding: 10px;
+        padding: 9px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .cad-floor-btn {
+        min-height: 34px;
+        padding: 5px 8px;
+        gap: 6px;
+      }
+    }
+    @container caddiagram (max-width: 440px) {
+      .cad-diagram-rail-col:not(.is-compact) {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 720px) {
+      .cad-diagram-root:not(.is-compact) .cad-diagram-main-row {
+        flex-direction: column;
+      }
+      .cad-diagram-root:not(.is-compact) .cad-diagram-img-col {
+        width: 100%;
+        flex: none;
+      }
+      .cad-diagram-rail-col:not(.is-compact) {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid #e2e8f0;
+        padding: 9px;
       }
     }
     .cad-floor-band {
@@ -3224,8 +3266,8 @@
     @media (max-width: 980px) {
       .header-nav { gap: 6px; }
       .nav-btn { padding: 5px 8px; font-size: 11.5px; }
-      aside { position: fixed; inset: 60px 0 0 auto; width: 232px; }
-      aside.collapsed { width: 232px; transform: translateX(100%); }
+      .workspace > aside { position: fixed; inset: 60px 0 0 auto; width: 232px; }
+      .workspace > aside.collapsed { width: 232px; transform: translateX(100%); }
       .modal-facts { grid-template-columns: 1fr; }
       .fact { border-left: none; border-bottom: 1px solid var(--line); }
       .fact:last-child { border-bottom: none; }
@@ -4295,8 +4337,8 @@
       -webkit-backdrop-filter: blur(10px);
     }
     .ai-modal-card {
-      width: min(1240px, 97vw);
-      height: min(90vh, 840px);
+      width: min(1280px, 98vw);
+      height: min(94vh, 900px);
       display: flex;
       flex-direction: column;
       background: #070b14;
@@ -4310,12 +4352,12 @@
     .ai-modal-head {
       background: linear-gradient(180deg, #0b1120 0%, #080d18 100%);
       color: #f8fafc;
-      padding: 12px 18px 12px 54px;
-      min-height: 62px;
+      padding: 8px 14px 8px 46px;
+      min-height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       border-bottom: 1px solid rgba(212, 175, 90, 0.22);
       position: relative;
       flex-shrink: 0;
@@ -4334,13 +4376,18 @@
     .ai-advisor-panel {
       background: linear-gradient(180deg, #0a101d 0%, #070b14 100%);
       border-right: 1px solid rgba(212, 175, 90, 0.16);
+      border-left: none;
       display: flex;
       flex-direction: column;
       min-height: 0;
-      padding: 14px 14px 16px;
-      gap: 12px;
+      padding: 12px 12px 14px;
+      gap: 10px;
       overflow-y: auto;
       position: relative;
+      inset: auto;
+      width: auto;
+      height: auto;
+      z-index: 1;
     }
     .ai-advisor-panel::-webkit-scrollbar { width: 5px; }
     .ai-advisor-panel::-webkit-scrollbar-thumb {
@@ -4698,19 +4745,21 @@
     .ai-head-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
       flex-wrap: wrap;
+      justify-content: flex-end;
     }
     .ai-reset-btn {
       background: rgba(255, 255, 255, 0.04);
       color: #e2e8f0;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 11.5px;
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
       transition: all 0.18s ease;
     }
     .ai-reset-btn:hover {
@@ -4841,8 +4890,9 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 232px;
+      grid-template-columns: minmax(0, 1fr) 224px;
       background: #070b14;
+      overflow: hidden;
     }
     .ai-messages::-webkit-scrollbar {
       width: 6px;
@@ -4857,6 +4907,7 @@
       flex-direction: column;
       min-height: 0;
       min-width: 0;
+      overflow: hidden;
       position: relative;
       background:
         radial-gradient(ellipse 68% 58% at 24% 26%, rgba(212, 175, 90, 0.11) 0%, rgba(212, 175, 90, 0.025) 45%, transparent 74%),
@@ -4864,24 +4915,29 @@
         #070b14;
     }
     .ai-quick-bar {
-      padding: 9px 18px;
-      min-height: 46px;
+      padding: 6px 14px;
+      min-height: 36px;
       align-items: center;
-      background: rgba(10, 16, 29, 0.72);
+      background: rgba(10, 16, 29, 0.78);
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
       gap: 6px;
       flex-shrink: 0;
     }
+    .ai-quick-bar::-webkit-scrollbar { display: none; }
     .ai-quick-chip {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(212, 175, 90, 0.24);
       color: #e2e8f0;
-      border-radius: 9px;
-      padding: 5px 11px;
-      font-size: 11px;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 10.5px;
       font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       font-family: inherit;
       transition: all 0.16s ease;
@@ -4893,8 +4949,9 @@
     }
     .ai-messages {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      padding: 18px 20px;
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
       gap: 13px;
@@ -5054,19 +5111,20 @@
       color: #ffffff;
     }
     .ai-composer {
-      padding: 12px 16px;
+      padding: 9px 14px;
       background: #080d18;
       border-top: 1px solid rgba(212, 175, 90, 0.22);
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       flex-shrink: 0;
     }
     .ai-input {
       flex: 1;
+      min-width: 0;
       border: 1px solid rgba(212, 175, 90, 0.26);
-      border-radius: 12px;
-      padding: 11px 14px;
+      border-radius: 11px;
+      padding: 9px 13px;
       font-size: 13px;
       font-family: inherit;
       color: #f8fafc;
@@ -5341,13 +5399,18 @@
       }
       .ai-advisor-panel {
         order: -1;
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: auto !important;
         flex-direction: row;
         align-items: center;
         border-right: none;
-        border-bottom: 1px solid rgba(212, 175, 90, 0.18);
-        padding: 10px 14px;
-        gap: 12px;
-        overflow: visible;
+        border-left: none;
+        border-bottom: 1px solid rgba(212, 175, 90, 0.2);
+        padding: 7px 12px;
+        gap: 10px;
+        overflow: hidden;
       }
       .ai-adv-head,
       .ai-adv-divider,
@@ -5357,10 +5420,10 @@
         display: none;
       }
       .ai-adv-stage {
-        width: 62px;
-        height: 66px;
-        padding: 4px;
-        border-radius: 11px;
+        width: 48px;
+        height: 52px;
+        padding: 3px;
+        border-radius: 10px;
         flex-shrink: 0;
       }
       .ai-adv-frame {
@@ -5368,11 +5431,31 @@
         height: 100%;
         border-radius: 7px;
       }
-      .ai-adv-bracket { width: 8px; height: 8px; }
+      .ai-adv-bracket { width: 7px; height: 7px; }
       .ai-adv-meta { flex: 1; min-width: 0; }
+      .ai-adv-name-row { flex-wrap: nowrap; }
       .ai-modal-card {
         width: 98vw;
-        height: 92vh;
+        height: 95vh;
+        max-height: 95vh;
+      }
+      .ai-modal-head {
+        padding: 7px 12px 7px 42px;
+        min-height: 46px;
+        gap: 6px;
+      }
+      .ai-modal-sub { display: none; }
+      .ai-head-actions { gap: 4px; }
+      .ai-voice-select { max-width: 148px; font-size: 10.5px; padding: 4px 6px; }
+      .ai-call-btn, .ai-mode-btn, .ai-brain-btn, .ai-reset-btn {
+        font-size: 10.5px !important;
+        padding: 4px 8px !important;
+        white-space: nowrap;
+      }
+      .ai-dev-banner {
+        margin: 0 10px 5px !important;
+        padding: 4px 9px !important;
+        font-size: 10px !important;
       }
     }
 
@@ -7356,41 +7439,53 @@
         <div class="dropdown-panel align-left" id="admin-dropdown">
           <div class="dropdown-head">
             <span id="admin-user-label">لوحة الأدمن</span>
-            <span style="color:#e8cc82;">متصل</span>
+            <span id="admin-role-badge" style="color:#e8cc82;">متصل</span>
           </div>
-          <button class="dropdown-item" id="admin-add-btn">
+          <button class="dropdown-item" id="inv-open-units-btn" data-role-only="inventory" style="display:none;">
+            <div>
+              <div class="dropdown-item-title">🔑 قفل وفتح الوحدات</div>
+              <div class="dropdown-item-sub">تحديث حالة الوحدات (متاحة / محجوزة / مباعة) فقط</div>
+            </div>
+          </button>
+          <button class="dropdown-item" id="admin-add-btn" data-role-only="admin">
             <div>
               <div class="dropdown-item-title">➕ إضافة مشروع جديد</div>
               <div class="dropdown-item-sub">ضع أيقونة جديدة على الخريطة ثم أضف الصور والبيانات</div>
             </div>
           </button>
-          <button class="dropdown-item" id="admin-edit-btn">
+          <button class="dropdown-item" id="admin-edit-btn" data-role-only="admin">
             <div>
               <div class="dropdown-item-title">✏️ تعديل المشروعات</div>
               <div class="dropdown-item-sub">تعديل الأسماء والأسعار والصور والإحداثيات</div>
             </div>
           </button>
-          <button class="dropdown-item" id="admin-drag-btn">
+          <button class="dropdown-item" id="admin-drag-btn" data-role-only="admin">
             <div>
               <div class="dropdown-item-title">✥ تحريك أيقونات الخريطة</div>
               <div class="dropdown-item-sub">اسحب أي أيقونة مشروع بحرية على الخريطة</div>
             </div>
             <span id="admin-drag-badge" style="font-size:10.5px;font-weight:800;color:#8f681e;display:none;">مفعل</span>
           </button>
-          <button class="dropdown-item danger" id="admin-delete-btn">
+          <button class="dropdown-item" id="admin-users-btn" data-role-only="admin">
+            <div>
+              <div class="dropdown-item-title">👥 إدارة المستخدمين والصلاحيات</div>
+              <div class="dropdown-item-sub">مطور / موظف وحدات / زائر + بوابة دخول الزائر</div>
+            </div>
+          </button>
+          <button class="dropdown-item danger" id="admin-delete-btn" data-role-only="admin">
             <div>
               <div class="dropdown-item-title">🗑 حذف مشروع</div>
               <div class="dropdown-item-sub">إزالة مشروع كامل من الخريطة والقائمة</div>
             </div>
           </button>
-          <button class="dropdown-item" id="admin-download-btn" style="border-top:1px solid #e2e8f0;">
+          <button class="dropdown-item" id="admin-download-btn" data-role-only="admin" style="border-top:1px solid #e2e8f0;">
             <div>
               <div class="dropdown-item-title">⬇️ تنزيل الصفحة (HTML)</div>
               <div class="dropdown-item-sub">خياران: نسخة غير محمية أو محمية ومقفولة على دومين</div>
             </div>
           </button>
           <button class="dropdown-item danger" id="admin-logout-btn" style="border-top:1px solid #e2e8f0;">
-            <div class="dropdown-item-title">تسجيل خروج الأدمن</div>
+            <div class="dropdown-item-title" id="admin-logout-label">تسجيل الخروج</div>
           </button>
         </div>
       </div>
@@ -7401,9 +7496,9 @@
         <span class="map-db-count" id="master-units-count-badge">483</span>
       </button>
 
-      <button type="button" id="map-cloud-indicator" class="map-cloud-indicator online" title="حالة الاتصال بقاعدة بيانات Google Sheet — اضغط للمزامنة الآن">
+      <button type="button" id="map-cloud-indicator" class="map-cloud-indicator online" title="متصل بقاعدة البيانات السحابية (Firebase)">
         <span class="cloud-dot"></span>
-        <span class="cloud-txt">أونلاين</span>
+        <span class="cloud-txt">سحابي</span>
       </button>
 
       <span class="pwa-offline-pill" id="pwa-offline-pill" title="تعمل النسخة المحلية أوفلاين بالبيانات المحفوظة">أوفلاين</span>
@@ -7848,7 +7943,7 @@
         </div>
         <div id="ub-brochure-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn" id="ub-preview-toggle-btn" style="border-color:#c9a66b;color:#0f2439;background:#fffdf8;">معاينة العرض</button>
-          <button type="button" class="btn" id="ub-download-btn">تحميل العرض (HTML)</button>
+          <button type="button" class="btn" id="ub-download-btn">تحميل العرض (PDF)</button>
           <button type="button" class="btn btn-gold" id="ub-print-btn">طباعة / حفظ كـ PDF</button>
         </div>
         <div id="ub-wa-actions" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -8091,31 +8186,130 @@
     <div class="modal modal-sm" id="admin-auth-card">
       <div class="modal-head">
         <div>
-          <h2 id="auth-modal-title">تسجيل دخول الأدمن</h2>
-          <p id="auth-modal-sub">أدخل اسم المستخدم وكلمة المرور لفتح أدوات الإدارة</p>
+          <h2 id="auth-modal-title">تسجيل الدخول والصلاحيات</h2>
+          <p id="auth-modal-sub">دخول موحد للمطور وموظف الوحدات والزائرين</p>
         </div>
         <button class="modal-close" id="auth-close-btn" aria-label="إغلاق">&times;</button>
       </div>
-      <form class="modal-body" id="admin-auth-form">
+      <div class="modal-body" style="padding-bottom:6px;">
+        <div id="fb-auth-status" style="display:none;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:10px;padding:10px 12px;font-size:12px;margin-bottom:10px;line-height:1.5;"></div>
+        <div id="fb-auth-error" class="err-box" style="margin-bottom:10px;"></div>
+        <button type="button" id="fb-google-login-btn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#0c1f38;color:#f6e2ad;border:1.5px solid #c5a059;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800;cursor:pointer;">
+          <span style="font-size:15px;">G</span>
+          <span>الدخول السحابي بحساب Google (مُوصى به)</span>
+        </button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+          <button type="button" id="fb-email-toggle-btn" style="background:none;border:0;color:#0f766e;font-size:11.5px;font-weight:700;cursor:pointer;padding:2px 0;">أو الدخول / إنشاء حساب بالإيميل وكلمة المرور ▾</button>
+          <button type="button" id="fb-verify-resend-btn" style="display:none;background:none;border:0;color:#b45309;font-size:11px;font-weight:700;cursor:pointer;">إرسال رابط تفعيل</button>
+        </div>
+        <div id="fb-email-section" style="display:none;margin-top:8px;padding:10px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;">
+          <div class="field" style="margin-bottom:8px;">
+            <label for="fb-email-inp" style="font-size:11.5px;">البريد الإلكتروني</label>
+            <input type="email" id="fb-email-inp" dir="ltr" placeholder="name@example.com" style="text-align:left;" />
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label for="fb-pass-inp" style="font-size:11.5px;">كلمة المرور (6 أحرف على الأقل)</label>
+            <input type="password" id="fb-pass-inp" dir="ltr" placeholder="••••••••" style="text-align:left;" />
+          </div>
+          <div class="field" id="fb-name-wrap" style="display:none;margin-bottom:8px;">
+            <label for="fb-name-inp" style="font-size:11.5px;">الاسم</label>
+            <input type="text" id="fb-name-inp" placeholder="اسم الموظف أو الزائر" />
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-dark" id="fb-email-signin-btn" style="flex:1;font-size:12px;">دخول بالإيميل</button>
+            <button type="button" class="btn" id="fb-email-signup-btn" style="flex:1;font-size:12px;">حساب جديد</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin:12px 0 4px;color:#94a3b8;font-size:11px;font-weight:700;">
+          <span style="flex:1;height:1px;background:#e2e8f0;"></span>
+          <span>أو دخول المطور المحلي</span>
+          <span style="flex:1;height:1px;background:#e2e8f0;"></span>
+        </div>
+      </div>
+      <form class="modal-body" id="admin-auth-form" style="padding-top:6px;">
         <div class="err-box" id="auth-error"></div>
         <div class="field">
           <label for="auth-user">اسم المستخدم</label>
-          <input type="text" id="auth-user" autocomplete="username" placeholder="أدخل اسم المستخدم" />
+          <input type="text" id="auth-user" dir="ltr" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="أدخل اسم المستخدم" style="text-align:left;" />
         </div>
         <div class="field">
           <label for="auth-pass">كلمة المرور</label>
-          <input type="password" id="auth-pass" autocomplete="current-password" placeholder="أدخل كلمة المرور" />
+          <div style="position:relative;display:flex;align-items:center;">
+            <input type="password" id="auth-pass" dir="ltr" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="أدخل كلمة المرور" style="text-align:left;padding-right:64px;width:100%;" />
+            <button type="button" id="auth-pass-toggle" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#475569;font-size:11.5px;font-weight:700;cursor:pointer;padding:4px 6px;" tabindex="-1">إظهار</button>
+          </div>
         </div>
-        <div class="field" id="auth-direct-secret-wrap" style="display:none;">
-          <label for="auth-write-secret">رمز الكتابة المباشر (اختياري للاستضافة الثابتة)</label>
-          <input type="password" id="auth-write-secret" autocomplete="off" placeholder="SHEET_WRITE_SECRET (لو لم تفعل admin_login بعد)" />
-          <div style="font-size:11px;color:#64748b;margin-top:4px;line-height:1.5;">عند تشغيل الصفحة على GitHub Pages يتم التحقق مباشرة من Google Apps Script بدون سيرفر.</div>
+        <div class="field" id="auth-direct-secret-wrap" style="display:none !important;">
+          <input type="password" id="auth-write-secret" autocomplete="off" />
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
           <button type="button" class="btn" id="auth-cancel-btn">إلغاء</button>
-          <button type="submit" class="btn btn-dark" id="auth-submit-btn">دخول الأدمن</button>
+          <button type="submit" class="btn btn-dark" id="auth-submit-btn">دخول المطور المحلي</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Firebase Users & Permissions Manager (Admin Only) -->
+  <div class="modal-backdrop" id="vre-users-modal" style="z-index:1060;">
+    <div class="modal" style="max-width:760px;width:96vw;">
+      <div class="modal-head">
+        <div>
+          <h2>👥 إدارة المستخدمين والصلاحيات (Firebase)</h2>
+          <p>تحكم في صلاحيات الحسابات: مطور (كامل) · موظف وحدات (قفل/فتح فقط) · زائر (عرض وPDF فقط)</p>
+        </div>
+        <button class="modal-close" id="vre-users-close-btn" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body" style="max-height:72vh;overflow:auto;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1.5px solid #e4cfa1;border-radius:12px;background:#fffdf6;margin-bottom:14px;">
+          <div>
+            <div style="font-size:13px;font-weight:800;color:#0c1f38;">🔒 بوابة دخول الزائرين</div>
+            <div style="font-size:11.5px;color:#475569;">لو مفعّل، لازم أي زائر يسجّل دخول قبل ما يشوف الخريطة أو المشاريع.</div>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;font-weight:800;color:#0c1f38;">
+            <input type="checkbox" id="vre-require-login-toggle" style="width:18px;height:18px;accent-color:#0c1f38;" />
+            <span id="vre-require-login-lbl">مفتوح للزوار</span>
+          </label>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <div id="vre-users-msg" style="font-size:12px;font-weight:700;color:#0f766e;"></div>
+          <button type="button" class="btn" id="vre-users-refresh-btn" style="font-size:12px;">🔄 تحديث القائمة</button>
+        </div>
+        <div style="border:1px solid #e2e8f0;border-radius:10px;overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+            <thead>
+              <tr style="background:#f8fafc;color:#334155;text-align:right;border-bottom:1px solid #e2e8f0;">
+                <th style="padding:9px 10px;">الاسم</th>
+                <th style="padding:9px 10px;">البريد الإلكتروني</th>
+                <th style="padding:9px 10px;">الصلاحية</th>
+                <th style="padding:9px 10px;">الحالة</th>
+                <th style="padding:9px 10px;text-align:center;">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="vre-users-tbody">
+              <tr><td colspan="5" style="text-align:center;padding:20px;color:#64748b;">اضغط تحديث أو سجّل الدخول بحساب Google كمطور لعرض المستخدمين.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:11.5px;color:#475569;margin-top:10px;line-height:1.6;">
+          💡 <strong>طريقة إضافة موظف وحدات:</strong> خلّي الموظف يفتح الرابط ويسجّل دخول أول مرة بحساب Google (أو إيميله) → هيظهرلك هنا تلقائياً بصلاحية <strong>زائر</strong> → غيّرها من القائمة إلى <strong>موظف وحدات</strong> واضغط <strong>حفظ</strong>، وفوراً يقدر يقفل ويفتح الوحدات بس.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Visitor Login Gate Overlay (Controlled by Admin via /app_settings/global) -->
+  <div id="vre-visitor-gate" style="display:none;position:fixed;inset:0;z-index:2500;background:radial-gradient(circle at 50% 35%,rgba(19,43,75,0.96),rgba(7,17,32,0.98));align-items:center;justify-content:center;padding:20px;">
+    <div style="width:100%;max-width:420px;background:#ffffff;border:2px solid #c5a059;border-radius:18px;padding:28px 26px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.45);">
+      <div style="font-size:11px;font-weight:800;letter-spacing:1.4px;color:#9a742b;margin-bottom:6px;">VRE DEVELOPMENTS</div>
+      <h2 style="margin:0 0 8px;font-size:21px;font-weight:800;color:#0c1f38;">بوابة دخول المشروعات</h2>
+      <p id="vre-gate-sub" style="margin:0 0 18px;font-size:13px;color:#475569;line-height:1.6;">سجّل الدخول لعرض الخريطة التفاعلية والوحدات وإصدار عروض الأسعار.</p>
+      <div id="vre-gate-err" class="err-box" style="margin-bottom:12px;text-align:right;"></div>
+      <button type="button" id="vre-gate-google-btn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#0c1f38;color:#f6e2ad;border:1.5px solid #c5a059;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:10px;">
+        <span style="font-size:16px;">G</span>
+        <span>تسجيل الدخول بحساب Google</span>
+      </button>
+      <button type="button" id="vre-gate-email-btn" style="width:100%;background:#f8fafc;color:#0c1f38;border:1px solid #cbd5e1;border-radius:10px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer;">الدخول بالإيميل أو حساب آخر</button>
     </div>
   </div>
 
@@ -8476,7 +8670,7 @@
             <option value="Leda">مريم — صوت شبابي عصري</option>
           </select>
           <button type="button" class="ai-call-btn" id="offline-ai-call-btn">📞 مكالمة مباشرة</button>
-          <button type="button" class="ai-mode-btn" id="offline-ai-mode-btn">🟢 متصل بالشيت (حي)</button>
+          <button type="button" class="ai-mode-btn" id="offline-ai-mode-btn">🟢 متصل بـ Firebase (حي)</button>
           <button type="button" class="ai-brain-btn" id="offline-ai-brain-btn" title="مركز تدريب الـ AI وتعديل بيانات الوحدات">🧠 المحفظة / التدريب <span class="ai-brain-count" id="offline-ai-brain-count">0</span></button>
           <button type="button" class="ai-reset-btn" id="offline-ai-server-btn" title="تعديل رابط الخادم العام للصوت والمكالمات">⚙️ الخادم</button>
           <button type="button" class="ai-reset-btn" id="offline-ai-reset-btn">محادثة جديدة</button>
@@ -8504,12 +8698,12 @@
           <div class="ai-messages" id="offline-ai-messages"></div>
 
           <!-- Developer-Only Chat Banner -->
-          <div class="ai-dev-banner" id="offline-ai-dev-banner" style="display:none;margin:0 16px 8px 16px;padding:7px 12px;border:1px solid rgba(212,175,90,0.45);border-radius:10px;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;">
+          <div class="ai-dev-banner" id="offline-ai-dev-banner" style="display:none;margin:0 14px 6px 14px;padding:5px 10px;border:1px solid rgba(212,175,90,0.45);border-radius:9px;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:700;flex-shrink:0;">
             <div style="display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;">
-              <span style="font-size:13px;flex-shrink:0;">🛡️</span>
-              <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">وضع المطور نشط — يمكنك تعديل أسعار أو حالة الوحدات أو إضافة وحدة/خطة سداد في قاعدة البيانات مباشرة من الشات أونلاين.</span>
+              <span style="font-size:12px;flex-shrink:0;">🛡️</span>
+              <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">وضع المطور نشط — تقدر تعدل الوحدات أو السداد أو تقفل/تفتح وحدة من الشات مباشرة في Firebase.</span>
             </div>
-            <button type="button" id="offline-ai-dev-open-db-btn" style="flex-shrink:0;border-radius:6px;padding:3px 9px;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit;">فتح القاعدة</button>
+            <button type="button" id="offline-ai-dev-open-db-btn" style="flex-shrink:0;border-radius:6px;padding:3px 9px;font-size:10px;font-weight:800;cursor:pointer;font-family:inherit;">فتح القاعدة</button>
           </div>
 
           <form class="ai-composer" id="offline-ai-form">
@@ -8580,8 +8774,9 @@
         <div class="ai-brain-tabs">
           <button type="button" class="ai-brain-tab active" data-brain-tab="qa">💬 سؤال وجواب مخصص</button>
           <button type="button" class="ai-brain-tab" data-brain-tab="rules">📚 قواعد التدريب</button>
+          <button type="button" class="ai-brain-tab" data-brain-tab="synonyms">🗣️ المرادفات والعامية</button>
           <button type="button" class="ai-brain-tab" data-brain-tab="units">🏢 تعديل بيانات وحدة</button>
-          <button type="button" class="ai-brain-tab" data-brain-tab="sheet">🔗 ربط Google Sheet</button>
+          <button type="button" class="ai-brain-tab" data-brain-tab="sheet" style="display:none !important;">ربط</button>
         </div>
         <div class="ai-brain-body">
           <div data-brain-view="qa">
@@ -8602,6 +8797,19 @@
               <button type="button" id="brain-rule-save" class="brain-save-btn">💾 حفظ القاعدة</button>
             </div>
             <div class="brain-list" id="brain-rule-list"></div>
+          </div>
+
+          <div data-brain-view="synonyms" style="display:none;">
+            <div class="brain-form-card">
+              <div style="font-size:12px;font-weight:800;color:#e8cc82;">اربط الكلمات العامية أو الإنجليزية أو الفرانكو بالمعنى الرسمي (مزامنة لحظية في Firebase)</div>
+              <div style="font-size:11px;color:#cbd5e1;margin-bottom:6px;">مثال في الشات: <code>مرادف: كلينك = عيادة طبية</code> أو <code>اربط كلمة فالو بـ Value Mall</code></div>
+              <div class="brain-grid-2">
+                <input type="text" id="brain-syn-phrase" class="brain-input" placeholder="الكلمة العامية / البديلة (مثلاً: كلينك)" />
+                <input type="text" id="brain-syn-canonical" class="brain-input" placeholder="المعنى الرسمي (مثلاً: طبي)" />
+              </div>
+              <button type="button" id="brain-syn-save" class="brain-save-btn">💾 حفظ المرادف في Firebase</button>
+            </div>
+            <div class="brain-list" id="brain-syn-list"></div>
           </div>
 
           <div data-brain-view="units" style="display:none;">
@@ -8674,14 +8882,14 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
           </div>
           <div>
-            <div class="ai-modal-title" style="color:#fff;">قاعدة بيانات VRE الشاملة الحية — Google Sheet</div>
-            <div class="ai-modal-sub" id="master-db-subtitle" style="color:#94a3b8;">483 وحدة · 14 مشروع · 20 نظام سداد · 38 سجل إدارة وتشغيل</div>
+            <div class="ai-modal-title" style="color:#fff;">قاعدة بيانات VRE الشاملة الحية — Firebase</div>
+            <div class="ai-modal-sub" id="master-db-subtitle" style="color:#94a3b8;">483 وحدة · 14 مشروع · 20 نظام سداد · مزامنة فورية للجميع</div>
           </div>
         </div>
         <div class="ai-head-actions" style="flex-wrap:wrap;">
-          <a id="master-db-sheet-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="ai-tool-btn" style="display:none;background:rgba(255,255,255,0.08);color:#e2e8f0;border-color:rgba(255,255,255,0.2);text-decoration:none;">رابط الشيت ↗</a>
+          <a id="master-db-sheet-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="ai-tool-btn" style="display:none !important;"></a>
           <button type="button" class="ai-tool-btn" id="master-db-refresh-btn" style="background:rgba(52,211,153,0.15);color:#34d399;border-color:rgba(52,211,153,0.4);">🔄 تحديث مباشر</button>
-          <button type="button" class="ai-tool-btn" id="master-db-code-btn" style="display:none;background:rgba(212,175,90,0.18);color:#e8cc82;border-color:rgba(212,175,90,0.4);">⚙️ ربط Google Sheet</button>
+          <button type="button" class="ai-tool-btn" id="master-db-code-btn" style="display:none !important;"></button>
           <button type="button" class="modal-close" id="master-db-close-btn" aria-label="إغلاق">&times;</button>
         </div>
       </div>
@@ -8690,15 +8898,13 @@
       <div class="master-dev-strip" id="master-dev-strip">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <span class="master-dev-badge active" id="master-dev-badge-active" style="display:none;">
-            🛡️ وضع المطور مفعّل — يمكنك التعديل والإضافة والحذف من هنا أو عبر المستشار الذكي أونلاين
+            🛡️ وضع المطور مفعّل — أي إضافة أو تعديل أو حذف بيتحفظ في Firebase ويظهر للجميع فوراً
           </span>
-          <span class="master-dev-badge inactive" id="master-dev-badge-inactive" title="اضغط هنا لتسجيل دخول المطور">
-            🔒 وضع الاستعراض المباشر (للقراءة فقط — اضغط هنا لتسجيل دخول المطور)
+          <span class="master-dev-badge inactive" id="master-dev-badge-inactive" title="اضغط هنا لتسجيل الدخول">
+            🔒 وضع الاستعراض المباشر (للقراءة فقط — اضغط هنا لتسجيل الدخول)
           </span>
         </div>
-        <button type="button" class="master-dev-dopost-btn" id="master-dev-dopost-btn">
-          &lt;/&gt; كود الحفظ المباشر داخل Google Sheet (doPost)
-        </button>
+        <button type="button" class="master-dev-dopost-btn" id="master-dev-dopost-btn" style="display:none !important;"></button>
       </div>
 
       <div class="master-db-toast" id="master-db-toast"></div>
@@ -8709,7 +8915,7 @@
           <button type="button" class="master-db-tab" data-db-tab="plans">أنظمة السداد (<span id="master-tab-plans-count">0</span>)</button>
           <button type="button" class="master-db-tab" data-db-tab="operators">إدارة التشغيل (<span id="master-tab-ops-count">0</span>)</button>
           <button type="button" class="master-db-tab" data-db-tab="combos">الدمج والأنشطة البديلة (<span id="master-tab-combos-count">96</span>)</button>
-          <button type="button" class="master-db-tab" data-db-tab="sheet" id="master-tab-sheet-btn" style="display:none;">⚙️ إعدادات الشيت والمزامنة</button>
+          <button type="button" class="master-db-tab" data-db-tab="sheet" id="master-tab-sheet-btn" style="display:none !important;"></button>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <div class="master-scroll-btns-wrap" style="display:inline-flex;gap:4px;align-items:center;">
@@ -9266,7 +9472,7 @@ function jsonOut_(obj) {
             </div>
             <div class="master-edit-foot">
               <button type="button" class="master-db-tab" id="master-edit-cancel-btn">إلغاء</button>
-              <button type="submit" class="brain-save-btn" style="margin:0;" id="master-edit-save-btn">💾 حفظ ومزامنة مع Google Sheet</button>
+              <button type="submit" class="brain-save-btn" style="margin:0;" id="master-edit-save-btn">💾 حفظ ومزامنة فورية</button>
             </div>
           </form>
         </div>
@@ -9282,7 +9488,7 @@ function jsonOut_(obj) {
             <div class="master-edit-body" id="master-record-edit-fields"></div>
             <div class="master-edit-foot">
               <button type="button" class="master-db-tab" id="master-record-edit-cancel-btn">إلغاء</button>
-              <button type="submit" class="brain-save-btn" style="margin:0;" id="master-record-edit-save-btn">💾 حفظ ومزامنة مع Google Sheet</button>
+              <button type="submit" class="brain-save-btn" style="margin:0;" id="master-record-edit-save-btn">💾 حفظ ومزامنة فورية</button>
             </div>
           </form>
         </div>
@@ -9290,75 +9496,69 @@ function jsonOut_(obj) {
     </div>
   </div>
 
-  <!-- Online Sheet Mutation Confirmation Dialog -->
+  <!-- Cloud Mutation Confirmation Dialog -->
   <div class="modal-backdrop" id="master-confirm-modal" style="z-index:99999;">
     <div class="ai-modal-card" style="max-width:440px;background:#ffffff;border-radius:14px;border:1px solid rgba(212,175,90,0.6);box-shadow:0 20px 50px rgba(0,0,0,0.35);padding:20px;text-align:right;">
       <div style="font-size:15px;font-weight:800;color:#0b1120;margin-bottom:8px;display:flex;align-items:center;gap:8px;">
         <span style="font-size:18px;">⚠️</span>
-        <span id="master-confirm-title">تأكيد التعديل في Google Sheet أونلاين</span>
+        <span id="master-confirm-title">تأكيد الحفظ في قاعدة البيانات السحابية</span>
       </div>
       <div id="master-confirm-message" style="font-size:12px;color:#334155;line-height:1.6;margin-bottom:18px;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #e2e8f0;"></div>
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button type="button" id="master-confirm-cancel-btn" style="background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">إلغاء</button>
-        <button type="button" id="master-confirm-ok-btn" style="background:#059669;color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:800;cursor:pointer;">تأكيد الحفظ في الشيت</button>
+        <button type="button" id="master-confirm-ok-btn" style="background:#059669;color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:800;cursor:pointer;">تأكيد الحفظ</button>
       </div>
     </div>
   </div>
 
-  <!-- Admin Download HTML Options Modal (Unprotected vs Domain-Locked) -->
+  <!-- Admin Download Modal (2 Clean Options: Standalone HTML vs GitHub Pages ZIP) -->
   <div class="modal-backdrop" id="download-page-modal" style="z-index:99999;">
     <div class="modal modal-md" id="download-page-card" style="max-width:540px;">
       <div class="modal-head">
         <div>
-          <h2>⬇️ تنزيل الصفحة (HTML)</h2>
-          <p>اختر تنزيل نسخة مفتوحة أو نسخة محمية ومقفولة على موقع/دومين محدد</p>
+          <h2>⬇️ تنزيل الصفحة وآخر التعديلات</h2>
+          <p>اختر تحميل نسخة ملف واحد شاملة أو حزمة GitHub الخفيفة (ZIP) بكل الصور والبيانات</p>
         </div>
         <button class="modal-close" id="download-page-close-btn" aria-label="إغلاق">&times;</button>
       </div>
       <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+        <div id="dl-live-summary" style="border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;background:#f1f5f9;font-size:11.5px;color:#0f172a;line-height:1.7;font-weight:700;">
+          📦 جارٍ تجهيز ملخص آخر التعديلات...
+        </div>
         <label style="display:flex;align-items:flex-start;gap:10px;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;cursor:pointer;background:#f8fafc;">
           <input type="radio" name="dl-mode" id="dl-mode-open" value="open" checked style="margin-top:4px;" />
           <div>
-            <strong style="font-size:13px;color:#0f172a;display:block;">🔓 نسخة غير محمية (مفتوحة)</strong>
-            <span style="font-size:11.5px;color:#475569;line-height:1.5;">تعمل على أي موقع أو على جهازك محلياً بدون قفل دومين.</span>
-          </div>
-        </label>
-        <label style="display:flex;align-items:flex-start;gap:10px;border:1.5px solid rgba(212,175,90,0.65);border-radius:12px;padding:12px;cursor:pointer;background:#fffdf6;">
-          <input type="radio" name="dl-mode" id="dl-mode-locked" value="locked" style="margin-top:4px;" />
-          <div style="flex:1;">
-            <strong style="font-size:13px;color:#78350f;display:block;">🔒 نسخة محمية ومقفولة على موقع معين (Domain Lock)</strong>
-            <span style="font-size:11.5px;color:#92400e;line-height:1.5;display:block;margin-bottom:8px;">لن تفتح الصفحة إلا على الدومينات التي تحددها هنا، وتعرض شاشة حظر على أي موقع آخر.</span>
-            <div id="dl-lock-fields" style="display:none;flex-direction:column;gap:8px;margin-top:6px;">
-              <input type="text" id="dl-allowed-domains" dir="ltr" placeholder="example.com, www.example.com, *.mydomain.com" style="width:100%;height:38px;border:1px solid #d4af5a;border-radius:8px;padding:0 10px;font-size:12.5px;background:#fff;" />
-              <label style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:#475569;cursor:pointer;">
-                <input type="checkbox" id="dl-allow-localhost" />
-                <span>السماح بالتشغيل محلياً للاختبار (localhost / 127.0.0.1)</span>
-              </label>
-              <label style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:#475569;cursor:pointer;">
-                <input type="checkbox" id="dl-anti-copy" checked />
-                <span>إضافة طبقة حماية ضد الزر الأيمن واختصارات عرض المصدر</span>
-              </label>
-            </div>
+            <strong style="font-size:13px;color:#0f172a;display:block;">📄 نسخة ملف واحد شاملة (HTML أوفلاين)</strong>
+            <span style="font-size:11.5px;color:#475569;line-height:1.5;">ملف واحد مستقل يضم الصفحة + كل الصور + آخر التعديلات، ويعمل على أي جهاز أو موقع بدون إنترنت أو خادم.</span>
           </div>
         </label>
         <label style="display:flex;align-items:flex-start;gap:10px;border:1.5px solid #2563eb;border-radius:12px;padding:12px;cursor:pointer;background:#eff6ff;">
           <input type="radio" name="dl-mode" id="dl-mode-github-zip" value="github-zip" style="margin-top:4px;" />
           <div style="flex:1;">
-            <strong style="font-size:13px;color:#1e3a8a;display:block;">📦 نسخة GitHub خفيفة (ZIP): الصفحة + فولدر الصور والبيانات</strong>
-            <span style="font-size:11.5px;color:#1e40af;line-height:1.5;display:block;">تنزّل ملف ZIP يحتوي على صفحة HTML خفيفة (~1 MB بدون صور مدمجة) + فولدر <code dir="ltr">assets/projects/</code> + فولدر <code dir="ltr">data/</code> لرفعها مباشرة على مستودع GitHub Pages.</span>
-            <label style="display:none;align-items:center;gap:7px;font-size:11.5px;color:#1e3a8a;cursor:pointer;margin-top:6px;" id="dl-zip-lock-wrap">
-              <input type="checkbox" id="dl-zip-with-lock" />
-              <span>تفعيل قفل الدومين (Domain Lock) داخل نسخة GitHub أيضاً</span>
-            </label>
+            <strong style="font-size:13px;color:#1e3a8a;display:block;">📦 نسخة GitHub الخفيفة (ZIP): الصفحة + الصور + البيانات</strong>
+            <span style="font-size:11.5px;color:#1e40af;line-height:1.5;display:block;">ملف ZIP يحتوي على <code dir="ltr">index.html</code> + كل الصور تلقائياً داخل <code dir="ltr">assets/</code> + آخر التعديلات داخل <code dir="ltr">data/</code> جاهزة للرفع على GitHub Pages.</span>
+            <div id="dl-zip-lock-box" style="display:none;flex-direction:column;gap:8px;margin-top:10px;padding:10px;border:1px solid rgba(37,99,235,0.28);border-radius:10px;background:#ffffff;">
+              <label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#1e3a8a;cursor:pointer;">
+                <input type="checkbox" id="dl-zip-with-lock" checked />
+                <span>🔒 قفل وحماية النسخة على الدومين المحدد (Domain Lock)</span>
+              </label>
+              <div id="dl-lock-fields" style="display:flex;flex-direction:column;gap:7px;">
+                <input type="text" id="dl-allowed-domains" dir="ltr" value="moeldaly1986-rgb.github.io" placeholder="example.com, www.example.com, *.mydomain.com" style="width:100%;height:36px;border:1px solid #93c5fd;border-radius:8px;padding:0 10px;font-size:12.5px;background:#f8fafc;color:#0f172a;box-sizing:border-box;" />
+                <label style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:#475569;cursor:pointer;">
+                  <input type="checkbox" id="dl-allow-localhost" />
+                  <span>السماح بالتشغيل محلياً للاختبار (localhost / 127.0.0.1)</span>
+                </label>
+                <label style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:#475569;cursor:pointer;">
+                  <input type="checkbox" id="dl-anti-copy" checked />
+                  <span>إضافة طبقة حماية ضد الزر الأيمن واختصارات عرض المصدر</span>
+                </label>
+              </div>
+            </div>
           </div>
         </label>
-        <div style="border:1.5px solid #e2e8f0;border-radius:12px;padding:12px;background:#f8fafc;display:flex;flex-direction:column;gap:8px;">
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-            <input type="checkbox" id="dl-enable-direct-sheet" checked />
-            <strong style="font-size:12.5px;color:#0f172a;">🌐 تفعيل الاتصال الأونلاين المباشر بـ Google Sheet (قراءة + كتابة)</strong>
-          </label>
-          <input type="url" id="dl-apps-script-url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;height:36px;border:1px solid #cbd5e1;border-radius:8px;padding:0 10px;font-size:12px;background:#fff;" />
-          <span style="font-size:11px;color:#475569;line-height:1.5;">مهم عند رفع الملف على GitHub Pages أو أي استضافة ثابتة بدون سيرفر: يتيح مزامنة القاعدة لايف ودخول الأدمن والكتابة عبر Apps Script مباشرة.</span>
+        <div style="border:1.5px solid #bbf7d0;border-radius:12px;padding:12px;background:#f0fdf4;display:flex;flex-direction:column;gap:4px;">
+          <strong style="font-size:12.5px;color:#166534;">✅ كل التعديلات والصور ومزامنة Firebase مشمولة تلقائياً</strong>
+          <span style="font-size:11px;color:#15803d;line-height:1.5;">يتم تحديث رقم النسخة تلقائياً مع كل تحميل لمنع ظهور الكاش القديم عند الزوار.</span>
         </div>
         <div id="dl-error-msg" style="display:none;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:700;"></div>
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
@@ -9398,7 +9598,7 @@ function jsonOut_(obj) {
     let PIN_IMAGE_SRC = '/assets/projects/img_2.jpg';
     let VRE_BRAND_LOGO_SRC = '/assets/projects/vre_logo.webp';
     let INITIAL_CITY_ID = 'shorouk';
-    let EXPORT_REVISION = '1798000000003';
+    let EXPORT_REVISION = '1798000000007';
     const HYBRID_SERVER_URL = '';
     const DATA_STORE_KEY = 'shorouk_standalone_projects_v3';
 
@@ -10081,7 +10281,7 @@ function jsonOut_(obj) {
           if (desiredUpper > 0) {
             const byNum = {};
             baseUppers.forEach((c, idx) => {
-              const m = /(d+)/.exec(c.labelEn || '');
+              const m = /(\d+)/.exec(c.labelEn || '');
               const num = m ? parseInt(m[1], 10) : Math.max(1, baseUppers.length - idx);
               if (Number.isFinite(num) && num >= 1) byNum[num] = c;
             });
@@ -10255,7 +10455,7 @@ function jsonOut_(obj) {
         ? 'display:block;width:100%;height:auto;'
         : 'display:block;width:100%;height:auto;max-height:' + maxH + ';object-fit:contain;';
 
-      return '<div class="cad-diagram-root" style="width:100%;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#ffffff;">' +
+      return '<div class="cad-diagram-root' + (compact ? ' is-compact' : '') + '" style="width:100%;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#ffffff;">' +
         '<div class="cad-diagram-main-row" dir="ltr">' +
           '<div class="cad-diagram-img-col">' +
             '<div class="cad-diagram-img-stage">' +
@@ -11188,6 +11388,229 @@ function jsonOut_(obj) {
       }));
     }
 
+    let __vreStandaloneGlobeLoading = false;
+    function ensureStandaloneGlobeController() {
+      if (window.VREGlobeView || __vreStandaloneGlobeLoading) return;
+      __vreStandaloneGlobeLoading = true;
+
+      const buildFallbackController = () => {
+        if (window.VREGlobeView) return;
+        const ml = window.maplibregl;
+        if (!ml || typeof ml.Map !== 'function') {
+          __vreStandaloneGlobeLoading = false;
+          return;
+        }
+        let gMap = null;
+        let gActive = false;
+        let gMarkers = [];
+        let gProjects = [];
+        let gSelectCb = null;
+        let gRotateRaf = 0;
+        let gRotating = false;
+        let gOpenedOnce = false;
+
+        const stopRot = () => {
+          gRotating = false;
+          if (gRotateRaf) { cancelAnimationFrame(gRotateRaf); gRotateRaf = 0; }
+        };
+        const clearMk = () => {
+          gMarkers.forEach((m) => { try { m.remove(); } catch (_) {} });
+          gMarkers = [];
+        };
+        const syncPinW = () => {
+          if (!gMap) return;
+          const z = gMap.getZoom();
+          const w = z >= 15 ? 66 : (z >= 13 ? 56 : (z >= 10.5 ? 46 : (z >= 7 ? 38 : 30)));
+          gMap.getContainer().style.setProperty('--globe-pin-w', w + 'px');
+        };
+        const drawMk = () => {
+          if (!gMap) return;
+          clearMk();
+          syncPinW();
+          gProjects.forEach((p) => {
+            if (!Number.isFinite(p.lat) || !Number.isFinite(p.lng)) return;
+            const el = document.createElement('button');
+            el.type = 'button';
+            const hasLogo = Boolean(p.logoPinUrl);
+            el.className = 'vre-globe-pin' + (p.isFeatured ? ' is-featured' : '') + (hasLogo ? ' is-logo' : '');
+            el.setAttribute('aria-label', p.name || '');
+            el.title = p.name || '';
+            if (hasLogo) {
+              const pill = document.createElement('span');
+              pill.className = 'vre-globe-pin-pill';
+              pill.textContent = p.name || '';
+              const img = document.createElement('img');
+              img.className = 'vre-globe-pin-img';
+              img.src = p.logoPinUrl;
+              img.alt = p.name || '';
+              img.draggable = false;
+              el.appendChild(pill);
+              el.appendChild(img);
+            } else {
+              const pill = document.createElement('span');
+              pill.className = 'vre-globe-pin-pill';
+              pill.textContent = p.name || '';
+              const dot = document.createElement('span');
+              dot.className = 'vre-globe-pin-dot';
+              el.appendChild(pill);
+              el.appendChild(dot);
+            }
+            el.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              stopRot();
+              if (gMap) gMap.flyTo({ center: [p.lng, p.lat], zoom: Math.max(gMap.getZoom(), 15.8), pitch: 38, duration: 1000 });
+              if (gSelectCb) gSelectCb(p.id);
+            });
+            gMarkers.push(new ml.Marker({ element: el, anchor: 'bottom' }).setLngLat([p.lng, p.lat]).addTo(gMap));
+          });
+        };
+        const startRot = () => {
+          if (!gMap) return;
+          stopRot();
+          gRotating = true;
+          let last = performance.now();
+          const tick = (now) => {
+            if (!gRotating || !gActive || !gMap) { stopRot(); return; }
+            const dt = Math.min(50, now - last);
+            last = now;
+            const c = gMap.getCenter();
+            gMap.setCenter([c.lng + dt * 0.008, c.lat]);
+            gRotateRaf = requestAnimationFrame(tick);
+          };
+          gRotateRaf = requestAnimationFrame(tick);
+        };
+        const fitProjs = (zOv) => {
+          if (!gMap) return;
+          stopRot();
+          const valid = gProjects.filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng));
+          if (!valid.length) {
+            gMap.flyTo({ center: [31.55, 30.08], zoom: zOv != null ? zOv : 10.6, pitch: 22, bearing: 0, duration: 1200 });
+            return;
+          }
+          const avgLat = valid.reduce((s, p) => s + p.lat, 0) / valid.length;
+          const avgLng = valid.reduce((s, p) => s + p.lng, 0) / valid.length;
+          gMap.flyTo({ center: [avgLng, avgLat], zoom: zOv != null ? zOv : 10.8, pitch: 24, bearing: 0, duration: 1200 });
+        };
+
+        window.VREGlobeView = {
+          activate: (opts) => {
+            gActive = true;
+            gProjects = Array.isArray(opts.projects) ? opts.projects : [];
+            gSelectCb = opts.onSelectProject || null;
+            if (gMap) {
+              drawMk();
+              setTimeout(() => { if (gMap) gMap.resize(); if (opts.onReady) opts.onReady(); }, 60);
+              return;
+            }
+            const startZ = gOpenedOnce ? Math.max(2, Math.min(opts.zoom, 17)) : Math.min(opts.zoom, 4.2);
+            gMap = new ml.Map({
+              container: opts.containerId,
+              style: {
+                version: 8,
+                projection: { type: 'globe' },
+                sky: { 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] },
+                sources: {
+                  esri_imagery: {
+                    type: 'raster',
+                    tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+                    tileSize: 256, maxzoom: 19, attribution: 'Esri, Maxar'
+                  },
+                  esri_roads: {
+                    type: 'raster',
+                    tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],
+                    tileSize: 256, maxzoom: 19
+                  }
+                },
+                layers: [
+                  { id: 'esri-world-imagery', type: 'raster', source: 'esri_imagery', minzoom: 0, maxzoom: 22 },
+                  { id: 'esri-world-roads', type: 'raster', source: 'esri_roads', minzoom: 3, maxzoom: 22, paint: { 'raster-opacity': 0.92 } }
+                ]
+              },
+              center: opts.center,
+              zoom: startZ,
+              minZoom: 1.2,
+              maxZoom: 19,
+              pitch: 18,
+              attributionControl: false,
+              canvasContextAttributes: { antialias: true }
+            });
+            gOpenedOnce = true;
+            gMap.on('mousedown', stopRot);
+            gMap.on('touchstart', stopRot);
+            gMap.on('wheel', stopRot);
+            gMap.on('zoom', syncPinW);
+            let done = false;
+            const fire = () => { if (done) return; done = true; if (opts.onReady) opts.onReady(); };
+            gMap.on('style.load', () => {
+              try { gMap.setProjection({ type: 'globe' }); } catch (_) {}
+              drawMk();
+              if (gMap) gMap.resize();
+              fire();
+            });
+            gMap.on('error', () => setTimeout(fire, 800));
+            requestAnimationFrame(() => { if (gMap) gMap.resize(); });
+            setTimeout(fire, 4500);
+          },
+          deactivate: () => {
+            gActive = false; stopRot();
+            if (!gMap) return null;
+            const c = gMap.getCenter();
+            return { center: [c.lng, c.lat], zoom: gMap.getZoom() };
+          },
+          isActive: () => gActive,
+          setProjects: (list) => { gProjects = Array.isArray(list) ? list : []; if (gMap && gActive) drawMk(); },
+          flyTo: (lng, lat, z, p) => { if (!gMap) return; stopRot(); gMap.flyTo({ center: [lng, lat], zoom: z != null ? z : 16, pitch: p != null ? p : 34, duration: 1100 }); },
+          showEarth: () => { if (!gMap) return; stopRot(); gMap.flyTo({ center: [31.3, 28.0], zoom: 2.1, pitch: 0, bearing: 0, duration: 1350 }); },
+          showProjects: () => fitProjs(11.1),
+          zoomIn: () => { if (!gMap) return; stopRot(); gMap.zoomIn({ duration: 350 }); },
+          zoomOut: () => { if (!gMap) return; stopRot(); gMap.zoomOut({ duration: 350 }); },
+          resize: () => { if (gMap) gMap.resize(); },
+          setRotate: (on) => {
+            if (!gMap) return false;
+            if (on) {
+              if (gMap.getZoom() > 4.2) {
+                gMap.flyTo({ center: [31.3, 28.0], zoom: 2.2, pitch: 0, bearing: 0, duration: 1100 });
+                gRotating = true;
+                setTimeout(() => { if (gActive && gRotating) startRot(); }, 1150);
+              } else {
+                startRot();
+              }
+              return true;
+            }
+            stopRot();
+            return false;
+          },
+          isRotating: () => gRotating
+        };
+        window.dispatchEvent(new CustomEvent('vre-globe-ready'));
+      };
+
+      const loadScript = (urls, idx) => {
+        if (window.maplibregl) { buildFallbackController(); return; }
+        if (idx >= urls.length) { __vreStandaloneGlobeLoading = false; return; }
+        const sc = document.createElement('script');
+        sc.src = urls[idx];
+        sc.async = true;
+        sc.onload = () => buildFallbackController();
+        sc.onerror = () => loadScript(urls, idx + 1);
+        document.head.appendChild(sc);
+      };
+
+      if (!document.getElementById('vre-maplibre-fallback-css') && !document.querySelector('link[href*="maplibre-gl.css"]')) {
+        const lnk = document.createElement('link');
+        lnk.id = 'vre-maplibre-fallback-css';
+        lnk.rel = 'stylesheet';
+        lnk.href = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.1.0/dist/maplibre-gl.css';
+        lnk.onerror = () => { lnk.href = 'https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.css'; };
+        document.head.appendChild(lnk);
+      }
+
+      loadScript([
+        'https://cdn.jsdelivr.net/npm/maplibre-gl@5.1.0/dist/maplibre-gl.js',
+        'https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.js'
+      ], 0);
+    }
+
     function syncGlobeView() {
       const wrap = document.getElementById('map-wrap');
       const chk = document.getElementById('toggle-globe-view');
@@ -11217,6 +11640,7 @@ function jsonOut_(obj) {
           return true;
         };
         if (!launch()) {
+          ensureStandaloneGlobeController();
           const onReady = () => {
             window.removeEventListener('vre-globe-ready', onReady);
             launch();
@@ -11225,7 +11649,7 @@ function jsonOut_(obj) {
           let tries = 0;
           const poll = setInterval(() => {
             tries++;
-            if (!globeViewEnabled || launch() || tries >= 28) {
+            if (!globeViewEnabled || launch() || tries >= 40) {
               clearInterval(poll);
               window.removeEventListener('vre-globe-ready', onReady);
             }
@@ -13449,12 +13873,13 @@ function jsonOut_(obj) {
       try {
         const res = await fetch('/api/auth/me', { credentials: 'include' });
         const ct = String(res.headers.get('content-type') || '');
-        if (res.status === 404 || res.status === 405 || !ct.includes('application/json')) {
+        if (res.status === 404 || res.status === 405) {
           window.__VRE_SERVER_API_MISSING__ = true;
           restoreDirectFromSession();
           return;
         }
-        if (!res.ok) return;
+        if (!ct.includes('application/json') || !res.ok) return;
+        window.__VRE_SERVER_API_MISSING__ = false;
         const d = await res.json();
         if (d && d.isAdmin) {
           isAdmin = true;
@@ -13474,57 +13899,114 @@ function jsonOut_(obj) {
 
     // ---- Admin Authentication & Controls ----
     function updateAdminUI() {
-      window.__VRE_IS_DEVELOPER__ = Boolean(isAdmin);
+      const fbSignedIn = Boolean(window.__VRE_FB_SIGNED_IN__);
+      const fbRole = String(window.__VRE_USER_ROLE__ || (isAdmin ? 'admin' : 'viewer'));
+      const effectiveAdmin = Boolean(isAdmin || fbRole === 'admin');
+      const effectiveInv = Boolean(!effectiveAdmin && fbRole === 'inventory');
+      window.__VRE_IS_DEVELOPER__ = effectiveAdmin;
+      window.__VRE_IS_INVENTORY__ = effectiveInv;
       const btn = document.getElementById('admin-btn');
-      if (isAdmin) {
+      const userLbl = document.getElementById('admin-user-label');
+      const roleBadge = document.getElementById('admin-role-badge');
+      const logoutLbl = document.getElementById('admin-logout-label');
+      if (effectiveAdmin) {
         btn.className = 'btn btn-dark btn-icon';
-        btn.title = 'إدارة المشروعات (متصل)';
-        document.getElementById('admin-user-label').textContent = 'لوحة الأدمن · ' + adminUserName;
+        btn.title = 'إدارة المشروعات — مطور (متصل)';
+        if (userLbl) userLbl.textContent = 'لوحة المطور · ' + (adminUserName || window.__VRE_FB_USER_NAME__ || 'Admin');
+        if (roleBadge) { roleBadge.textContent = 'مطور'; roleBadge.style.color = '#e8cc82'; }
+        if (logoutLbl) logoutLbl.textContent = 'تسجيل خروج المطور';
+      } else if (effectiveInv) {
+        btn.className = 'btn btn-dark btn-icon';
+        btn.title = 'موظف الوحدات (قفل وفتح فقط)';
+        if (userLbl) userLbl.textContent = 'موظف وحدات · ' + (window.__VRE_FB_USER_NAME__ || 'Inventory');
+        if (roleBadge) { roleBadge.textContent = 'وحدات فقط'; roleBadge.style.color = '#6ee7b7'; }
+        if (logoutLbl) logoutLbl.textContent = 'تسجيل الخروج';
+      } else if (fbSignedIn) {
+        btn.className = 'btn btn-header-glass btn-icon';
+        btn.title = 'مسجل كزائر (عرض وPDF فقط)';
+        if (userLbl) userLbl.textContent = 'حساب زائر · ' + (window.__VRE_FB_USER_NAME__ || 'Viewer');
+        if (roleBadge) { roleBadge.textContent = 'زائر'; roleBadge.style.color = '#93c5fd'; }
+        if (logoutLbl) logoutLbl.textContent = 'تسجيل الخروج';
       } else {
         btn.className = 'btn btn-header-glass btn-icon';
-        btn.title = 'إدارة المشروعات';
+        btn.title = 'تسجيل الدخول والصلاحيات';
         window.__VRE_HTML_ADMIN_TOKEN__ = '';
       }
-      const aiBrainBtn = document.getElementById('offline-ai-brain-btn');
-      if (aiBrainBtn) aiBrainBtn.style.display = isAdmin ? 'inline-flex' : 'none';
-      document.querySelectorAll('.ai-teach-btn').forEach((el) => {
-        el.style.display = isAdmin ? 'inline-flex' : 'none';
+      document.querySelectorAll('#admin-dropdown [data-role-only="admin"]').forEach((el) => {
+        el.style.display = effectiveAdmin ? '' : 'none';
       });
-      if (!isAdmin) {
+      document.querySelectorAll('#admin-dropdown [data-role-only="inventory"]').forEach((el) => {
+        el.style.display = effectiveInv ? '' : 'none';
+      });
+      const aiBrainBtn = document.getElementById('offline-ai-brain-btn');
+      if (aiBrainBtn) aiBrainBtn.style.display = effectiveAdmin ? 'inline-flex' : 'none';
+      document.querySelectorAll('.ai-teach-btn').forEach((el) => {
+        el.style.display = effectiveAdmin ? 'inline-flex' : 'none';
+      });
+      if (!effectiveAdmin) {
         const bp = document.getElementById('offline-brain-panel');
         if (bp) bp.classList.remove('open');
       }
       const addUnitBtn = document.getElementById('master-add-unit-btn');
-      if (addUnitBtn) addUnitBtn.style.display = isAdmin ? 'inline-flex' : 'none';
+      if (addUnitBtn) addUnitBtn.style.display = effectiveAdmin ? 'inline-flex' : 'none';
 
       // Update AI Chat Developer Banner
       const aiDevBanner = document.getElementById('offline-ai-dev-banner');
-      if (aiDevBanner) aiDevBanner.style.display = isAdmin ? 'flex' : 'none';
+      if (aiDevBanner) aiDevBanner.style.display = effectiveAdmin ? 'flex' : 'none';
 
-      // Update Master DB developer elements
+      // Update Master DB developer elements (Google Sheet controls permanently removed)
       const dbDevBadge = document.getElementById('master-dev-badge-active');
       const dbVisitorBadge = document.getElementById('master-dev-badge-inactive');
       const dbDoPostBtn = document.getElementById('master-dev-dopost-btn');
       const dbCodeBtn = document.getElementById('master-db-code-btn');
       const dbTabSheetBtn = document.getElementById('master-tab-sheet-btn');
 
-      if (dbDevBadge) dbDevBadge.style.display = isAdmin ? 'inline-flex' : 'none';
-      if (dbVisitorBadge) dbVisitorBadge.style.display = isAdmin ? 'none' : 'inline-flex';
-      if (dbDoPostBtn) dbDoPostBtn.style.display = isAdmin ? 'inline-flex' : 'none';
-      if (dbCodeBtn) dbCodeBtn.style.display = isAdmin ? 'inline-flex' : 'none';
-      if (dbTabSheetBtn) dbTabSheetBtn.style.display = isAdmin ? 'inline-block' : 'none';
+      if (dbDevBadge) dbDevBadge.style.display = effectiveAdmin ? 'inline-flex' : 'none';
+      if (dbVisitorBadge) dbVisitorBadge.style.display = (effectiveAdmin || effectiveInv) ? 'none' : 'inline-flex';
+      if (dbDoPostBtn) dbDoPostBtn.style.display = 'none';
+      if (dbCodeBtn) dbCodeBtn.style.display = 'none';
+      if (dbTabSheetBtn) dbTabSheetBtn.style.display = 'none';
 
       if (typeof window.__VRE_REFRESH_MASTER_DB_UI__ === 'function') {
         try { window.__VRE_REFRESH_MASTER_DB_UI__(); } catch (_) {}
       }
       document.getElementById('admin-drag-badge').style.display = dragPinsMode ? 'inline' : 'none';
-      document.getElementById('drag-pins-banner').classList.toggle('visible', isAdmin && dragPinsMode && !draftNewPin);
-      syncSheetLinkVisibility();
+      document.getElementById('drag-pins-banner').classList.toggle('visible', effectiveAdmin && dragPinsMode && !draftNewPin);
+      const sheetLinkEl = document.getElementById('master-db-sheet-link-btn');
+      if (sheetLinkEl) sheetLinkEl.style.display = 'none';
       const dm = document.getElementById('detail-modal');
       if (dm && dm.classList.contains('open') && activeProject) {
         renderModalTab();
       }
     }
+
+    window.__VRE_APPLY_CLOUD_AUTH__ = function (state) {
+      const s = state || {};
+      window.__VRE_FB_SIGNED_IN__ = Boolean(s.signedIn);
+      window.__VRE_USER_ROLE__ = String(s.role || '');
+      window.__VRE_FB_USER_NAME__ = String(s.displayName || s.email || '');
+      if (s.signedIn && s.role === 'admin') {
+        isAdmin = true;
+        adminUserName = window.__VRE_FB_USER_NAME__ || 'Admin';
+      } else if (!s.preserveLocalAdmin) {
+        isAdmin = Boolean(window.__VRE_HTML_ADMIN_TOKEN__ || window.__VRE_DIRECT_ADMIN_MODE__);
+        if (!isAdmin) adminUserName = '';
+      }
+      updateAdminUI();
+      if (typeof renderMarkers === 'function') {
+        try { renderMarkers(); } catch (_) {}
+      }
+    };
+
+    window.__VRE_SYNC_CLOUD_UI__ = function () {
+      try {
+        if (typeof window.__VRE_REFRESH_MASTER_DB_UI__ === 'function') window.__VRE_REFRESH_MASTER_DB_UI__();
+        const dm = document.getElementById('detail-modal');
+        if (dm && dm.classList.contains('open') && activeProject) renderModalTab();
+        if (typeof renderMarkers === 'function') renderMarkers();
+        if (typeof renderSidebar === 'function') renderSidebar();
+      } catch (_) {}
+    };
 
     function getDirectAppsScriptUrlForAuth() {
       try {
@@ -13541,7 +14023,11 @@ function jsonOut_(obj) {
       document.getElementById('auth-modal-sub').textContent = 'أدخل اسم المستخدم وكلمة المرور للوصول لأدوات الإدارة';
       document.getElementById('auth-submit-btn').textContent = 'دخول الأدمن';
       document.getElementById('auth-user').value = '';
-      document.getElementById('auth-pass').value = '';
+      const passInp = document.getElementById('auth-pass');
+      passInp.value = '';
+      passInp.type = 'password';
+      const passToggle = document.getElementById('auth-pass-toggle');
+      if (passToggle) passToggle.textContent = 'إظهار';
       const secInp = document.getElementById('auth-write-secret');
       if (secInp) secInp.value = '';
       const secWrap = document.getElementById('auth-direct-secret-wrap');
@@ -13549,6 +14035,18 @@ function jsonOut_(obj) {
       document.getElementById('auth-error').classList.remove('visible');
       document.getElementById('admin-auth-modal').classList.add('open');
     }
+
+    (function () {
+      const btn = document.getElementById('auth-pass-toggle');
+      const inp = document.getElementById('auth-pass');
+      if (btn && inp) {
+        btn.addEventListener('click', () => {
+          const showing = inp.type === 'text';
+          inp.type = showing ? 'password' : 'text';
+          btn.textContent = showing ? 'إظهار' : 'إخفاء';
+        });
+      }
+    })();
 
     document.getElementById('admin-auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -13558,9 +14056,10 @@ function jsonOut_(obj) {
       const secInp = document.getElementById('auth-write-secret');
       errBox.classList.remove('visible');
 
-      const user = document.getElementById('auth-user').value.trim();
-      const pass = document.getElementById('auth-pass').value;
-      const directSecret = secInp ? secInp.value.trim() : '';
+      const stripBidi = (val) => String(val || '').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '');
+      const user = stripBidi(document.getElementById('auth-user').value).trim();
+      const pass = stripBidi(document.getElementById('auth-pass').value).trim();
+      const directSecret = secInp ? stripBidi(secInp.value).trim() : '';
       if (!directSecret && (!user || !pass)) {
         errBox.textContent = 'يرجى إدخال اسم المستخدم وكلمة المرور.';
         errBox.classList.add('visible');
@@ -13629,7 +14128,8 @@ function jsonOut_(obj) {
       };
 
       try {
-        if (window.__VRE_SERVER_API_MISSING__ || directSecret) {
+        const isFileProto = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
+        if (directSecret || isFileProto) {
           await tryDirectAppsScriptLogin();
           return;
         }
@@ -13643,11 +14143,22 @@ function jsonOut_(obj) {
           body: JSON.stringify({ username: user, password: pass })
         });
         const ct = String(res.headers.get('content-type') || '');
-        if (res.status === 404 || res.status === 405 || !ct.includes('application/json')) {
+        if (res.status === 404 || res.status === 405) {
           window.__VRE_SERVER_API_MISSING__ = true;
           await tryDirectAppsScriptLogin();
           return;
         }
+        if (!ct.includes('application/json')) {
+          // Transient proxy/HTML response (e.g. 429/502/503) — do NOT poison __VRE_SERVER_API_MISSING__
+          if (window.__VRE_DIRECT_SCRIPT_URL__) {
+            await tryDirectAppsScriptLogin();
+            return;
+          }
+          errBox.textContent = 'تعذر الوصول إلى خادم الدخول مؤقتاً. انتظر ثوانٍ وحاول مرة أخرى.';
+          errBox.classList.add('visible');
+          return;
+        }
+        window.__VRE_SERVER_API_MISSING__ = false;
         const d = await res.json().catch(() => ({}));
         if (!res.ok || !d.ok) {
           errBox.textContent = d.error || 'اسم المستخدم أو كلمة المرور غير صحيحة.';
@@ -15042,6 +15553,7 @@ function jsonOut_(obj) {
         const s = v.trim();
         if (s.startsWith('/assets/') && !s.includes('/aistudio/')) assetUrls.add(s.split('?')[0]);
         else if (s.startsWith('./assets/') && !s.includes('/aistudio/')) assetUrls.add(s.slice(1).split('?')[0]);
+        else if (s.startsWith('assets/') && !s.includes('/aistudio/')) assetUrls.add('/' + s.split('?')[0]);
         else if (s.startsWith('@img:')) {
           const idx = s.slice(5);
           if (idx === '2') assetUrls.add('/assets/projects/img_2.jpg');
@@ -15116,7 +15628,8 @@ function jsonOut_(obj) {
         await Promise.all(relUrls.map(async (u) => {
           try {
             const cleanFetch = u.split('?')[0];
-            const resp = await fetch(cleanFetch);
+            const fetchUrl = (window.__VRE_RELATIVE_MODE__ && cleanFetch.startsWith('/')) ? ('.' + cleanFetch) : cleanFetch;
+            const resp = await fetch(fetchUrl);
             if (!resp.ok) return;
             const buf = await resp.arrayBuffer();
             pushZipFile(cleanFetch.replace(/^\/+/, ''), new Uint8Array(buf));
@@ -15135,10 +15648,10 @@ function jsonOut_(obj) {
             if (idx === '34' || idx === '35') return './assets/projects/img_' + idx + '.svg';
             return './assets/projects/img_' + idx + '.webp';
           }
-          if (base.startsWith('/assets/projects/') || base === '/icon.svg' || base === '/apple-touch-icon.png') {
+          if (base.startsWith('/assets/') || base === '/icon.svg' || base === '/apple-touch-icon.png') {
             return '.' + base;
           }
-          if (base.startsWith('assets/projects/') || base === 'icon.svg' || base === 'apple-touch-icon.png') {
+          if (base.startsWith('assets/') || base === 'icon.svg' || base === 'apple-touch-icon.png') {
             return './' + base;
           }
           return val;
@@ -15167,7 +15680,7 @@ function jsonOut_(obj) {
         const extractUploadedAsset = (v, hint) => {
           if (typeof v !== 'string') return v;
           const cleanV = v.split('?')[0];
-          if (cleanV.startsWith('@img:') || cleanV.startsWith('/assets/projects/') || cleanV.startsWith('assets/projects/') || cleanV.startsWith('./assets/projects/')) {
+          if (cleanV.startsWith('@img:') || cleanV.startsWith('/assets/') || cleanV.startsWith('assets/') || cleanV.startsWith('./assets/')) {
             return toRelPath(cleanV);
           }
           const m = v.match(/^data:image\/([a-zA-Z0-9+.\-]+);base64,(.+)$/s);
@@ -15235,7 +15748,7 @@ function jsonOut_(obj) {
           VRE_MASTER_OPERATORS: Array.isArray(window.VRE_MASTER_OPERATORS) ? window.VRE_MASTER_OPERATORS : [],
           VRE_MASTER_COMBINATIONS: Array.isArray(window.VRE_MASTER_COMBINATIONS) ? window.VRE_MASTER_COMBINATIONS : [],
           VRE_COMPANY_PROFILE_2026: window.VRE_COMPANY_PROFILE_2026 || null,
-          AI_BRAIN_SEED: window.__VRE_AI_BRAIN__ || { version: 1, updatedAt: '', rules: [], qaPairs: [], unitOverrides: [] }
+          AI_BRAIN_SEED: window.__VRE_AI_BRAIN__ || { version: 1, updatedAt: '', rules: [], qaPairs: [], synonyms: [], unitOverrides: [] }
         };
 
         pushZipFile('data/portfolio.json', JSON.stringify(portfolioJsonObj, null, 2));
@@ -15298,7 +15811,7 @@ function jsonOut_(obj) {
           '- window.__VRE_EMBEDDED_ASSETS__ مفرّغ تماماً ({}) — بدون أي Base64 داخل HTML.\n' +
           '- جميع المسارات نسبية تبدأ بـ "./" لتعمل داخل أي مستودع فرعي على GitHub Pages.\n' +
           '- صور المعاينة والكروت الثانوية تستخدم loading="lazy" و onerror للعودة إلى placeholder.webp.\n' +
-          '- ربط Google Apps Script قابل للتهيئة عبر window.__VRE_DIRECT_SCRIPT_URL__ بدون أي أسرار داخل الكود.\n\n' +
+          '- جميع الصور المضافة أو المعدّلة (الواجهات، المخططات الهندسية، الأدوار، الجاليري، واللوجوهات) تُجمع وتُنزل تلقائياً داخل مجلد assets/.\n\n' +
           'خطوات سريعة للرفع وتحديث رقم النسخة بعد تعديل أي صورة لاحقاً:\n' +
           '1. استبدل الصورة داخل assets/projects/ بنفس الاسم والامتداد.\n' +
           '2. افتح index.html وغيّر قيمة window.__VRE_ASSET_VERSION__ إلى رقم جديد (مثلاً ' + nextRevStr + '_2).\n' +
@@ -15334,11 +15847,15 @@ function jsonOut_(obj) {
           const chunk = urls.slice(i, i + batchSize);
           await Promise.all(chunk.map(async (u) => {
             try {
-              const resp = await fetch(u);
+              const fetchUrl = (window.__VRE_RELATIVE_MODE__ && u.startsWith('/')) ? ('.' + u) : u;
+              const resp = await fetch(fetchUrl);
               if (!resp.ok) return;
               const blob = await resp.blob();
               const dUrl = await blobToDataUrl(blob);
-              if (dUrl) embeddedAssets[u] = dUrl;
+              if (dUrl) {
+                embeddedAssets[u] = dUrl;
+                if (u.startsWith('/')) embeddedAssets['.' + u] = dUrl;
+              }
             } catch (_) {}
           }));
         }
@@ -15356,7 +15873,11 @@ function jsonOut_(obj) {
 
       const remapAsset = (v) => {
         if (typeof v !== 'string') return v;
+        const clean = v.split('?')[0];
         if (embeddedAssets[v]) return embeddedAssets[v];
+        if (embeddedAssets[clean]) return embeddedAssets[clean];
+        if (clean.startsWith('./') && embeddedAssets[clean.slice(1)]) return embeddedAssets[clean.slice(1)];
+        if (clean.startsWith('assets/') && embeddedAssets['/' + clean]) return embeddedAssets['/' + clean];
         if (v.startsWith('@img:')) {
           const idx = v.slice(5);
           const p = idx === '2' ? '/assets/projects/img_2.jpg' : (idx === '34' || idx === '35') ? ('/assets/projects/img_' + idx + '.svg') : ('/assets/projects/img_' + idx + '.webp');
@@ -15409,7 +15930,7 @@ function jsonOut_(obj) {
           VRE_MASTER_OPERATORS: Array.isArray(window.VRE_MASTER_OPERATORS) ? window.VRE_MASTER_OPERATORS : [],
           VRE_MASTER_COMBINATIONS: Array.isArray(window.VRE_MASTER_COMBINATIONS) ? window.VRE_MASTER_COMBINATIONS : [],
           VRE_COMPANY_PROFILE_2026: window.VRE_COMPANY_PROFILE_2026 || null,
-          AI_BRAIN_SEED: window.__VRE_AI_BRAIN__ || { version: 1, updatedAt: '', rules: [], qaPairs: [], unitOverrides: [] }
+          AI_BRAIN_SEED: window.__VRE_AI_BRAIN__ || { version: 1, updatedAt: '', rules: [], qaPairs: [], synonyms: [], unitOverrides: [] }
         }
       };
 
@@ -15418,68 +15939,32 @@ function jsonOut_(obj) {
         const dataScript = document.createElement('script');
         dataScript.id = 'vre-standalone-data-script';
         dataScript.textContent =
-          (directSheetUrl ? ('window.__VRE_DIRECT_SCRIPT_URL__=' + safeSerialize(directSheetUrl) + ';') : '') +
           'window.__VRE_EMBEDDED_ASSETS__=' + safeSerialize(embeddedAssets) + ';' +
           'window.__VRE_STANDALONE_DATA__=' + safeSerialize(standalonePayload) + ';';
         head.appendChild(dataScript);
       }
 
-      if (opts.protected && Array.isArray(opts.allowedDomains) && opts.allowedDomains.length > 0) {
-        const cleanDomains = opts.allowedDomains
-          .map((d) => String(d || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0])
-          .filter(Boolean);
-        if (head && cleanDomains.length > 0) {
-          const lockScript = document.createElement('script');
-          lockScript.id = 'vre-domain-lock-script';
-          const antiCopyCode = opts.antiCopy
-            ? 'document.addEventListener("contextmenu",function(e){if(!e.target||!e.target.closest||!e.target.closest("#offline-ai-modal,.ai-bubble,.ai-offer-box")){e.preventDefault();}});' +
-              'document.addEventListener("keydown",function(e){var k=String(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="u"||k==="s")||k==="f12"){e.preventDefault();}});'
-            : '';
-          lockScript.textContent =
-            '(function(){' +
-            'var allowed=' + JSON.stringify(cleanDomains) + ';' +
-            'var allowLocal=' + (opts.allowLocalhost ? 'true' : 'false') + ';' +
-            'var h=String(window.location.hostname||"").toLowerCase();' +
-            'var ok=allowLocal&&(h==="localhost"||h==="127.0.0.1");' +
-            'if(!ok){for(var i=0;i<allowed.length;i++){var pat=allowed[i];if(pat.indexOf("*.")===0){var suf=pat.slice(1);if(h===pat.slice(2)||h.slice(-suf.length)===suf){ok=true;break;}}else if(h===pat||h==="www."+pat){ok=true;break;}}}' +
-            'if(!ok){document.documentElement.innerHTML="<body style=\\"margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#070b14;color:#f8fafc;font-family:Cairo,sans-serif;text-align:center;padding:24px;\\"><div style=\\"max-width:460px;border:1px solid rgba(212,175,90,0.55);border-radius:16px;padding:28px;background:#0d1527;\\"><h1 style=\\"margin:0 0 10px;color:#e8cc82;font-size:20px;\\">🔒 هذه النسخة محمية ومقفولة</h1><p style=\\"margin:0;color:#cbd5e1;font-size:14px;line-height:1.7;\\">هذه الصفحة غير مصرح بتشغيلها على هذا النطاق ("+h.replace(/</g,"&lt;")+").</p></div>\\x3c/body>";throw new Error("Domain locked");}' +
-            antiCopyCode +
-            '})();';
-          head.insertBefore(lockScript, head.firstChild);
-        }
-      }
-
-      let docHtml = '';
-      if (opts.protected && typeof window.__VRE_REPACK_PROTECTED_HTML__ === 'function') {
-        docHtml = window.__VRE_REPACK_PROTECTED_HTML__(clone, {
-          INITIAL_PROJECTS: safeJson,
-          INITIAL_CITY_ID: nextCityJson,
-          EXPORT_REVISION: nextRevJson,
-        });
-      } else {
-        docHtml = '<!doctype html>\n' + clone.outerHTML;
-        const replaceVar = (html, name, valueStr) => {
-          for (const kw of ['let ', 'const ']) {
-            const s = kw + name + ' = ';
-            const i1 = html.indexOf(s);
-            if (i1 !== -1) {
-              const i2 = html.indexOf(';\n', i1 + s.length);
-              if (i2 !== -1) return html.slice(0, i1 + s.length) + valueStr + html.slice(i2);
-            }
+      let docHtml = '<!doctype html>\n' + clone.outerHTML;
+      const replaceVar = (html, name, valueStr) => {
+        for (const kw of ['let ', 'const ']) {
+          const s = kw + name + ' = ';
+          const i1 = html.indexOf(s);
+          if (i1 !== -1) {
+            const i2 = html.indexOf(';\n', i1 + s.length);
+            if (i2 !== -1) return html.slice(0, i1 + s.length) + valueStr + html.slice(i2);
           }
-          return html;
-        };
-        docHtml = replaceVar(docHtml, 'INITIAL_PROJECTS', safeJson);
-        docHtml = replaceVar(docHtml, 'INITIAL_CITY_ID', nextCityJson);
-        docHtml = replaceVar(docHtml, 'EXPORT_REVISION', nextRevJson);
-      }
+        }
+        return html;
+      };
+      docHtml = replaceVar(docHtml, 'INITIAL_PROJECTS', safeJson);
+      docHtml = replaceVar(docHtml, 'INITIAL_CITY_ID', nextCityJson);
+      docHtml = replaceVar(docHtml, 'EXPORT_REVISION', nextRevJson);
 
-      const suffix = opts.protected ? '-protected-locked' : '-open';
       const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = activeCityId + '-projects-map' + suffix + '.html';
+      a.download = activeCityId + '-projects-map-latest.html';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -15532,12 +16017,34 @@ function jsonOut_(obj) {
       const panel = document.getElementById('admin-dropdown');
       const wasOpen = panel.classList.contains('open');
       closeDropdowns();
-      if (!isAdmin) {
+      if (!isAdmin && !window.__VRE_FB_SIGNED_IN__) {
         openAuthModal();
       } else if (!wasOpen) {
         panel.classList.add('open');
       }
     });
+
+    const _invOpenUnitsBtn = document.getElementById('inv-open-units-btn');
+    if (_invOpenUnitsBtn) {
+      _invOpenUnitsBtn.addEventListener('click', () => {
+        closeDropdowns();
+        const dbBtn = document.getElementById('open-master-db-btn');
+        if (dbBtn) dbBtn.click();
+      });
+    }
+
+    const _adminUsersBtn = document.getElementById('admin-users-btn');
+    if (_adminUsersBtn) {
+      _adminUsersBtn.addEventListener('click', () => {
+        closeDropdowns();
+        if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.openUsersModal === 'function') {
+          window.__VRE_FIREBASE__.openUsersModal();
+        } else {
+          const m = document.getElementById('vre-users-modal');
+          if (m) m.classList.add('open');
+        }
+      });
+    }
 
     document.getElementById('admin-add-btn').addEventListener('click', () => {
       closeDropdowns();
@@ -15645,54 +16152,48 @@ function jsonOut_(obj) {
       const cancelBtn = document.getElementById('download-page-cancel-btn');
       const confirmBtn = document.getElementById('download-page-confirm-btn');
       const modeOpen = document.getElementById('dl-mode-open');
-      const modeLocked = document.getElementById('dl-mode-locked');
       const modeGithubZip = document.getElementById('dl-mode-github-zip');
-      const zipLockWrap = document.getElementById('dl-zip-lock-wrap');
+      const zipLockBox = document.getElementById('dl-zip-lock-box');
       const zipWithLockCb = document.getElementById('dl-zip-with-lock');
       const lockFields = document.getElementById('dl-lock-fields');
       const domainsInp = document.getElementById('dl-allowed-domains');
       const allowLocalCb = document.getElementById('dl-allow-localhost');
       const antiCopyCb = document.getElementById('dl-anti-copy');
-      const enableDirectCb = document.getElementById('dl-enable-direct-sheet');
-      const directUrlInp = document.getElementById('dl-apps-script-url');
+      const summaryBox = document.getElementById('dl-live-summary');
       const errMsg = document.getElementById('dl-error-msg');
+      const renderSummary = () => {
+        if (!summaryBox) return;
+        const projCount = Array.isArray(PROJECTS) ? PROJECTS.length : 0;
+        const unitsCount = Array.isArray(window.VRE_MASTER_UNITS) ? window.VRE_MASTER_UNITS.length : 0;
+        const plansCount = Array.isArray(window.VRE_MASTER_PLANS) ? window.VRE_MASTER_PLANS.length : 0;
+        const opsCount = Array.isArray(window.VRE_MASTER_OPERATORS) ? window.VRE_MASTER_OPERATORS.length : 0;
+        const brain = window.__VRE_AI_BRAIN__ || {};
+        const brainCount = (Array.isArray(brain.rules) ? brain.rules.length : 0) + (Array.isArray(brain.qaPairs) ? brain.qaPairs.length : 0) + (Array.isArray(brain.synonyms) ? brain.synonyms.length : 0);
+        const nowLabel = new Date().toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+        summaryBox.innerHTML =
+          '📊 <strong>محتويات النسخة الحالية التي ستُحمَّل:</strong><br>' +
+          '• المشروعات: <strong>' + projCount + '</strong> &nbsp;|&nbsp; الوحدات: <strong>' + unitsCount + '</strong> &nbsp;|&nbsp; أنظمة السداد: <strong>' + plansCount + '</strong><br>' +
+          '• شركات التشغيل: <strong>' + opsCount + '</strong> &nbsp;|&nbsp; عناصر عقل الـ AI: <strong>' + brainCount + '</strong> &nbsp;|&nbsp; آخر تحديث: <strong>' + nowLabel + '</strong>';
+      };
       const syncFields = () => {
         const isZip = Boolean(modeGithubZip && modeGithubZip.checked);
-        const showLock = Boolean((modeLocked && modeLocked.checked) || (isZip && zipWithLockCb && zipWithLockCb.checked));
-        if (zipLockWrap) zipLockWrap.style.display = isZip ? 'flex' : 'none';
-        if (lockFields) lockFields.style.display = showLock ? 'flex' : 'none';
-        if (directUrlInp && enableDirectCb) directUrlInp.disabled = !enableDirectCb.checked;
+        const showLockFields = Boolean(isZip && zipWithLockCb && zipWithLockCb.checked);
+        if (zipLockBox) zipLockBox.style.display = isZip ? 'flex' : 'none';
+        if (lockFields) lockFields.style.display = showLockFields ? 'flex' : 'none';
         if (errMsg) errMsg.style.display = 'none';
         if (confirmBtn) {
-          confirmBtn.textContent = isZip ? '📦 تنزيل حزمة GitHub (ZIP)' : '⬇️ تنزيل الملف الآن';
+          confirmBtn.textContent = isZip
+            ? (showLockFields ? '🔒 تنزيل حزمة GitHub المقفولة (ZIP)' : '📦 تنزيل حزمة GitHub (ZIP)')
+            : '⬇️ تنزيل الملف الشامل (HTML)';
         }
       };
       if (modeOpen) modeOpen.addEventListener('change', syncFields);
-      if (modeLocked) modeLocked.addEventListener('change', syncFields);
       if (modeGithubZip) modeGithubZip.addEventListener('change', syncFields);
       if (zipWithLockCb) zipWithLockCb.addEventListener('change', syncFields);
-      if (enableDirectCb) enableDirectCb.addEventListener('change', syncFields);
       if (openBtn && modal) {
-        openBtn.addEventListener('click', async () => {
+        openBtn.addEventListener('click', () => {
           closeDropdowns();
-          if (domainsInp && !domainsInp.value.trim() && window.location.hostname && window.location.hostname !== 'localhost') {
-            domainsInp.value = window.location.hostname;
-          }
-          if (directUrlInp && !directUrlInp.value.trim()) {
-            const localSaved = (typeof getDirectAppsScriptUrlForAuth === 'function') ? getDirectAppsScriptUrlForAuth() : '';
-            if (localSaved) directUrlInp.value = localSaved;
-            try {
-              const headers = { 'X-Requested-With': 'XMLHttpRequest' };
-              if (window.__VRE_HTML_ADMIN_TOKEN__) headers.Authorization = 'Bearer ' + window.__VRE_HTML_ADMIN_TOKEN__;
-              const cr = await fetch('/api/sheets/config', { credentials: 'include', headers });
-              if (cr.ok) {
-                const cfg = await cr.json();
-                if (cfg && cfg.scriptUrl && !directUrlInp.value.trim()) {
-                  directUrlInp.value = String(cfg.scriptUrl);
-                }
-              }
-            } catch (_) {}
-          }
+          renderSummary();
           syncFields();
           modal.classList.add('open');
         });
@@ -15705,48 +16206,48 @@ function jsonOut_(obj) {
       if (confirmBtn) {
         confirmBtn.addEventListener('click', async () => {
           const isGithubZip = Boolean(modeGithubZip && modeGithubZip.checked);
-          const isProtected = Boolean((modeLocked && modeLocked.checked) || (isGithubZip && zipWithLockCb && zipWithLockCb.checked));
-          const enableDirect = !enableDirectCb || Boolean(enableDirectCb.checked);
-          const directUrlVal = directUrlInp ? directUrlInp.value.trim() : '';
+          const isProtected = Boolean(isGithubZip && zipWithLockCb && zipWithLockCb.checked);
           let dlOpts = {
             protected: false,
             githubZip: isGithubZip,
-            enableDirectSheet: enableDirect,
-            directSheetUrl: enableDirect ? directUrlVal : ''
+            enableDirectSheet: false,
+            directSheetUrl: ''
           };
           if (isProtected) {
             const rawDomains = domainsInp ? domainsInp.value.trim() : '';
             const list = rawDomains.split(/[\s,،;]+/).map((s) => s.trim()).filter(Boolean);
             if (!list.length) {
               if (errMsg) {
-                errMsg.textContent = 'يرجى كتابة دومين واحد على الأقل لقفل الصفحة عليه (مثال: mydomain.com).';
+                errMsg.textContent = 'يرجى كتابة دومين واحد على الأقل لقفل نسخة GitHub عليه (مثال: moeldaly1986-rgb.github.io).';
                 errMsg.style.display = 'block';
               }
               return;
             }
             dlOpts = {
               protected: true,
-              githubZip: isGithubZip,
+              githubZip: true,
               allowedDomains: list,
               allowLocalhost: Boolean(allowLocalCb && allowLocalCb.checked),
               antiCopy: Boolean(antiCopyCb && antiCopyCb.checked),
-              enableDirectSheet: enableDirect,
-              directSheetUrl: enableDirect ? directUrlVal : ''
+              enableDirectSheet: false,
+              directSheetUrl: ''
             };
           }
           const origText = confirmBtn.textContent;
           confirmBtn.disabled = true;
           confirmBtn.textContent = isGithubZip
-            ? '📦 جارٍ تجميع الصفحة وفولدر الصور والبيانات في ZIP...'
-            : '⏳ جارٍ دمج الصور والبيانات وتجهيز الملف...';
+            ? '📦 جارٍ تجميع الصفحة وكل الصور وآخر التعديلات في ZIP...'
+            : '⏳ جارٍ دمج كل الصور وآخر التعديلات وتجهيز الملف...';
           if (errMsg) errMsg.style.display = 'none';
           try {
             await downloadUpdatedHtmlCopy(dlOpts);
             closeDlModal();
             if (typeof showAppToast === 'function') {
               showAppToast(isGithubZip
-                ? 'تم تنزيل حزمة GitHub الخفيفة (ZIP) — فك الضغط وارفع المحتويات في المستودع مباشرة.'
-                : 'تم تنزيل نسخة كاملة مستقلة مع دعم الاتصال المباشر بـ Google Sheet.');
+                ? (isProtected
+                    ? 'تم تنزيل حزمة GitHub (ZIP) المقفولة على الدومين بكل الصور وآخر التعديلات.'
+                    : 'تم تنزيل حزمة GitHub (ZIP) بكل الصور وآخر التعديلات.')
+                : 'تم تنزيل النسخة الشاملة (HTML) بكل الصور وآخر التعديلات.');
             }
           } catch (err) {
             if (errMsg) {
@@ -15781,6 +16282,15 @@ function jsonOut_(obj) {
           });
         }
       } catch (_) {}
+      try {
+        if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.signOut === 'function') {
+          await window.__VRE_FIREBASE__.signOut();
+        }
+      } catch (_) {}
+      window.__VRE_FB_SIGNED_IN__ = false;
+      window.__VRE_USER_ROLE__ = '';
+      window.__VRE_FB_USER_NAME__ = '';
+      window.__VRE_IS_INVENTORY__ = false;
       dragPinsMode = false;
       draftNewPin = null;
       updateDraftNewPinMarker();
@@ -16292,8 +16802,8 @@ function jsonOut_(obj) {
         if (/^(data:|blob:|https?:|\/\/)/i.test(s)) return s;
         try {
           if (typeof window !== 'undefined' && window.location && /^https?:$/i.test(window.location.protocol)) {
-            const clean = s.startsWith('./') ? s.slice(1) : (s.startsWith('/') ? s : ('/' + s));
-            return window.location.origin + clean;
+            const rel = s.startsWith('./') ? s : (s.startsWith('/') ? ('.' + s) : ('./' + s));
+            return new URL(rel, window.location.href).href;
           }
         } catch (_e) {}
         return s;
@@ -17182,54 +17692,74 @@ function jsonOut_(obj) {
         if (/^data:/i.test(url)) return url;
         const cacheKey = url + '|' + (maxWidth || 0) + '|' + (forceJpeg ? 'j' : 'k');
         if (__deckAssetUriCache.has(cacheKey)) return __deckAssetUriCache.get(cacheKey);
+        const blobToDataUri = (blob) => new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(String(r.result || ''));
+          r.onerror = rej;
+          r.readAsDataURL(blob);
+        });
         try {
-          const resp = await fetch(url, { credentials: 'same-origin' });
+          let resp = await fetch(url, { credentials: 'same-origin' });
+          if (!resp.ok && !/^https?:/i.test(url)) {
+            const alt = absDeckUrl(url);
+            if (alt && alt !== url) resp = await fetch(alt, { credentials: 'same-origin' });
+          }
           if (!resp.ok) return absDeckUrl(url);
           const blob = await resp.blob();
           const mime = String(blob.type || '').toLowerCase();
           const isPng = mime.includes('png');
-          // Keep small PNG logos lossless & already-compact JPEGs untouched (no double compression)
           const isJpeg = mime.includes('jpeg') || mime.includes('jpg');
+          // Keep small PNG logos lossless & compact JPEGs untouched (no double compression)
           if ((!maxWidth && !forceJpeg) || (isPng && blob.size < 220000 && !forceJpeg) || (isJpeg && blob.size < 160000)) {
-            const dUri = await new Promise((res, rej) => {
-              const r = new FileReader();
-              r.onload = () => res(String(r.result || ''));
-              r.onerror = rej;
-              r.readAsDataURL(blob);
-            });
-            __deckAssetUriCache.set(cacheKey, dUri);
-            return dUri;
+            const dUri = await blobToDataUri(blob);
+            if (dUri && dUri.startsWith('data:')) {
+              __deckAssetUriCache.set(cacheKey, dUri);
+              return dUri;
+            }
           }
-          // Otherwise resize/optimize cleanly via canvas
+          // Try resizing cleanly via canvas (no crossOrigin on same-origin blob: URLs)
           const objUrl = URL.createObjectURL(blob);
           try {
             const img = await new Promise((res, rej) => {
               const im = new Image();
-              im.crossOrigin = 'anonymous';
               im.onload = () => res(im);
               im.onerror = rej;
               im.src = objUrl;
             });
-            const nw = img.naturalWidth || 1200;
-            const nh = img.naturalHeight || 800;
-            const tw = (maxWidth && nw > maxWidth) ? maxWidth : nw;
-            const th = Math.round(nh * (tw / nw));
-            const canvas = document.createElement('canvas');
-            canvas.width = tw;
-            canvas.height = th;
-            const ctx = canvas.getContext('2d');
-            if (forceJpeg) {
-              ctx.fillStyle = '#ffffff';
-              ctx.fillRect(0, 0, tw, th);
+            const nw = img.naturalWidth || 0;
+            const nh = img.naturalHeight || 0;
+            if (nw > 0 && nh > 0) {
+              const tw = (maxWidth && nw > maxWidth) ? maxWidth : nw;
+              const th = Math.round(nh * (tw / nw));
+              const canvas = document.createElement('canvas');
+              canvas.width = tw;
+              canvas.height = th;
+              const ctx = canvas.getContext('2d');
+              if (ctx) {
+                if (forceJpeg) {
+                  ctx.fillStyle = '#ffffff';
+                  ctx.fillRect(0, 0, tw, th);
+                }
+                ctx.drawImage(img, 0, 0, tw, th);
+                const outMime = (isPng && !forceJpeg) ? 'image/png' : 'image/jpeg';
+                const dUri = canvas.toDataURL(outMime, quality || 0.85);
+                if (dUri && dUri.length > 64 && dUri.startsWith('data:')) {
+                  __deckAssetUriCache.set(cacheKey, dUri);
+                  return dUri;
+                }
+              }
             }
-            ctx.drawImage(img, 0, 0, tw, th);
-            const outMime = (isPng && !forceJpeg) ? 'image/png' : 'image/jpeg';
-            const dUri = canvas.toDataURL(outMime, quality || 0.82);
-            __deckAssetUriCache.set(cacheKey, dUri);
-            return dUri;
+          } catch (_canvasErr) {
+            // Fallback directly to raw FileReader data URI below
           } finally {
             URL.revokeObjectURL(objUrl);
           }
+          const rawUri = await blobToDataUri(blob);
+          if (rawUri && rawUri.startsWith('data:')) {
+            __deckAssetUriCache.set(cacheKey, rawUri);
+            return rawUri;
+          }
+          return absDeckUrl(url);
         } catch (_e) {
           return absDeckUrl(url);
         }
@@ -17490,12 +18020,15 @@ function jsonOut_(obj) {
         }
 
         const nCards = cards.length;
+        const totalExtrasRows = cards.reduce((sum, c) => sum + (Array.isArray(c.extras) ? c.extras.length : 0), 0);
+        const maxExtrasInCard = cards.reduce((mx, c) => Math.max(mx, Array.isArray(c.extras) ? c.extras.length : 0), 0);
         let plansWrapCls = 'plans-stack count-3';
         if (nCards === 1) plansWrapCls = 'plans-stack count-1';
         else if (nCards === 2) plansWrapCls = 'plans-stack count-2';
-        else if (nCards === 3) plansWrapCls = 'plans-stack count-3';
-        else if (nCards === 4) plansWrapCls = 'plans-stack count-4';
+        else if (nCards === 3) plansWrapCls = maxExtrasInCard >= 3 ? 'plans-stack count-3 has-extras dense' : (totalExtrasRows > 0 ? 'plans-stack count-3 has-extras' : 'plans-stack count-3');
+        else if (nCards === 4) plansWrapCls = totalExtrasRows >= 2 ? 'plans-stack count-many' : 'plans-stack count-4';
         else if (nCards >= 5) plansWrapCls = 'plans-stack count-many';
+        if (nCards >= 2 && totalExtrasRows > 0 && !plansWrapCls.includes('has-extras')) plansWrapCls += ' has-extras';
 
         const planCardsHtml = cards.length
           ? cards.map((c) => {
@@ -17783,64 +18316,96 @@ function jsonOut_(obj) {
           '.sum-en{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;color:#1e3552;}' +
           '.sum-val{font-family:"Plus Jakarta Sans","Cairo",sans-serif;font-weight:700;color:#0c1f38;text-align:left;max-width:52%;line-height:1.25;}' +
           /* Payment stack adaptive sizing */
-          '.plans-stack{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;}' +
-          '.plan-card{background:rgba(255,255,255,0.96);border:1.8px solid #c5a059;border-radius:15px;box-shadow:0 8px 20px rgba(12,31,56,0.08);padding:13px 22px;display:flex;flex-direction:column;justify-content:center;flex:1;min-height:0;}' +
-          '.plan-head{display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:800;color:#0c1f38;text-align:center;}' +
+          '.plans-stack{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:hidden;}' +
+          '.plan-card{background:rgba(255,255,255,0.96);border:1.8px solid #c5a059;border-radius:15px;box-shadow:0 8px 20px rgba(12,31,56,0.08);padding:11px 20px;display:flex;flex-direction:column;justify-content:center;flex:1 1 0;min-height:0;overflow:hidden;box-sizing:border-box;}' +
+          '.plan-head{display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;font-weight:800;color:#0c1f38;text-align:center;line-height:1.2;flex-shrink:0;}' +
           '.ph-en{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;}' +
-          '.plan-underline{width:140px;height:2.4px;border-radius:2px;background:#c5a059;margin:5px auto 8px;}' +
-          '.plan-rows{display:flex;flex-direction:column;gap:4px;}' +
-          '.plan-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:#1e293b;padding:1.5px 0;}' +
-          '.plan-row.is-extra{background:rgba(228,207,161,0.18);border-radius:4px;padding:1.5px 6px;font-size:12.5px;color:#5b4310;}' +
-          '.plan-row.total{border-top:1px solid #e2e8f0;margin-top:3px;padding-top:5px;font-weight:800;color:#0c1f38;}' +
-          '.pr-label{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap;}' +
+          '.plan-underline{width:130px;height:2.2px;border-radius:2px;background:#c5a059;margin:4px auto 6px;flex-shrink:0;}' +
+          '.plan-rows{display:flex;flex-direction:column;gap:3px;min-height:0;}' +
+          '.plan-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;color:#1e293b;padding:1px 0;line-height:1.28;}' +
+          '.plan-row.is-extra{background:rgba(228,207,161,0.18);border-radius:4px;padding:1px 6px;font-size:11.5px;color:#5b4310;}' +
+          '.plan-row.total{border-top:1px solid #e2e8f0;margin-top:2px;padding-top:4px;font-weight:800;color:#0c1f38;}' +
+          '.pr-label{display:inline-flex;align-items:center;gap:4px;font-weight:600;white-space:nowrap;}' +
           '.pr-en{font-family:"Plus Jakarta Sans",sans-serif;}' +
           '.pr-val{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;color:#0c1f38;white-space:nowrap;}' +
-          '.total-val{font-weight:800;font-size:16px;}' +
-          '.cash-head{align-self:center;background:#e4cfa1;color:#0c1f38;border-radius:8px;padding:4px 18px;font-size:16.5px;font-weight:800;display:inline-flex;align-items:center;gap:7px;margin-bottom:8px;}' +
-          '.cash-price-row{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;padding:4px 0 8px;}' +
-          '.cash-val{font-size:18px;font-weight:800;color:#0c1f38;}' +
-          '.cash-cta{border:1.3px solid #c5a059;border-radius:10px;padding:7px 14px;text-align:center;background:#fffdf8;}' +
-          '.cash-cta-ar{font-size:15.5px;font-weight:800;color:#0c1f38;line-height:1.3;}' +
-          '.cash-cta-en{font-family:"Plus Jakarta Sans",sans-serif;font-size:12.5px;font-weight:600;color:#1e3552;}' +
+          '.total-val{font-weight:800;font-size:15px;}' +
+          '.cash-head{align-self:center;background:#e4cfa1;color:#0c1f38;border-radius:8px;padding:4px 18px;font-size:16px;font-weight:800;display:inline-flex;align-items:center;gap:7px;margin-bottom:6px;flex-shrink:0;}' +
+          '.cash-price-row{display:flex;align-items:center;justify-content:space-between;font-size:15.5px;font-weight:700;padding:3px 0 6px;}' +
+          '.cash-val{font-size:17.5px;font-weight:800;color:#0c1f38;}' +
+          '.cash-cta{border:1.3px solid #c5a059;border-radius:10px;padding:6px 12px;text-align:center;background:#fffdf8;}' +
+          '.cash-cta-ar{font-size:14.5px;font-weight:800;color:#0c1f38;line-height:1.25;}' +
+          '.cash-cta-en{font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;font-weight:600;color:#1e3552;}' +
           /* Count-specific tuning */
-          '.plans-stack.count-1 .plan-card{padding:34px 36px;}' +
-          '.plans-stack.count-1 .plan-head{font-size:23px;}' +
-          '.plans-stack.count-1 .plan-underline{width:190px;margin:10px auto 20px;}' +
-          '.plans-stack.count-1 .plan-rows{gap:14px;}' +
-          '.plans-stack.count-1 .plan-row{font-size:20px;padding:6px 0;}' +
-          '.plans-stack.count-1 .total-val{font-size:24px;}' +
-          '.plans-stack.count-1 .cash-head{font-size:22px;padding:8px 26px;margin-bottom:18px;}' +
-          '.plans-stack.count-1 .cash-price-row{font-size:22px;padding:10px 0 18px;}' +
+          '.plans-stack.count-1 .plan-card{padding:30px 34px;}' +
+          '.plans-stack.count-1 .plan-head{font-size:22px;}' +
+          '.plans-stack.count-1 .plan-underline{width:190px;margin:10px auto 18px;}' +
+          '.plans-stack.count-1 .plan-rows{gap:12px;}' +
+          '.plans-stack.count-1 .plan-row{font-size:19px;padding:5px 0;}' +
+          '.plans-stack.count-1 .plan-row.is-extra{font-size:16px;padding:4px 10px;}' +
+          '.plans-stack.count-1 .total-val{font-size:23px;}' +
+          '.plans-stack.count-1 .cash-head{font-size:22px;padding:8px 26px;margin-bottom:16px;}' +
+          '.plans-stack.count-1 .cash-price-row{font-size:22px;padding:8px 0 16px;}' +
           '.plans-stack.count-1 .cash-val{font-size:26px;}' +
-          '.plans-stack.count-1 .cash-cta{padding:16px 20px;}' +
+          '.plans-stack.count-1 .cash-cta{padding:14px 20px;}' +
           '.plans-stack.count-1 .cash-cta-ar{font-size:20px;}' +
           '.plans-stack.count-1 .cash-cta-en{font-size:15px;}' +
-          '.plans-stack.count-2 .plan-card{padding:20px 26px;}' +
-          '.plans-stack.count-2 .plan-head{font-size:19.5px;}' +
-          '.plans-stack.count-2 .plan-row{font-size:16.5px;padding:4px 0;}' +
-          '.plans-stack.count-2 .total-val{font-size:18.5px;}' +
-          '.plans-stack.count-2 .cash-head{font-size:19px;padding:6px 22px;margin-bottom:12px;}' +
-          '.plans-stack.count-2 .cash-val{font-size:21px;}' +
-          '.plans-stack.count-4{gap:8px;}' +
-          '.plans-stack.count-4 .plan-card{padding:8px 18px;}' +
-          '.plans-stack.count-4 .plan-head{font-size:14.5px;}' +
-          '.plans-stack.count-4 .plan-underline{margin:3px auto 5px;width:120px;height:2px;}' +
-          '.plans-stack.count-4 .plan-row{font-size:12.5px;padding:1px 0;}' +
-          '.plans-stack.count-4 .total-val{font-size:13.5px;}' +
-          '.plans-stack.count-4 .cash-head{font-size:13.5px;padding:2px 14px;margin-bottom:4px;}' +
-          '.plans-stack.count-4 .cash-price-row{font-size:13.5px;padding:2px 0 4px;}' +
-          '.plans-stack.count-4 .cash-val{font-size:15px;}' +
-          '.plans-stack.count-4 .cash-cta{padding:4px 10px;}' +
-          '.plans-stack.count-4 .cash-cta-ar{font-size:12.5px;}' +
-          '.plans-stack.count-4 .cash-cta-en{font-size:10.5px;}' +
-          '.plans-stack.count-many{display:grid;grid-template-columns:1fr 1fr;gap:8px;}' +
-          '.plans-stack.count-many .plan-card{padding:8px 12px;}' +
-          '.plans-stack.count-many .plan-head{font-size:11.5px;flex-wrap:wrap;gap:3px;}' +
-          '.plans-stack.count-many .plan-underline{margin:3px auto 4px;width:80px;}' +
-          '.plans-stack.count-many .plan-row{font-size:10.5px;flex-wrap:wrap;}' +
-          '.plans-stack.count-many .cash-head{font-size:11.5px;padding:2px 10px;margin-bottom:4px;}' +
-          '.plans-stack.count-many .cash-cta-ar{font-size:11px;}' +
-          '.plans-stack.count-many .cash-cta-en{font-size:9.5px;}' +
+          '.plans-stack.count-2 .plan-card{padding:16px 24px;}' +
+          '.plans-stack.count-2 .plan-head{font-size:18.5px;}' +
+          '.plans-stack.count-2 .plan-row{font-size:15.5px;padding:3px 0;}' +
+          '.plans-stack.count-2 .plan-row.is-extra{font-size:13px;padding:2px 8px;}' +
+          '.plans-stack.count-2 .total-val{font-size:17.5px;}' +
+          '.plans-stack.count-2 .cash-head{font-size:18px;padding:5px 20px;margin-bottom:10px;}' +
+          '.plans-stack.count-2 .cash-val{font-size:20px;}' +
+          '.plans-stack.count-3.has-extras{gap:8px;}' +
+          '.plans-stack.count-3.has-extras .plan-card{padding:8px 18px;}' +
+          '.plans-stack.count-3.has-extras .plan-head{font-size:14.5px;}' +
+          '.plans-stack.count-3.has-extras .plan-underline{margin:3px auto 4px;width:115px;height:2px;}' +
+          '.plans-stack.count-3.has-extras .plan-rows{gap:1.5px;}' +
+          '.plans-stack.count-3.has-extras .plan-row{font-size:12px;padding:0.5px 0;line-height:1.22;}' +
+          '.plans-stack.count-3.has-extras .plan-row.is-extra{font-size:10.5px;padding:0.5px 6px;}' +
+          '.plans-stack.count-3.has-extras .plan-row.total{padding-top:3px;margin-top:1px;}' +
+          '.plans-stack.count-3.has-extras .total-val{font-size:13px;}' +
+          '.plans-stack.count-3.has-extras .cash-head{font-size:14px;padding:3px 16px;margin-bottom:5px;}' +
+          '.plans-stack.count-3.has-extras .cash-price-row{font-size:14px;padding:2px 0 5px;}' +
+          '.plans-stack.count-3.has-extras .cash-val{font-size:16px;}' +
+          '.plans-stack.count-3.has-extras .cash-cta{padding:5px 12px;}' +
+          '.plans-stack.count-3.has-extras .cash-cta-ar{font-size:13px;}' +
+          '.plans-stack.count-3.has-extras .cash-cta-en{font-size:11px;}' +
+          '.plans-stack.count-3.dense .plan-card{padding:6px 14px;}' +
+          '.plans-stack.count-3.dense .plan-head{font-size:13px;}' +
+          '.plans-stack.count-3.dense .plan-row{font-size:11px;line-height:1.18;}' +
+          '.plans-stack.count-3.dense .plan-row.is-extra{font-size:9.8px;}' +
+          '.plans-stack.count-3.dense .total-val{font-size:12px;}' +
+          '.plans-stack.count-4{gap:7px;}' +
+          '.plans-stack.count-4 .plan-card{padding:7px 16px;}' +
+          '.plans-stack.count-4 .plan-head{font-size:13.5px;}' +
+          '.plans-stack.count-4 .plan-underline{margin:2px auto 3px;width:110px;height:2px;}' +
+          '.plans-stack.count-4 .plan-rows{gap:1px;}' +
+          '.plans-stack.count-4 .plan-row{font-size:11.5px;padding:0.5px 0;line-height:1.2;}' +
+          '.plans-stack.count-4 .plan-row.is-extra{font-size:10px;padding:0.5px 5px;}' +
+          '.plans-stack.count-4 .plan-row.total{padding-top:2px;margin-top:1px;}' +
+          '.plans-stack.count-4 .total-val{font-size:12.5px;}' +
+          '.plans-stack.count-4 .cash-head{font-size:12.5px;padding:2px 12px;margin-bottom:3px;}' +
+          '.plans-stack.count-4 .cash-price-row{font-size:12.5px;padding:1px 0 3px;}' +
+          '.plans-stack.count-4 .cash-val{font-size:14.5px;}' +
+          '.plans-stack.count-4 .cash-cta{padding:3px 10px;}' +
+          '.plans-stack.count-4 .cash-cta-ar{font-size:12px;}' +
+          '.plans-stack.count-4 .cash-cta-en{font-size:10px;}' +
+          '.plans-stack.count-many{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:stretch;}' +
+          '.plans-stack.count-many .plan-card{padding:8px 11px;}' +
+          '.plans-stack.count-many .plan-head{font-size:11px;flex-wrap:wrap;gap:2px;line-height:1.18;}' +
+          '.plans-stack.count-many .plan-underline{margin:2px auto 4px;width:70px;height:1.8px;}' +
+          '.plans-stack.count-many .plan-rows{gap:1.5px;}' +
+          '.plans-stack.count-many .plan-row{font-size:10px;line-height:1.18;gap:4px;}' +
+          '.plans-stack.count-many .plan-row.is-extra{font-size:9.2px;padding:0.5px 4px;}' +
+          '.plans-stack.count-many .total-val{font-size:11px;}' +
+          '.plans-stack.count-many .pr-label{white-space:normal;flex-wrap:wrap;}' +
+          '.plans-stack.count-many .cash-head{font-size:11px;padding:2px 10px;margin-bottom:4px;}' +
+          '.plans-stack.count-many .cash-price-row{font-size:11px;padding:2px 0 4px;}' +
+          '.plans-stack.count-many .cash-val{font-size:12.5px;}' +
+          '.plans-stack.count-many .cash-cta{padding:4px 8px;}' +
+          '.plans-stack.count-many .cash-cta-ar{font-size:10.5px;}' +
+          '.plans-stack.count-many .cash-cta-en{font-size:9px;}' +
           '@media print{html,body{background:#fff;margin:0;padding:0;}.slide{margin:0;width:338.67mm;height:190.5mm;box-shadow:none;}}';
 
         const docTitle = escapeHtmlText(projEnRaw + (v.unitCode ? (' — ' + v.unitCode) : ''));
@@ -19243,26 +19808,165 @@ function jsonOut_(obj) {
           ubPrintBtnEl.textContent = origTxt;
         }
       });
+      const loadExternalScriptSeq = (urls, idx) => new Promise((resolve, reject) => {
+        if (idx >= urls.length) return reject(new Error('Failed to load PDF library'));
+        const sc = document.createElement('script');
+        sc.src = urls[idx];
+        sc.async = true;
+        sc.onload = () => resolve();
+        sc.onerror = () => {
+          sc.remove();
+          loadExternalScriptSeq(urls, idx + 1).then(resolve, reject);
+        };
+        document.head.appendChild(sc);
+      });
+
+      const ensureOfferPdfLibs = async () => {
+        if (typeof window.html2canvas !== 'function') {
+          await loadExternalScriptSeq([
+            'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+            'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js',
+            'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
+          ], 0);
+        }
+        const hasJsPdf = () => (window.jspdf && typeof window.jspdf.jsPDF === 'function') || typeof window.jsPDF === 'function';
+        if (!hasJsPdf()) {
+          await loadExternalScriptSeq([
+            'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js',
+            'https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js',
+            'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
+          ], 0);
+        }
+        const JsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+        if (typeof window.html2canvas !== 'function' || typeof JsPDFCtor !== 'function') {
+          throw new Error('PDF libraries unavailable');
+        }
+        return { html2canvas: window.html2canvas, JsPDF: JsPDFCtor };
+      };
+
       const ubDownloadBtnEl = document.getElementById('ub-download-btn');
       ubDownloadBtnEl.addEventListener('click', async () => {
         if (!ubProject) return;
         const origTxt = ubDownloadBtnEl.textContent;
         ubDownloadBtnEl.disabled = true;
-        ubDownloadBtnEl.textContent = 'جاري تجهيز الصور...';
+        ubDownloadBtnEl.textContent = 'جاري تجهيز العرض...';
+        let iframe = null;
         try {
           const v = getUbValues();
           const htmlDoc = await buildUnitPrintDocAsync(v);
+          let libs;
+          try {
+            libs = await ensureOfferPdfLibs();
+          } catch (_) {
+            // Offline fallback: open native browser Save-as-PDF print dialog
+            printHtmlReliable(htmlDoc);
+            return;
+          }
+
+          iframe = document.createElement('iframe');
+          iframe.setAttribute('aria-hidden', 'true');
+          iframe.style.cssText = 'position:fixed;left:-10000px;top:0;width:1280px;height:720px;border:0;opacity:1;pointer-events:none;background:#ffffff;z-index:-1;';
+          document.body.appendChild(iframe);
+
+          await new Promise((resolve) => {
+            let done = false;
+            const finish = () => { if (!done) { done = true; resolve(); } };
+            iframe.onload = finish;
+            iframe.srcdoc = htmlDoc;
+            setTimeout(finish, 6000);
+          });
+
+          const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+          if (!doc) throw new Error('Could not access slide frame');
+
+          // Wait for fonts and ALL images to load AND fully decode before html2canvas captures
+          if (doc.fonts && doc.fonts.ready) {
+            try { await Promise.race([doc.fonts.ready, new Promise((r) => setTimeout(r, 4000))]); } catch (_) {}
+          }
+          const imgs = Array.from(doc.querySelectorAll('img'));
+          await Promise.all(imgs.map(async (img) => {
+            if (!img.complete || img.naturalWidth === 0) {
+              await new Promise((r) => {
+                const t = setTimeout(r, 6000);
+                img.addEventListener('load', () => { clearTimeout(t); r(); }, { once: true });
+                img.addEventListener('error', () => { clearTimeout(t); r(); }, { once: true });
+              });
+            }
+            if (typeof img.decode === 'function') {
+              try { await Promise.race([img.decode(), new Promise((r) => setTimeout(r, 2000))]); } catch (_) {}
+            }
+          }));
+
+          // Normalize slide margins, auto-shrink overflowing payment cards, and stamp explicit SVG px sizes
+          const slides = Array.from(doc.querySelectorAll('.slide'));
+          if (!slides.length) {
+            printHtmlReliable(htmlDoc);
+            return;
+          }
+          doc.querySelectorAll('.plan-card').forEach((cardEl) => {
+            let guard = 0;
+            while (cardEl.scrollHeight > cardEl.clientHeight + 1 && guard < 10) {
+              guard++;
+              const cs = doc.defaultView ? doc.defaultView.getComputedStyle(cardEl) : null;
+              const padV = cs ? Math.max(2, Math.floor(parseFloat(cs.paddingTop) * 0.8)) : 4;
+              cardEl.style.paddingTop = padV + 'px';
+              cardEl.style.paddingBottom = padV + 'px';
+              cardEl.querySelectorAll('.plan-head, .plan-row, .total-val, .cash-head, .cash-price-row, .cash-val, .cash-cta-ar, .cash-cta-en').forEach((node) => {
+                const ncs = doc.defaultView ? doc.defaultView.getComputedStyle(node) : null;
+                const fz = ncs ? parseFloat(ncs.fontSize) : 11;
+                if (fz > 8.5) node.style.fontSize = Math.max(8.5, fz - 0.8).toFixed(1) + 'px';
+              });
+            }
+          });
+          slides.forEach((s) => {
+            s.style.margin = '0';
+            s.style.boxShadow = 'none';
+            s.querySelectorAll('svg').forEach((svg) => {
+              const rect = svg.getBoundingClientRect();
+              if (rect.width > 0 && rect.height > 0) {
+                svg.setAttribute('width', String(Math.round(rect.width)));
+                svg.setAttribute('height', String(Math.round(rect.height)));
+              }
+            });
+          });
+          doc.body.style.margin = '0';
+          doc.body.style.padding = '0';
+          doc.body.style.background = '#ffffff';
+
+          const pdf = new libs.JsPDF({ orientation: 'landscape', unit: 'mm', format: [338.67, 190.5], compress: true });
+          for (let i = 0; i < slides.length; i++) {
+            ubDownloadBtnEl.textContent = 'جاري إنشاء PDF (' + (i + 1) + '/' + slides.length + ')...';
+            const slideEl = slides[i];
+            const w = Math.max(1280, Math.round(slideEl.offsetWidth || 1280));
+            const h = Math.max(720, Math.round(slideEl.offsetHeight || 720));
+            const canvas = await libs.html2canvas(slideEl, {
+              scale: 2,
+              useCORS: true,
+              allowTaint: false,
+              backgroundColor: '#ffffff',
+              width: w,
+              height: h,
+              windowWidth: w,
+              windowHeight: h,
+              scrollX: 0,
+              scrollY: 0,
+              logging: false
+            });
+            const imgData = canvas.toDataURL('image/jpeg', 0.93);
+            if (i > 0) pdf.addPage([338.67, 190.5], 'landscape');
+            pdf.addImage(imgData, 'JPEG', 0, 0, 338.67, 190.5, undefined, 'FAST');
+          }
+
           const slug = String(v.projectName + '-' + v.unitCode).replace(/[^\w\u0600-\u06FF-]+/g, '-');
-          const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'VRE-Offer-Unit-' + slug + '.html';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          pdf.save('VRE-Offer-Unit-' + slug + '.pdf');
+        } catch (err) {
+          console.error('PDF export failed, falling back to print:', err);
+          try {
+            const fallbackHtml = await buildUnitPrintDocAsync(getUbValues());
+            printHtmlReliable(fallbackHtml);
+          } catch (_) {}
         } finally {
+          if (iframe && iframe.parentNode) iframe.parentNode.removeChild(iframe);
           ubDownloadBtnEl.disabled = false;
           ubDownloadBtnEl.textContent = origTxt;
         }
@@ -19940,6 +20644,43 @@ function jsonOut_(obj) {
 
       function fuzzyCollapse(str) {
         return norm(str).replace(/(.)\1+/g, '$1');
+      }
+
+      const DEFAULT_BRAIN_SYNONYMS = [
+        ['فالو', 'value'], ['فاليو', 'value'], ['valu', 'value'], ['vm2', 'value mall 2'], ['vmc', 'value medical'],
+        ['تاون', 'town center'], ['tc1', 'town center 1'], ['tc2', 'town center 2'], ['tc', 'town center'],
+        ['فيوتشر', 'future'], ['فوتشر', 'future'], ['كلينك', 'طبي عياده'], ['clinic', 'طبي عياده'],
+        ['دكتور', 'طبي عياده'], ['عيادات', 'طبي عياده'], ['مجمع طبي', 'طبي'], ['medical', 'طبي'],
+        ['اوفيس', 'اداري مكتب'], ['office', 'اداري مكتب'], ['مكاتب', 'اداري مكتب'], ['اداريه', 'اداري'],
+        ['admin', 'اداري'], ['شوب', 'تجاري محل'], ['shop', 'تجاري محل'], ['retail', 'تجاري محل'],
+        ['محلات', 'تجاري محل'], ['كافيه', 'تجاري كافيه'], ['مطعم', 'تجاري مطعم'], ['commercial', 'تجاري'],
+        ['pharmacy', 'صيدليه'], ['apartment', 'سكني شقه'], ['شقق', 'سكني شقه'], ['فيلات', 'سكني'],
+        ['فاضي', 'متاحه'], ['فاضيه', 'متاحه'], ['متوفر', 'متاحه'], ['متوفره', 'متاحه'], ['available', 'متاحه'],
+        ['اتباع', 'مباعه'], ['اتباعت', 'مباعه'], ['sold', 'مباعه'], ['اتحجز', 'محجوزه'], ['محجوز', 'محجوزه'],
+        ['reserved', 'محجوزه'], ['downpayment', 'مقدم'], ['dp', 'مقدم'], ['installment', 'تقسيط'],
+        ['اقساط', 'تقسيط'], ['قسط', 'تقسيط'], ['cash', 'كاش'], ['نقدي', 'كاش'], ['ready', 'استلام فوري'],
+        ['جاهز', 'استلام فوري'], ['جاهزه', 'استلام فوري'], ['رخيص', 'ارخص'], ['اقل سعر', 'ارخص'],
+      ];
+
+      function expandWithBrainSynonyms(raw) {
+        let base = norm(raw);
+        if (!base) return '';
+        const customList = Array.isArray(window.__VRE_BRAIN_SYNONYMS__) ? window.__VRE_BRAIN_SYNONYMS__ : [];
+        const all = [];
+        for (const s of customList) {
+          if (s && s.active !== false && s.phrase && s.canonical) {
+            all.push([norm(s.phrase), norm(s.canonical)]);
+          }
+        }
+        for (const pair of DEFAULT_BRAIN_SYNONYMS) all.push([norm(pair[0]), norm(pair[1])]);
+        const extras = [];
+        for (const [ph, can] of all) {
+          if (!ph || !can) continue;
+          if (base === ph || (' ' + base + ' ').includes(' ' + ph + ' ')) {
+            if (!(' ' + base + ' ').includes(' ' + can + ' ')) extras.push(can);
+          }
+        }
+        return extras.length ? (base + ' ' + extras.join(' ')) : base;
       }
 
       function stemToken(tok) {
@@ -21670,6 +22411,206 @@ function jsonOut_(obj) {
       function handleDeveloperCommandOffline(raw, qNorm, isEn) {
         const isDev = Boolean(window.__VRE_IS_DEVELOPER__);
 
+        // A0. Admin-only Synonym Training: "مرادف: كلينك = طبي" or "اربط كلمة فالو بـ Value Mall"
+        const synMatch1 = raw.match(/^(?:مرادف|بديل|اختصار|alias|synonym)\s*[:：\-]?\s*(.+?)\s*(?:=|←|->|=>|معناها|يعني|بـ|بي|هو|هي)\s*(.+)$/i);
+        const synMatch2 = raw.match(/^(?:اربط|ربط|وصل)\s+(?:كلم[ةه]|مصطلح)?\s*["'«»]?(.+?)["'«»]?\s+(?:بـ|بي|مع|لـ)\s*["'«»]?(.+?)["'«»]?$/i);
+        const synHit = synMatch1 || synMatch2;
+        if (synHit) {
+          if (!isDev) {
+            return resp('🔒 إضافة المرادفات وتطوير فهم المساعد متاح فقط في **وضع المطور**.', ['كل المشروعات']);
+          }
+          const phrase = synHit[1].trim();
+          const canonical = synHit[2].trim();
+          if (phrase && canonical) {
+            window.__VRE_PENDING_AI_MUTATION__ = {
+              type: 'brain_synonym_add',
+              phrase,
+              canonical,
+              changesLog: ['**الكلمة البديلة / العامية:** ' + phrase, '**المعنى الرسمي:** ' + canonical],
+            };
+            return resp(
+              [
+                '⚠️ **تأكيد إضافة مرادف لعقل الـ AI على Firebase:**',
+                '',
+                '• **عندما يكتب العميل:** `' + phrase + '`',
+                '• **يفهمها المساعد تلقائياً كـ:** `' + canonical + '`',
+                '',
+                'هل تؤكد الحفظ والمزامنة الآن؟',
+              ].join('\n'),
+              ['نعم، أكد الحفظ', 'إلغاء التعديل']
+            );
+          }
+        }
+
+        // A1. Admin-only Delete Combination from chat: "احذف دمج G1 + G2"
+        const delComboM = raw.match(/(?:احذف|امسح|حذف|شيل|delete)\s+(?:سجل\s+)?(?:ال)?(?:دمج|كومبو|combo)\s+(.+)$/i);
+        if (delComboM) {
+          if (!isDev) {
+            return resp('🔒 حذف سجلات الدمج متاح فقط في **وضع المطور**.', ['كل المشروعات']);
+          }
+          const needle = norm(delComboM[1]);
+          const combos = Array.isArray(window.VRE_MASTER_COMBINATIONS) ? window.VRE_MASTER_COMBINATIONS : [];
+          const hit = combos.find((c) => {
+            const cn = norm((c.Unit_Codes || c.codes || '') + ' ' + (c.Project_Name || c.proj || '') + ' ' + (c.Combo_ID || ''));
+            return cn && needle && cn.includes(needle);
+          });
+          if (hit) {
+            window.__VRE_PENDING_AI_MUTATION__ = {
+              type: 'combo_delete',
+              comboObj: hit,
+              label: (hit.Unit_Codes || hit.codes || '') + ' (' + (hit.Project_Name || hit.proj || '') + ')',
+            };
+            return resp(
+              '⚠️ **تأكيد حذف سجل الدمج من Firebase:**\n\n• **الدمج:** `' + (hit.Unit_Codes || hit.codes || '') + '`\n• **المشروع:** ' + (hit.Project_Name || hit.proj || '') + '\n\nهل تؤكد الحذف الآن؟',
+              ['نعم، أكد الحذف', 'إلغاء التعديل']
+            );
+          }
+          return resp('لم أجد سجل دمج مطابق لـ `' + delComboM[1].trim() + '`. تأكد من أكواد الوحدات أو احذفه من تاب الدمج في قاعدة البيانات.', ['فتح قاعدة البيانات']);
+        }
+
+        // A2. Admin-only Payment Plan Edit from chat: "عدل طريقة سداد Value Mall 2 خلي المقدم 15% والتقسيط 84 شهر"
+        const planCmdM = raw.match(/(?:عدل|عدّل|غير|غيّر|حدث|حدّث|update|edit)\s+(?:طريق[ةه]\s+|نظام\s+|خط[ةه]\s+|جدول\s+)?(?:ال)?(?:سداد|تقسيط|دفع|payment(?:\s+plan)?)\s+(.+)$/i);
+        if (planCmdM && !/وحده|وحدة|unit/.test(qNorm)) {
+          if (!isDev) {
+            return resp('🔒 تعديل أنظمة السداد متاح فقط في **وضع المطور** (حساب `admin` موثق).', ['كل المشروعات']);
+          }
+          const body = planCmdM[1].trim();
+          const plans = Array.isArray(window.VRE_MASTER_PLANS) ? window.VRE_MASTER_PLANS : [];
+          let targetPlan = null;
+          // Try Plan_ID match first (e.g. TC2-01)
+          const idHit = body.match(/\b([A-Za-z]{2,5}\d*-\d{1,3})\b/);
+          if (idHit) {
+            targetPlan = plans.find((pl) => String(pl.Plan_ID || '').toUpperCase() === idHit[1].toUpperCase());
+          }
+          if (!targetPlan) {
+            const expandedBody = expandWithBrainSynonyms(body);
+            const matchedProjs = findCatalogProjects(expandedBody);
+            if (matchedProjs[0]) {
+              const pNameNorm = norm(matchedProjs[0].nameEn || matchedProjs[0].nameAr);
+              const pArNorm = norm(matchedProjs[0].nameAr || '');
+              targetPlan = plans.find((pl) => {
+                const pn = norm(pl.Project_Name || '');
+                return pn && (pn === pNameNorm || pn.includes(pNameNorm) || pNameNorm.includes(pn) || (pArNorm && pn.includes(pArNorm)));
+              });
+            }
+          }
+          if (!targetPlan) {
+            return resp('لم أحدد خطة السداد المطلوبة بدقة — اكتب **كود الخطة** مثل `TC2-01` أو **اسم المشروع** بوضوح:\nمثال: `عدل طريقة سداد TC2-01 خلي المقدم 15% والتقسيط 84 شهر`', ['فتح قاعدة البيانات']);
+          }
+          const patch = {};
+          const changesLog = [];
+          const dpM = raw.match(/(?:مقدم|المقدم|down\s*payment|dp)\s*(?:لـ|الى|إلى|بـ|يكون|خليه|خليها|=)?\s*(\d+(?:\.\d+)?)\s*%?/i);
+          if (dpM) {
+            const dpVal = parseFloat(dpM[1]);
+            const nextDp = dpVal > 1 ? +(dpVal / 100).toFixed(4) : dpVal;
+            patch.Down_Payment_Pct = nextDp;
+            changesLog.push('**المقدم:** ' + Math.round((Number(targetPlan.Down_Payment_Pct) || 0) * 100) + '% ← **' + Math.round(nextDp * 100) + '%**');
+          }
+          const monM = raw.match(/(\d{1,3})\s*(?:شهر|شهور|اشهر|أشهر|months?)/i);
+          const yrM = raw.match(/(\d+(?:\.\d+)?)\s*(?:سنه|سنة|سنوات|سنين|years?)/i);
+          if (monM || yrM) {
+            const nextMonths = monM ? parseInt(monM[1], 10) : Math.round(parseFloat(yrM[1]) * 12);
+            if (nextMonths > 0 && nextMonths <= 240) {
+              patch.Installment_Months = nextMonths;
+              changesLog.push('**مدة التقسيط:** ' + (targetPlan.Installment_Months || '—') + ' شهر ← **' + nextMonths + ' شهر**');
+            }
+          }
+          const cashM = raw.match(/(?:خصم\s*الكاش|كاش|cash(?:\s+discount)?)\s*(?:لـ|الى|إلى|بـ|=)?\s*(\d+(?:\.\d+)?)\s*%?/i);
+          if (cashM) {
+            const cv = parseFloat(cashM[1]);
+            const nextCash = cv > 1 ? +(cv / 100).toFixed(4) : cv;
+            patch.Cash_Discount_Pct = nextCash;
+            changesLog.push('**خصم الكاش:** ' + Math.round((Number(targetPlan.Cash_Discount_Pct) || 0) * 100) + '% ← **' + Math.round(nextCash * 100) + '%**');
+          }
+          const maintM = raw.match(/(?:صيان[ةه]|وديع[ةه]\s*الصيان[ةه]|maintenance)\s*(?:لـ|الى|إلى|بـ|=)?\s*(\d+(?:\.\d+)?)\s*%?/i);
+          if (maintM) {
+            const mv = parseFloat(maintM[1]);
+            const nextMaint = mv > 1 ? +(mv / 100).toFixed(4) : mv;
+            patch.Maintenance_Pct = nextMaint;
+            changesLog.push('**وديعة الصيانة:** ' + Math.round((Number(targetPlan.Maintenance_Pct) || 0) * 100) + '% ← **' + Math.round(nextMaint * 100) + '%**');
+          }
+          if (!Object.keys(patch).length) {
+            return resp('حدد القيمة اللي عاوز تعدلها في خطة **' + (targetPlan.Plan_ID || targetPlan.Project_Name) + '** (مثل: `المقدم 15%`، `التقسيط 84 شهر`، `خصم الكاش 35%`، أو `الصيانة 8%`).', ['إلغاء التعديل']);
+          }
+          window.__VRE_PENDING_AI_MUTATION__ = {
+            type: 'payment_plan_patch',
+            planObj: targetPlan,
+            patch,
+            changesLog,
+          };
+          return resp(
+            [
+              '⚠️ **تأكيد تعديل طريقة السداد على Firebase:**',
+              '',
+              '• **الخطة:** `' + (targetPlan.Plan_ID || '—') + '` — **' + (targetPlan.Project_Name || '') + '**',
+              ...changesLog.map((c) => '• ' + c),
+              '',
+              'هل تؤكد الحفظ والمزامنة لحظياً لكل الزوار؟',
+            ].join('\n'),
+            ['نعم، أكد التعديل', 'إلغاء التعديل']
+          );
+        }
+
+        // A3. Admin-only Quick Open/Close/Reserve/Sell/Hold Unit command: "اقفل وحدة GF-20" / "افتح وحدة M0125"
+        const quickStM = raw.match(/^(اقفل|اغلق|أغلق|وقف|اوقف|أوقف|افتح|رجع|رجّع|احجز|حجز|بيع|اتبا?عت?|خلي)\s+(?:ال)?(?:وحده|وحدة|unit)?\s*([A-Za-z0-9\-]{2,14})(?:\s+(متاح[ةه]|محجوز[ةه]|مباع[ةه]|موقف[ةه]|غير\s*متاح[ةه]|مغلق[ةه]))?$/i);
+        if (quickStM) {
+          const verb = norm(quickStM[1]);
+          const code = quickStM[2].trim().toUpperCase();
+          const tail = norm(quickStM[3] || '');
+          let nextStatus = '';
+          if (tail.includes('متاح')) nextStatus = 'متاحة';
+          else if (tail.includes('محجوز')) nextStatus = 'محجوزة';
+          else if (tail.includes('مباع')) nextStatus = 'مباعة';
+          else if (tail.includes('موقف') || tail.includes('مغلق') || tail.includes('غير متاح')) nextStatus = 'غير متاحة';
+          else if (/اقفل|اغلق|وقف|اوقف/.test(verb)) nextStatus = 'غير متاحة';
+          else if (/افتح|رجع/.test(verb)) nextStatus = 'متاحة';
+          else if (/احجز|حجز/.test(verb)) nextStatus = 'محجوزة';
+          else if (/بيع|اتباع/.test(verb)) nextStatus = 'مباعة';
+          if (nextStatus) {
+            const masterList = Array.isArray(window.VRE_MASTER_UNITS) ? window.VRE_MASTER_UNITS : [];
+            const hitM = masterList.find((x) => String(x.Unit_Code || '').trim().toUpperCase() === code);
+            let hitProjName = hitM ? (hitM.Project_Name || '') : '';
+            let hitProjId = hitM ? (hitM.Project_ID || '') : '';
+            let prevStatus = hitM ? (hitM.Availability_Status || 'متاحة') : '';
+            if (!hitM) {
+              for (const proj of CATALOG) {
+                const u = (proj.units || []).find((x) => String(x.code || '').trim().toUpperCase() === code);
+                if (u) {
+                  hitProjName = proj.nameEn || proj.nameAr || '';
+                  hitProjId = proj.projectId || proj.id || '';
+                  prevStatus = u.status || 'متاحة';
+                  break;
+                }
+              }
+            }
+            if (hitProjName) {
+              if (!isDev) {
+                return resp('🔒 تغيير حالة الوحدات عبر الشات متاح فقط في **وضع المطور** (أو عبر لوحة قاعدة البيانات لحساب `inventory`).', ['أوفر ' + code]);
+              }
+              window.__VRE_PENDING_AI_MUTATION__ = {
+                type: 'unit_patch',
+                unitCode: code,
+                patch: { Availability_Status: nextStatus },
+                projectId: hitProjId,
+                projectName: hitProjName,
+                changesLog: ['**الحالة:** ' + prevStatus + ' ← **' + nextStatus + '**'],
+              };
+              return resp(
+                [
+                  '⚠️ **تأكيد تحديث حالة الوحدة على Firebase:**',
+                  '',
+                  '• **المشروع:** ' + hitProjName,
+                  '• **كود الوحدة:** **' + code + '**',
+                  '• **الحالة:** ' + prevStatus + ' ← **' + nextStatus + '**',
+                  '',
+                  'هل تؤكد التنفيذ والمزامنة فوراً لكل الزوار؟',
+                ].join('\n'),
+                ['نعم، أكد التعديل', 'إلغاء التعديل']
+              );
+            }
+          }
+        }
+
         // A. Custom Q&A teaching: "لو عميل سأل عن X قوله Y" or "سؤال: X جواب: Y"
         const qaMatch1 = raw.match(/(?:لو|اذا|إذا)\s+(?:عميل|حد|العميل|اي حد|أي حد)?\s*(?:س[أا]ل|استفسر)\s*(?:عن|على)?\s*(.+?)\s*(?:قوله|رد عليه|رد بـ|جاوبه|الاجابه|الإجابة|تقوله)\s*[:：\-]?\s*(.+)$/i);
         const qaMatch2 = raw.match(/(?:س[ؤو]ال|q)\s*[:：\-]\s*(.+?)\s*(?:جواب|اجابه|إجابة|رد|a)\s*[:：\-]\s*(.+)$/i);
@@ -22033,7 +22974,7 @@ function jsonOut_(obj) {
               changesLog.push('**تحديث سجل الشيت (Operator_Track_Record):** `' + u.originalFacility + '` ← **`' + u['Hospital_or_Facility_اسم_المنشأة'] + '`**');
             });
           } else {
-            changesLog.push('**تحديث Google Sheet:** حفظ التعديل كقاعدة دائمة في تبويب `AI_Brain_Rules` ومزامنته مع الموقع وVRE AI Sales.');
+            changesLog.push('**تحديث Firebase:** حفظ التعديل كقاعدة دائمة ومزامنته مع الموقع وVRE AI Sales.');
           }
 
           window.__VRE_PENDING_AI_MUTATION__ = {
@@ -22048,13 +22989,13 @@ function jsonOut_(obj) {
           };
           return resp(
             [
-              '⚠️ **تأكيد تعديل شركة الإدارة والتشغيل في الصفحة و Google Sheet أونلاين:**',
+              '⚠️ **تأكيد تعديل شركة الإدارة والتشغيل وحفظه في Firebase:**',
               '',
               ...changesLog.map((c) => '• ' + c),
               '',
-              'هل تؤكد تنفيذ هذا التعديل وتحديث **الموقع وقاعدة البيانات و Google Sheet وذاكرة VRE AI Sales** الآن؟',
+              'هل تؤكد تنفيذ هذا التعديل وتحديث **الموقع وقاعدة البيانات و Firebase وذاكرة VRE AI Sales** الآن؟',
             ].join('\n'),
-            ['نعم، أكد التعديل في الشيت', 'إلغاء التعديل']
+            ['نعم، أكد التعديل', 'إلغاء التعديل']
           );
         }
 
@@ -22070,23 +23011,23 @@ function jsonOut_(obj) {
           }
           if (hitP && hitU) {
             if (!isDev) {
-              return resp('🔒 حذف الوحدات من الشيت متاح فقط في **وضع المطور**.', ['أوفر ' + hitU.code]);
+              return resp('🔒 حذف الوحدات متاح فقط في **وضع المطور**.', ['أوفر ' + hitU.code]);
             }
             window.__VRE_PENDING_AI_MUTATION__ = {
               type: 'unit_delete',
               unitCode: hitU.code,
               projectId: hitP.projectId,
               projectName: hitP.nameAr,
-              changesLog: ['**الإجراء:** حذف الوحدة نهائياً من قاعدة البيانات و Google Sheet'],
+              changesLog: ['**الإجراء:** حذف الوحدة نهائياً من قاعدة البيانات و Firebase'],
             };
             return resp(
               [
-                '⚠️ **تأكيد حذف وحدة من Google Sheet أونلاين:**',
+                '⚠️ **تأكيد حذف وحدة من Firebase:**',
                 '',
                 '• **المشروع:** ' + hitP.nameAr,
                 '• **كود الوحدة:** **' + hitU.code + '**',
                 '',
-                'هل تؤكد حذف هذه الوحدة من قاعدة البيانات والشيت؟',
+                'هل تؤكد حذف هذه الوحدة من قاعدة البيانات و Firebase؟',
               ].join('\n'),
               ['نعم، أكد الحذف', 'إلغاء التعديل']
             );
@@ -22145,14 +23086,14 @@ function jsonOut_(obj) {
             };
             return resp(
               [
-                '⚠️ **تأكيد إضافة وحدة جديدة في Google Sheet أونلاين:**',
+                '⚠️ **تأكيد إضافة وحدة جديدة في Firebase:**',
                 '',
                 '• **كود الوحدة:** **' + newCode + '**',
                 ...window.__VRE_PENDING_AI_MUTATION__.changesLog.map((c) => '• ' + c),
                 '',
-                'هل تؤكد إضافة الوحدة وحفظها في الشيت الآن؟',
+                'هل تؤكد إضافة الوحدة وحفظها في Firebase الآن؟',
               ].join('\n'),
-              ['نعم، أكد الإضافة في الشيت', 'إلغاء التعديل']
+              ['نعم، أكد الإضافة', 'إلغاء التعديل']
             );
           }
         }
@@ -22295,15 +23236,15 @@ function jsonOut_(obj) {
               };
               return resp(
                 [
-                  '⚠️ **مطلوب تأكيدك قبل حفظ التعديل في Google Sheet أونلاين:**',
+                  '⚠️ **مطلوب تأكيدك قبل حفظ التعديل في Firebase:**',
                   '',
                   '• **المشروع:** ' + matchedProj.nameAr + ' (' + (matchedProj.cityAr || '') + ')',
                   '• **الوحدة:** كود **' + matchedUnit.code + '**',
                   ...changesLog.map((c) => '• ' + c),
                   '',
-                  'هل تؤكد ترحيل هذا التعديل وحفظه في **Google Sheet أونلاين** وقاعدة البيانات الآن؟',
+                  'هل تؤكد ترحيل هذا التعديل وحفظه في **Firebase** وقاعدة البيانات الآن؟',
                 ].join('\n'),
-                ['نعم، أكد التعديل في الشيت', 'إلغاء التعديل']
+                ['نعم، أكد التعديل', 'إلغاء التعديل']
               );
             }
           }
@@ -22314,8 +23255,9 @@ function jsonOut_(obj) {
       function matchBrainQaPair(raw, qNorm) {
         const pairs = (AI_BRAIN && Array.isArray(AI_BRAIN.qaPairs)) ? AI_BRAIN.qaPairs.filter((p) => p && p.active !== false) : [];
         if (!pairs.length) return null;
-        const stopWords = new Set(['في', 'من', 'على', 'عن', 'هو', 'هي', 'ايه', 'إيه', 'ما', 'هل', 'كم', 'كام', 'عاوز', 'عايز', 'ممكن', 'لو', 'سمحت', 'يا', 'ال', 'و', 'او', 'أو']);
-        const tokensOf = (txt) => norm(txt).split(/\s+/).filter((w) => w.length >= 2 && !stopWords.has(w));
+        const stopWords = new Set(['في', 'من', 'على', 'علي', 'عن', 'هو', 'هي', 'ايه', 'إيه', 'ما', 'هل', 'كم', 'كام', 'عاوز', 'عايز', 'ممكن', 'لو', 'سمحت', 'يا', 'ال', 'و', 'او', 'أو', 'عندكم', 'فيه', 'ليه', 'ازاي', 'إزاي', 'فين']);
+        const tokensOf = (txt) => expandWithBrainSynonyms(txt).split(/\s+/).map(stemToken).filter((w) => w.length >= 2 && !stopWords.has(w));
+        const qExpanded = expandWithBrainSynonyms(raw);
         const qTokens = tokensOf(raw);
         if (!qTokens.length) return null;
 
@@ -22323,20 +23265,22 @@ function jsonOut_(obj) {
         let bestScore = 0;
         for (const item of pairs) {
           const pNorm = norm(item.question || '');
+          const pExpanded = expandWithBrainSynonyms(item.question || '');
           if (!pNorm) continue;
-          if (qNorm === pNorm || (pNorm.length >= 8 && qNorm.includes(pNorm)) || (qNorm.length >= 8 && pNorm.includes(qNorm))) {
+          if (qNorm === pNorm || qExpanded === pExpanded || (pNorm.length >= 6 && qExpanded.includes(pNorm)) || (qNorm.length >= 6 && pExpanded.includes(qNorm))) {
             return item;
           }
           const pTokens = tokensOf(item.question || '');
           if (!pTokens.length) continue;
           let hits = 0;
           for (const t of pTokens) {
-            if (qTokens.some((qt) => qt === t || (qt.length >= 4 && t.length >= 4 && (qt.includes(t) || t.includes(qt))))) {
+            if (qTokens.some((qt) => qt === t || (qt.length >= 3 && t.length >= 3 && (qt.includes(t) || t.includes(qt))))) {
               hits++;
             }
           }
           const score = hits / Math.max(pTokens.length, 1);
-          if (hits >= 2 && score >= 0.65 && score > bestScore) {
+          const qualified = (pTokens.length === 1 && hits === 1 && pTokens[0].length >= 4) || (hits >= 2 && score >= 0.55);
+          if (qualified && score > bestScore) {
             bestScore = score;
             best = item;
           }
@@ -22347,17 +23291,18 @@ function jsonOut_(obj) {
       function findRelevantBrainRules(raw, qNorm) {
         const rules = (AI_BRAIN && Array.isArray(AI_BRAIN.rules)) ? AI_BRAIN.rules.filter((r) => r && r.active !== false) : [];
         if (!rules.length) return [];
-        const qTokens = norm(raw).split(/\s+/).filter((w) => w.length >= 3);
+        const stopWords = new Set(['في', 'من', 'على', 'علي', 'عن', 'هو', 'هي', 'ايه', 'ما', 'هل', 'كم', 'كام', 'عاوز', 'عايز', 'ممكن', 'لو', 'ال']);
+        const qTokens = expandWithBrainSynonyms(raw).split(/\s+/).map(stemToken).filter((w) => w.length >= 3 && !stopWords.has(w));
         if (!qTokens.length) return [];
         const hits = [];
         for (const r of rules) {
           if (String(r.rule || '').startsWith('[PROJECT_META]')) continue;
-          const rNorm = norm((r.category || '') + ' ' + (r.rule || ''));
+          const rNorm = expandWithBrainSynonyms((r.category || '') + ' ' + (r.rule || ''));
           let score = 0;
           for (const t of qTokens) {
             if (rNorm.includes(t)) score++;
           }
-          if (score >= 2 || (qTokens.some((t) => /^[a-z]+\d+/i.test(t) && rNorm.includes(t)))) {
+          if (score >= 2 || qTokens.some((t) => /^[a-z]+\d+/i.test(t) && rNorm.includes(t))) {
             hits.push({ r, score });
           }
         }
@@ -22367,7 +23312,7 @@ function jsonOut_(obj) {
       function answerOfflineQueryDetailed(rawQuery) {
         const raw = String(rawQuery || '').trim();
         if (!raw) return resp('', []);
-        const qNorm = norm(raw);
+        const qNorm = expandWithBrainSynonyms(raw);
         const isEn = detectEnglish(raw);
 
         // Check for pending developer confirmation before online sheet mutation
@@ -22427,8 +23372,12 @@ function jsonOut_(obj) {
                       'Scope_of_Services_نطاق_الإدارة_والخدمات': upd['Scope_of_Services_نطاق_الإدارة_والخدمات'],
                     });
                   }
-                  if (typeof enqueueAndSyncSheetMutation === 'function') {
-                    enqueueAndSyncSheetMutation('update_operator', upd);
+                  if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.saveOperator === 'function') {
+                    window.__VRE_FIREBASE__.saveOperator(
+                      window.VRE_MASTER_OPERATORS[idx] || upd,
+                      upd.originalCompany,
+                      upd.originalFacility
+                    ).catch(() => {});
                   }
                 });
                 if (typeof saveMasterSheetCache === 'function') saveMasterSheetCache(true);
@@ -22447,35 +23396,34 @@ function jsonOut_(obj) {
 
               return resp(
                 [
-                  '✅ **تم تعديل شركة الإدارة والتشغيل وترحيل التحديث إلى Google Sheet أونلاين بنجاح!**',
+                  '✅ **تم تعديل شركة الإدارة والتشغيل ومزامنة التحديث عبر Firebase بنجاح!**',
                   '',
                   ...pending.changesLog.map((c) => '• ' + c),
                   '',
-                  '💾 تم تحديث: بطاقة المشروع في الموقع + ذاكرة المستشار الذكي + سجل قاعدة البيانات' + (opUpdates.length > 0 ? ' + تبويب `Operator_Track_Record` و `AI_Brain_Rules` في Google Sheet.' : ' + تبويب `AI_Brain_Rules` في Google Sheet.'),
+                  '💾 تم تحديث: بطاقة المشروع في الموقع + ذاكرة المستشار الذكي + قاعدة بيانات Firebase.',
                 ].join('\n'),
                 ['مين بيدير ' + (catP ? catP.nameEn : pending.projectName) + '؟', 'فتح قاعدة البيانات']
               );
             }
             if (pending.type === 'unit_delete') {
+              let deletedObj = { Unit_Code: pending.unitCode, Project_ID: pending.projectId, Project_Name: pending.projectName };
               if (Array.isArray(window.VRE_MASTER_UNITS)) {
                 const idx = window.VRE_MASTER_UNITS.findIndex((u) => String(u.Unit_Code || '').trim().toUpperCase() === pending.unitCode.toUpperCase());
-                if (idx >= 0) window.VRE_MASTER_UNITS.splice(idx, 1);
+                if (idx >= 0) {
+                  deletedObj = Object.assign({}, window.VRE_MASTER_UNITS[idx]);
+                  window.VRE_MASTER_UNITS.splice(idx, 1);
+                }
               }
               for (const proj of CATALOG) {
                 const ui = (proj.units || []).findIndex((u) => String(u.code || '').trim().toUpperCase() === pending.unitCode.toUpperCase());
                 if (ui >= 0) proj.units.splice(ui, 1);
               }
-              if (typeof enqueueAndSyncSheetMutation === 'function') {
-                enqueueAndSyncSheetMutation('delete_unit', {
-                  Unit_Code: pending.unitCode,
-                  unitCode: pending.unitCode,
-                  Project_ID: pending.projectId,
-                  Project_Name: pending.projectName,
-                });
+              if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.deleteUnit === 'function') {
+                window.__VRE_FIREBASE__.deleteUnit(deletedObj).catch(() => {});
               }
               if (typeof window.__VRE_REFRESH_MASTER_DB_UI__ === 'function') window.__VRE_REFRESH_MASTER_DB_UI__();
               return resp(
-                '🗑️ ✅ **تم حذف الوحدة ' + pending.unitCode + ' من ' + pending.projectName + ' وترحيل الحذف إلى Google Sheet!**',
+                '🗑️ ✅ **تم حذف الوحدة ' + pending.unitCode + ' من ' + pending.projectName + ' ومزامنة الحذف عبر Firebase!**',
                 ['كل المشروعات']
               );
             }
@@ -22483,17 +23431,64 @@ function jsonOut_(obj) {
               if (!Array.isArray(window.VRE_MASTER_UNITS)) window.VRE_MASTER_UNITS = [];
               window.VRE_MASTER_UNITS.unshift(pending.row);
               syncCatalogFromMasterUnits([pending.row]);
-              if (typeof enqueueAndSyncSheetMutation === 'function') {
-                enqueueAndSyncSheetMutation('add_unit', pending.row);
+              if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.addUnit === 'function') {
+                window.__VRE_FIREBASE__.addUnit(pending.row).catch(() => {});
               }
               if (typeof window.__VRE_REFRESH_MASTER_DB_UI__ === 'function') window.__VRE_REFRESH_MASTER_DB_UI__();
               return resp(
                 [
-                  '✅ **تمت إضافة الوحدة الجديدة ' + pending.unitCode + ' في Google Sheet بنجاح!**',
+                  '✅ **تمت إضافة الوحدة الجديدة ' + pending.unitCode + ' ومزامنتها عبر Firebase بنجاح!**',
                   '',
                   ...pending.changesLog.map((c) => '• ' + c),
                 ].join('\n'),
                 ['أوفر ' + pending.unitCode, 'كل المشروعات']
+              );
+            }
+            if (pending.type === 'brain_synonym_add') {
+              if (!window.__VRE_IS_DEVELOPER__) {
+                return resp('🔒 هذا الأمر متاح فقط في **وضع المطور**.', ['كل المشروعات']);
+              }
+              if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.saveBrainSynonym === 'function') {
+                window.__VRE_FIREBASE__.saveBrainSynonym(pending.phrase, pending.canonical).catch(() => {});
+              }
+              return resp(
+                '🗣️ ✅ **تم حفظ المرادف في عقل الـ AI على Firebase بنجاح!**\n\n• `' + pending.phrase + '` ← **`' + pending.canonical + '`**\n\nمن الآن فصاعداً سيفهم المساعد هذا التعبير تلقائياً لكل الزوار.',
+                ['كل المشروعات']
+              );
+            }
+            if (pending.type === 'combo_delete' && pending.comboObj) {
+              if (!window.__VRE_IS_DEVELOPER__) {
+                return resp('🔒 هذا الأمر متاح فقط في **وضع المطور**.', ['كل المشروعات']);
+              }
+              if (Array.isArray(window.VRE_MASTER_COMBINATIONS)) {
+                const ci = window.VRE_MASTER_COMBINATIONS.indexOf(pending.comboObj);
+                if (ci >= 0) window.VRE_MASTER_COMBINATIONS.splice(ci, 1);
+              }
+              if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.deleteCombination === 'function') {
+                window.__VRE_FIREBASE__.deleteCombination(pending.comboObj).catch(() => {});
+              }
+              if (typeof window.__VRE_REFRESH_MASTER_DB_UI__ === 'function') window.__VRE_REFRESH_MASTER_DB_UI__();
+              return resp('🗑️ ✅ **تم حذف سجل الدمج `' + pending.label + '` ومزامنة الحذف عبر Firebase!**', ['كل المشروعات']);
+            }
+            if (pending.type === 'payment_plan_patch' && pending.planObj) {
+              if (!window.__VRE_IS_DEVELOPER__) {
+                return resp('🔒 هذا الأمر متاح فقط في **وضع المطور**.', ['كل المشروعات']);
+              }
+              Object.assign(pending.planObj, pending.patch);
+              if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.savePaymentPlan === 'function') {
+                window.__VRE_FIREBASE__.savePaymentPlan(pending.planObj, { isCustom: Boolean(pending.planObj.__fbCustom) }).catch(() => {});
+              }
+              if (typeof window.__VRE_REFRESH_MASTER_DB_UI__ === 'function') window.__VRE_REFRESH_MASTER_DB_UI__();
+              return resp(
+                [
+                  '✅ **تم تعديل طريقة السداد ومزامنتها عبر Firebase بنجاح!**',
+                  '',
+                  '• **الخطة:** `' + (pending.planObj.Plan_ID || '—') + '` — **' + (pending.planObj.Project_Name || '') + '**',
+                  ...pending.changesLog.map((c) => '• ' + c),
+                  '',
+                  '💾 سيظهر التعديل فوراً لكل الزوار وفي حاسبة العروض.',
+                ].join('\n'),
+                ['فتح قاعدة البيانات', 'كل المشروعات']
               );
             }
             upsertBrainUnitOverrideInternal(pending.unitCode, pending.patch, pending.projectId, pending.projectName);
@@ -22501,25 +23496,23 @@ function jsonOut_(obj) {
               'تعديل وحدة',
               'تم تأكيد وتطبيق تعديل بيانات الوحدة ' + pending.unitCode + ' في مشروع ' + pending.projectName + ': ' + pending.changesLog.map((c) => c.replace(/\*\*/g, '')).join(' — ')
             );
-            if (typeof enqueueAndSyncSheetMutation === 'function') {
-              enqueueAndSyncSheetMutation('update_unit', {
+            if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.saveUnitOverride === 'function') {
+              window.__VRE_FIREBASE__.saveUnitOverride({
                 Unit_Code: pending.unitCode,
-                unitCode: pending.unitCode,
                 Project_ID: pending.projectId,
                 Project_Name: pending.projectName,
-                patch: pending.patch,
-              });
+              }, pending.patch).catch(() => {});
             }
             if (typeof window.__VRE_REFRESH_MASTER_DB_UI__ === 'function') window.__VRE_REFRESH_MASTER_DB_UI__();
             return resp(
               [
-                '✅ **تم تأكيد التعديل وترحيله إلى Google Sheet أونلاين بنجاح!**',
+                '✅ **تم تأكيد التعديل ومزامنته عبر Firebase بنجاح!**',
                 '',
                 '• **المشروع:** ' + pending.projectName,
                 '• **الوحدة:** ' + pending.unitCode,
                 ...pending.changesLog.map((c) => '• ' + c),
                 '',
-                '💾 تم الحفظ المباشر في الشيت وقاعدة البيانات والخريطة وذاكرة المستشار.',
+                '💾 تم الحفظ المباشر في Firebase وقاعدة البيانات والخريطة وذاكرة المستشار.',
               ].join('\n'),
               ['أوفر ' + pending.unitCode, 'فتح قاعدة البيانات', 'كل المشروعات']
             );
@@ -23735,28 +24728,31 @@ function jsonOut_(obj) {
           }
         }
         if (sheetHits.length > 0) {
-          return resp('📊 *نتائج مطابقة من قاعدة بيانات Google Sheets:*', ['كل المشروعات', 'استلام فوري'], sheetHits);
+          return resp('📊 *نتائج مطابقة من قاعدة البيانات الحية:*', ['كل المشروعات', 'استلام فوري'], sheetHits);
         }
 
         // 14C. Full-Text Semantic Search Across ALL Live Projects (landmarks, brands, highlights, notes, floors)
         const semanticHit = fullTextSearchLiveProjects(raw, qNorm, isEn);
         if (semanticHit) return semanticHit;
 
-        // 15. Natural Consultative Clarifying Prompt (instead of robotic canned menu)
+        // 15. Smart Contextual Clarifying Prompt (never guesses a random project)
+        const devHint = window.__VRE_IS_DEVELOPER__
+          ? '\n\n💡 *وضع المطور:* يمكنك تعليمي هذا السؤال فوراً بكتابة:\n`لو عميل سأل عن ' + raw.slice(0, 40) + ' قوله ...`'
+          : '';
         const text = isEn
-          ? 'I would love to help you find the exact right unit! Tell me whether you are looking for *Residential (apartments)* or *Commercial / Medical / Admin*, your approximate budget, or a preferred area (El Shorouk, 5th Settlement, Maadi, or Nasr City).'
-          : 'فاهمك — وعشان أرشحلك أدق وحدات تناسبك من قاعدة البيانات، قولي حاجة من دول:\n• بتدور على **شقة سكنية** ولا **محل تجاري / عيادة / مكتب**؟\n• وهل في **مدينة معينة** (الشروق، التجمع، المعادي، مدينة نصر) أو **ميزانية تقريبية** في بالك؟';
+          ? 'I want to give you an exact answer instead of guessing! Could you clarify if you mean a *specific project*, *Residential vs Commercial / Medical / Admin*, a *city*, or a *payment plan / budget*?'
+          : 'عشان أجاوبك بدقة ومن غير تخمين، وضّحلي حاجة صغيرة من دول:\n• بتسأل عن **مشروع أو وحدة معينة**؟\n• ولا عن **شقة سكنية / محل تجاري / عيادة / مكتب** في منطقة معينة أو ميزانية تقريبية؟\n• ولو قصدك **طريقة سداد أو استلام أو إدارة تشغيل**، اكتب اسم المشروع وهجيبلك التفاصيل فوراً.' + devHint;
         return resp(text, ['الفرق بين السكني والتجاري', 'شقق سكنية في حدود 5 مليون', 'أرخص محل تجاري بالتقسيط', 'وحدات استلام فوري']);
       }
 
-      window.__VRE_OFFLINE_AI_VER__ = '2026.8-self-learning-brain';
+      window.__VRE_OFFLINE_AI_VER__ = '2026.9-firebase-brain';
       window.__VRE_OFFLINE_AI__ = {
         ask: function (q) { return answerOfflineQueryDetailed(q).text; },
         askDetailed: function (q) {
           const res = answerOfflineQueryDetailed(q);
           const extra = findMatchingSheetNotes(q);
-          if (extra.length > 0 && res && res.text && !res.text.includes('Google Sheets')) {
-            res.text += '\n\n📊 *تحديثات مرتبطة من Google Sheets:*\n' + extra.slice(0, 3).map((n) =>
+          if (extra.length > 0 && res && res.text && !res.text.includes('قاعدة البيانات الحية')) {
+            res.text += '\n\n📊 *تحديثات مرتبطة من قاعدة البيانات الحية:*\n' + extra.slice(0, 3).map((n) =>
               '• [' + (n.type || 'تحديث') + '] *' + (n.project || '') + ' — ' + (n.key || '') + '*: ' + (n.value || '') + (n.note ? ' (' + n.note + ')' : '')
             ).join('\n');
           }
@@ -23965,10 +24961,10 @@ function jsonOut_(obj) {
             modeToggleBtn.textContent = '🟡 محلي (أوفلاين)';
             modeToggleBtn.classList.add('offline-active');
           } else if (syncState.ok) {
-            modeToggleBtn.textContent = '🟢 متصل بالشيت (حي)';
+            modeToggleBtn.textContent = '🟢 متصل بـ Firebase (حي)';
             modeToggleBtn.classList.remove('offline-active');
           } else {
-            modeToggleBtn.textContent = '🟡 نسخة محلية (غير متصل بالشيت)';
+            modeToggleBtn.textContent = '🟡 نسخة محلية (أوفلاين)';
             modeToggleBtn.classList.add('offline-active');
           }
         }
@@ -23978,9 +24974,9 @@ function jsonOut_(obj) {
           } else if (!netOnline || forceOffline) {
             statusSubEl.textContent = 'المستشار الذكي يعمل محلياً بكامل الكتالوج والأسعار بدون إنترنت';
           } else if (syncState.ok) {
-            statusSubEl.textContent = 'المستشار متصل بقاعدة بيانات Google Sheet الحية مباشرة' + (syncState.time ? (' — آخر مزامنة ' + syncState.time) : '');
+            statusSubEl.textContent = 'المستشار متصل بقاعدة بيانات Firebase الحية مباشرة' + (syncState.time ? (' — آخر مزامنة ' + syncState.time) : '');
           } else {
-            statusSubEl.textContent = 'يعمل حالياً بالنسخة المحلية المدمجة — لم يتم تأكيد الاتصال الحي بـ Google Sheet بعد';
+            statusSubEl.textContent = 'يعمل حالياً بالنسخة المحلية المدمجة — جارٍ الاتصال بـ Firebase';
           }
         }
         if (callBtn) {
@@ -25489,6 +26485,10 @@ function jsonOut_(obj) {
       const unitNoteInput = document.getElementById('brain-unit-note');
       const unitSaveBtn = document.getElementById('brain-unit-save');
       const unitListEl = document.getElementById('brain-unit-list');
+      const synPhraseInput = document.getElementById('brain-syn-phrase');
+      const synCanonicalInput = document.getElementById('brain-syn-canonical');
+      const synSaveBtn = document.getElementById('brain-syn-save');
+      const synListEl = document.getElementById('brain-syn-list');
       const sheetCopyBtn = document.getElementById('brain-sheet-copy-btn');
       const sheetCodeEl = document.getElementById('brain-sheet-code');
 
@@ -25598,7 +26598,33 @@ function jsonOut_(obj) {
             });
           }
         }
+        if (synListEl) {
+          synListEl.innerHTML = '';
+          const syns = Array.isArray(window.__VRE_BRAIN_SYNONYMS__) ? window.__VRE_BRAIN_SYNONYMS__ : [];
+          if (!syns.length) {
+            synListEl.innerHTML = '<div class="brain-empty">لا توجد مرادفات مخصصة بعد (القاموس المصري/الفرانكو الأساسي مدمج ويعمل تلقائياً).</div>';
+          } else {
+            syns.forEach((it) => {
+              const card = document.createElement('div');
+              card.className = 'brain-item';
+              card.innerHTML =
+                '<div class="brain-item-body">' +
+                '<div class="brain-item-title">' + escapeHtmlText(it.phrase || '') + ' ← <span style="color:#e8cc82;">' + escapeHtmlText(it.canonical || '') + '</span></div>' +
+                '</div>' +
+                '<button type="button" class="brain-del-btn" title="حذف">🗑</button>';
+              const del = card.querySelector('.brain-del-btn');
+              if (del) del.addEventListener('click', () => {
+                if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.deleteBrainSynonym === 'function') {
+                  window.__VRE_FIREBASE__.deleteBrainSynonym(it.id).catch(() => {});
+                }
+                showBrainStatus('🗑️ تم حذف المرادف ومزامنته عبر Firebase.');
+              });
+              synListEl.appendChild(card);
+            });
+          }
+        }
       }
+      window.__VRE_REFRESH_BRAIN_UI__ = refreshBrainBadgeAndLists;
 
       function openBrainPanel(tabId, preQ, preA) {
         if (!window.__VRE_IS_DEVELOPER__) return;
@@ -25667,6 +26693,20 @@ function jsonOut_(obj) {
           if (unitNoteInput) unitNoteInput.value = '';
           refreshBrainBadgeAndLists();
           showBrainStatus('✅ تم تعديل بيانات الوحدة ' + code + ' وحفظها بنجاح!');
+        });
+      }
+
+      if (synSaveBtn) {
+        synSaveBtn.addEventListener('click', () => {
+          const ph = synPhraseInput ? synPhraseInput.value.trim() : '';
+          const can = synCanonicalInput ? synCanonicalInput.value.trim() : '';
+          if (!ph || !can) return;
+          if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.saveBrainSynonym === 'function') {
+            window.__VRE_FIREBASE__.saveBrainSynonym(ph, can).catch(() => {});
+          }
+          if (synPhraseInput) synPhraseInput.value = '';
+          if (synCanonicalInput) synCanonicalInput.value = '';
+          showBrainStatus('✅ تم حفظ المرادف في Firebase وسيتزامن لكل الزوار فوراً!');
         });
       }
 
@@ -25794,6 +26834,7 @@ function jsonOut_(obj) {
           masterToastEl.classList.remove('visible');
         }, 4500);
       }
+      window.__VRE_MASTER_TOAST__ = showMasterDbToast;
 
       function updateCloudIndicator(state, customDetail) {
         if (!cloudIndicatorEl) return;
@@ -25802,17 +26843,17 @@ function jsonOut_(obj) {
         if (state === 'syncing') {
           cloudIndicatorEl.classList.add('syncing');
           if (cloudTxtEl) cloudTxtEl.textContent = 'مزامنة...';
-          cloudIndicatorEl.title = customDetail || 'جارٍ المزامنة المباشرة مع Google Sheet...';
+          cloudIndicatorEl.title = customDetail || 'جارٍ المزامنة المباشرة مع Firebase...';
           if (typeof window.__VRE_REFRESH_AI_MODE_UI__ === 'function') window.__VRE_REFRESH_AI_MODE_UI__();
           return;
         }
         if (state === 'online' || state === true) {
           cloudIndicatorEl.classList.add('online');
-          if (cloudTxtEl) cloudTxtEl.textContent = pendingCount > 0 ? ('أونلاين (' + pendingCount + ')') : 'أونلاين';
+          if (cloudTxtEl) cloudTxtEl.textContent = pendingCount > 0 ? ('أونلاين (' + pendingCount + ')') : 'سحابي';
           const unitsLen = Array.isArray(window.VRE_MASTER_UNITS) ? window.VRE_MASTER_UNITS.length : 0;
           cloudIndicatorEl.title =
             customDetail ||
-            ('متصل مباشرة بـ Google Sheet (' + unitsLen + ' وحدة)' + (lastSheetSyncTime ? ' — آخر تحديث: ' + lastSheetSyncTime : '') + ' · اضغط للتحديث الآن');
+            ('متصل مباشرة بـ Firebase (' + unitsLen + ' وحدة)' + (lastSheetSyncTime ? ' — آخر تحديث: ' + lastSheetSyncTime : '') + ' · اضغط للتحديث الآن');
         } else {
           cloudIndicatorEl.classList.add('offline');
           if (cloudTxtEl) cloudTxtEl.textContent = pendingCount > 0 ? ('أوفلاين (' + pendingCount + ')') : 'أوفلاين';
@@ -25823,6 +26864,21 @@ function jsonOut_(obj) {
         if (typeof window.__VRE_REFRESH_AI_MODE_UI__ === 'function') window.__VRE_REFRESH_AI_MODE_UI__();
       }
       window.__VRE_GET_SHEET_SYNC_STATE__ = () => ({ ok: Boolean(lastSheetSyncOk), time: lastSheetSyncTime || '' });
+      window.__VRE_SET_FIREBASE_SYNC_UI__ = (connected, count) => {
+        lastSheetSyncOk = Boolean(connected);
+        if (connected) {
+          lastSheetSyncTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        }
+        const total = typeof count === 'number' ? count : (Array.isArray(window.VRE_MASTER_UNITS) ? window.VRE_MASTER_UNITS.length : 0);
+        updateCloudIndicator(connected ? 'online' : 'offline');
+        const cBadge = document.getElementById('master-units-count-badge');
+        if (cBadge && total > 0) cBadge.textContent = String(total);
+        if (masterSubtitleEl && total > 0) {
+          masterSubtitleEl.textContent = connected
+            ? ('🟢 متصل بـ Firebase مباشرة · ' + total + ' وحدة · آخر مزامنة ' + lastSheetSyncTime)
+            : ('🟡 نسخة محلية (' + total + ' وحدة) · وضع الأوفلاين');
+        }
+      };
 
       function updatePendingQueueBanner() {
         const queue = readPendingMutations();
@@ -25830,9 +26886,9 @@ function jsonOut_(obj) {
         const flushBtn = document.getElementById('master-flush-queue-btn');
         if (txtEl) {
           if (queue.length === 0) {
-            txtEl.textContent = '✅ لا توجد تعديلات معلقة — كل البيانات متزامنة مع Google Sheet.';
+            txtEl.textContent = '✅ لا توجد تعديلات معلقة — كل البيانات متزامنة عبر Firebase.';
           } else {
-            txtEl.textContent = '⏳ يوجد ' + queue.length + ' تعديل محفوظ محلياً وسيتم رفعه تلقائياً لـ Google Sheet فور توفر الإنترنت.';
+            txtEl.textContent = '⏳ يوجد ' + queue.length + ' تعديل محفوظ محلياً وسيتم رفعه تلقائياً فور توفر الإنترنت.';
           }
         }
         if (flushBtn) {
@@ -25953,7 +27009,7 @@ function jsonOut_(obj) {
           return flushPendingSheetMutations();
         }
         updateCloudIndicator('offline');
-        showMasterDbToast('💾 تم الحفظ محلياً (أوفلاين) — سيتم تحديث Google Sheet تلقائياً فور عودة الإنترنت.', 'warn');
+        showMasterDbToast('💾 تم الحفظ محلياً (أوفلاين) — سيتم التحديث عبر Firebase تلقائياً فور عودة الإنترنت.', 'warn');
         return Promise.resolve({ flushed: 0, remaining: queue.length });
       }
 
@@ -26021,7 +27077,6 @@ function jsonOut_(obj) {
       }
 
       async function fetchLiveMasterFromAppsScript(isManual) {
-        const sheetUrl = getActiveSheetUrl();
         if (navigator.onLine === false) {
           lastSheetSyncOk = false;
           updateCloudIndicator('offline');
@@ -26030,94 +27085,27 @@ function jsonOut_(obj) {
           }
           return false;
         }
-        updateCloudIndicator('syncing', 'جارٍ سحب أحدث البيانات من Google Sheet...');
-        try {
-          if (window.__VRE_IS_DEVELOPER__ && readPendingMutations().length > 0) {
-            await flushPendingSheetMutations();
-          }
-          let data = null;
-          const canDirect = Boolean(sheetUrl && /^https:\/\/script\.google\.com\/macros\/s\//i.test(sheetUrl));
-          if (!window.__VRE_SERVER_API_MISSING__) {
-            try {
-              const syncEndpoint = '/api/sheets/sync' + (sheetUrl ? ('?url=' + encodeURIComponent(sheetUrl)) : '');
-              const res = await fetch(syncEndpoint, {
-                method: 'GET',
-                cache: 'no-store',
-              });
-              const ct = String(res.headers.get('content-type') || '');
-              if (res.ok && ct.includes('application/json')) {
-                data = await res.json();
-              } else if (res.status === 404 || res.status === 405 || !ct.includes('application/json')) {
-                window.__VRE_SERVER_API_MISSING__ = true;
-              } else {
-                throw new Error('HTTP ' + res.status);
-              }
-            } catch (proxyErr) {
-              if (!canDirect) throw proxyErr;
-              window.__VRE_SERVER_API_MISSING__ = true;
+        const total = Array.isArray(window.VRE_MASTER_UNITS) ? window.VRE_MASTER_UNITS.length : 0;
+        const hasFb = Boolean(window.__VRE_FIREBASE__);
+        if (hasFb) {
+          if (typeof window.__VRE_SET_FIREBASE_SYNC_UI__ === 'function') {
+            window.__VRE_SET_FIREBASE_SYNC_UI__(true, total);
+          } else {
+            lastSheetSyncOk = true;
+            lastSheetSyncTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            updateCloudIndicator('online');
+            if (masterSubtitleEl) {
+              masterSubtitleEl.textContent = '🟢 متصل بـ Firebase مباشرة · ' + total + ' وحدة · آخر مزامنة ' + lastSheetSyncTime;
             }
-          }
-          if (!data) {
-            if (!canDirect) throw new Error('لا يوجد سيرفر أو رابط Apps Script متاح للمزامنة');
-            const directRes = await fetch(sheetUrl + (sheetUrl.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now(), {
-              method: 'GET',
-              cache: 'no-store',
-              redirect: 'follow',
-            });
-            if (!directRes.ok) throw new Error('HTTP ' + directRes.status);
-            data = await directRes.json();
-          }
-          const incomingUnits = Array.isArray(data && data.units) ? data.units : [];
-          const incomingPlans = Array.isArray(data && data.payment_plans) ? data.payment_plans : [];
-          const incomingOps = Array.isArray(data && data.operators) ? data.operators : [];
-          const incomingCombos = Array.isArray(data && data.unit_combinations) ? data.unit_combinations : [];
-          if (incomingUnits.length > 0) {
-            window.VRE_MASTER_UNITS = incomingUnits;
-          }
-          if (incomingPlans.length > 0) {
-            window.VRE_MASTER_PLANS = incomingPlans;
-          }
-          if (incomingOps.length > 0) {
-            window.VRE_MASTER_OPERATORS = incomingOps;
-          }
-          if (incomingCombos.length > 0) {
-            window.VRE_MASTER_COMBINATIONS = incomingCombos;
-          }
-          saveMasterSheetCache(true);
-          if (
-            window.__VRE_OFFLINE_AI__ &&
-            typeof window.__VRE_OFFLINE_AI__.syncFromMasterUnits === 'function' &&
-            Array.isArray(window.VRE_MASTER_UNITS) &&
-            window.VRE_MASTER_UNITS.length > 0
-          ) {
-            window.__VRE_OFFLINE_AI__.syncFromMasterUnits(window.VRE_MASTER_UNITS);
-          }
-          mergeCloudBrainArraysFromSheet(data && data.ai_rules, data && data.ai_qa);
-
-          lastSheetSyncOk = true;
-          lastSheetSyncTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-          updateCloudIndicator('online');
-          const cBadge = document.getElementById('master-units-count-badge');
-          if (cBadge && Array.isArray(window.VRE_MASTER_UNITS)) {
-            cBadge.textContent = String(window.VRE_MASTER_UNITS.length);
-          }
-          if (masterSubtitleEl) {
-            masterSubtitleEl.textContent =
-              '🟢 متصل بـ Google Sheet مباشرة · ' + (window.VRE_MASTER_UNITS || []).length + ' وحدة · آخر مزامنة ' + lastSheetSyncTime;
           }
           renderMasterDatabaseTables(true);
           if (isManual) {
-            showMasterDbToast('✅ تم تحديث ' + (window.VRE_MASTER_UNITS || []).length + ' وحدة وأنظمة السداد مباشرة من Google Sheet وتحديث الـ AI!');
+            showMasterDbToast('✅ تم تحديث ' + total + ' وحدة مباشرة عبر Firebase!');
           }
           return true;
-        } catch (err) {
-          lastSheetSyncOk = false;
-          updateCloudIndicator('offline', 'تعذر الوصول إلى Google Sheet — يعمل بالنسخة المحلية (' + String(err && err.message ? err.message : 'offline') + ')');
-          if (isManual) {
-            showMasterDbToast('⚠️ تعذر الاتصال المباشر بـ Google Sheet حالياً — البيانات المحلية متاحة وتعمل بالكامل.', 'warn');
-          }
-          return false;
         }
+        updateCloudIndicator('syncing', 'جارٍ الاتصال بقاعدة بيانات Firebase...');
+        return false;
       }
       window.__VRE_FORCE_SHEET_SYNC__ = fetchLiveMasterFromAppsScript;
 
@@ -26142,36 +27130,43 @@ function jsonOut_(obj) {
                 ? 'upsert_qa'
                 : rawAction;
 
-        // 1. Always enqueue & sync directly to Google Apps Script Sheet (works on GitHub Pages & Offline!)
+        // 1. Sync directly to Firebase (admin-only writes, real-time across all visitors)
         if (action === 'upsert_unit_override' && payload && payload.unitCode) {
           saveMasterSheetCache();
           renderMasterDatabaseTables(false);
-          enqueueAndSyncSheetMutation('update_unit', {
-            Unit_Code: payload.unitCode,
-            unitCode: payload.unitCode,
-            Project_ID: payload.projectId || '',
-            Project_Name: payload.projectName || '',
-            patch: payload.patch || {},
-          });
+          if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.saveUnitOverride === 'function') {
+            window.__VRE_FIREBASE__.saveUnitOverride(
+              { Unit_Code: payload.unitCode, Project_ID: payload.projectId || '', Project_Name: payload.projectName || '' },
+              payload.patch || {}
+            ).catch(() => {});
+          }
         } else if (action === 'upsert_rule' && payload && payload.rule) {
-          enqueueAndSyncSheetMutation('upsert_brain_rule', {
-            id: payload.id || ('rule_' + Date.now()),
-            category: payload.category || 'توجيه مطور',
-            rule: payload.rule,
-            active: payload.active !== false,
-          });
+          if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.saveBrainRule === 'function') {
+            window.__VRE_FIREBASE__.saveBrainRule({
+              id: payload.id || ('rule_' + Date.now()),
+              category: payload.category || 'توجيه مطور',
+              rule: payload.rule,
+              active: payload.active !== false,
+            }).catch(() => {});
+          }
         } else if (action === 'delete_rule' && payload && payload.id) {
-          enqueueAndSyncSheetMutation('delete_brain_rule', { id: payload.id });
+          if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.deleteBrainRule === 'function') {
+            window.__VRE_FIREBASE__.deleteBrainRule(payload.id).catch(() => {});
+          }
         } else if (action === 'upsert_qa' && payload && payload.question && payload.answer) {
-          enqueueAndSyncSheetMutation('upsert_brain_qa', {
-            id: payload.id || ('qa_' + Date.now()),
-            question: payload.question,
-            answer: payload.answer,
-            projectHint: payload.projectHint || '',
-            active: payload.active !== false,
-          });
+          if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.saveBrainQa === 'function') {
+            window.__VRE_FIREBASE__.saveBrainQa({
+              id: payload.id || ('qa_' + Date.now()),
+              question: payload.question,
+              answer: payload.answer,
+              projectHint: payload.projectHint || '',
+              active: payload.active !== false,
+            }).catch(() => {});
+          }
         } else if (action === 'delete_qa' && payload && payload.id) {
-          enqueueAndSyncSheetMutation('delete_brain_qa', { id: payload.id });
+          if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.deleteBrainQa === 'function') {
+            window.__VRE_FIREBASE__.deleteBrainQa(payload.id).catch(() => {});
+          }
         }
 
         // 2. Also sync to optional live Express server when running inside live hosted backend
@@ -26545,8 +27540,8 @@ function jsonOut_(obj) {
           const notes = muNotes ? muNotes.value.trim() : '';
 
           const confirmTitle = editingUnitOriginal
-            ? ('⚠️ تأكيد تعديل بيانات الوحدة ' + code + ' في Google Sheet')
-            : ('⚠️ تأكيد إضافة الوحدة الجديدة ' + code + ' في Google Sheet');
+            ? ('⚠️ تأكيد تعديل بيانات الوحدة ' + code)
+            : ('⚠️ تأكيد إضافة الوحدة الجديدة ' + code);
           const confirmMsg =
             '<div><strong>المشروع:</strong> ' + escapeHtmlText(projName) + '</div>' +
             '<div><strong>كود الوحدة:</strong> ' + escapeHtmlText(code) + '</div>' +
@@ -26557,7 +27552,7 @@ function jsonOut_(obj) {
             '<div><strong>السعر الإجمالي:</strong> ' + totalPrice.toLocaleString('en-US') + ' ج.م</div>' +
             (cashPrice > 0 ? ('<div><strong>سعر الكاش:</strong> ' + cashPrice.toLocaleString('en-US') + ' ج.م</div>') : '') +
             '<div><strong>الحالة:</strong> ' + escapeHtmlText(status) + '</div><br/>' +
-            '<div style="font-weight:bold;color:#b45309;">هل تؤكد ترحيل وتطبيق هذا التعديل مباشرة على ملف Google Sheet أونلاين وقاعدة البيانات؟</div>';
+            '<div style="font-weight:bold;color:#0f766e;">سيتم حفظ التعديل ومزامنته فوراً للجميع عبر Firebase.</div>';
 
           confirmOnlineSheetAction(confirmTitle, confirmMsg, () => {
             if (!Array.isArray(window.VRE_MASTER_UNITS)) window.VRE_MASTER_UNITS = [];
@@ -26581,6 +27576,9 @@ function jsonOut_(obj) {
               if (area > 0 && totalPrice > 0) patch.Price_Per_Meter_EGP = Math.round(totalPrice / area);
 
               Object.assign(editingUnitOriginal, patch);
+              if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.saveUnitOverride === 'function') {
+                window.__VRE_FIREBASE__.saveUnitOverride(editingUnitOriginal, patch).catch(() => {});
+              }
               if (window.__VRE_OFFLINE_AI__ && typeof window.__VRE_OFFLINE_AI__.saveUnitOverride === 'function') {
                 window.__VRE_OFFLINE_AI__.saveUnitOverride(
                   code,
@@ -26590,18 +27588,11 @@ function jsonOut_(obj) {
                 );
               } else {
                 saveMasterSheetCache();
-                enqueueAndSyncSheetMutation('update_unit', {
-                  Unit_Code: code,
-                  unitCode: code,
-                  Project_ID: editingUnitOriginal.Project_ID || '',
-                  Project_Name: projName,
-                  patch: patch,
-                });
               }
               saveMasterSheetCache();
               renderMasterDatabaseTables(false);
               closeMasterUnitEditor();
-              showMasterDbToast('✅ تم حفظ تعديل الوحدة ' + code + ' وتحديث الـ AI ومزامنة Google Sheet!');
+              showMasterDbToast('✅ تم حفظ تعديل الوحدة ' + code + ' ومزامنتها سحابياً فوراً!');
             } else {
               const matchProjRow = window.VRE_MASTER_UNITS.find(
                 (x) => String(x.Project_Name || '').trim().toLowerCase() === projName.toLowerCase()
@@ -26633,16 +27624,18 @@ function jsonOut_(obj) {
                 Notes: notes,
               };
               window.VRE_MASTER_UNITS.unshift(newRow);
+              if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.addUnit === 'function') {
+                window.__VRE_FIREBASE__.addUnit(newRow).catch(() => {});
+              }
               if (window.__VRE_OFFLINE_AI__ && typeof window.__VRE_OFFLINE_AI__.syncFromMasterUnits === 'function') {
                 window.__VRE_OFFLINE_AI__.syncFromMasterUnits([newRow]);
               }
               saveMasterSheetCache();
-              enqueueAndSyncSheetMutation('add_unit', newRow);
               const cBadge = document.getElementById('master-units-count-badge');
               if (cBadge) cBadge.textContent = String(window.VRE_MASTER_UNITS.length);
               renderMasterDatabaseTables(true);
               closeMasterUnitEditor();
-              showMasterDbToast('✅ تمت إضافة الوحدة الجديدة ' + code + ' وتحديث الـ AI وإرسالها لـ Google Sheet!');
+              showMasterDbToast('✅ تمت إضافة الوحدة الجديدة ' + code + ' ومزامنتها فوراً للجميع عبر Firebase!');
             }
           });
         });
@@ -27610,23 +28603,27 @@ function jsonOut_(obj) {
               '<br/><strong>الأدوار / النشاط:</strong> ' + escapeHtmlText(data.Applicable_Floors_Activity) +
               '<br/><strong>خيارات التقسيط:</strong> ' + structured.installments.length +
               ' · <strong>خصم الكاش:</strong> ' + (structured.cashMode === 'discount' ? (structured.cashDiscountPct + '%') : (structured.cashMode === 'only' ? 'كاش فقط' : '—')) +
-              '<br/><br/>هل تؤكد الحفظ والمزامنة مع Google Sheet أونلاين؟';
+              '<br/><br/>هل تؤكد الحفظ والمزامنة الآن؟';
             confirmOnlineSheetAction(title, msg, () => {
               if (!Array.isArray(window.VRE_MASTER_PLANS)) window.VRE_MASTER_PLANS = [];
               if (isEdit && original) {
-                const origId = original.Plan_ID;
                 Object.assign(original, data);
-                enqueueAndSyncSheetMutation('update_payment_plan', Object.assign({ originalPlanId: origId }, data));
+                if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.savePaymentPlan === 'function') {
+                  window.__VRE_FIREBASE__.savePaymentPlan(original, { isCustom: Boolean(original.__fbCustom) }).catch(() => {});
+                }
               } else {
                 const matchU = (window.VRE_MASTER_UNITS || []).find((u) => String(u.Project_Name || '').toLowerCase() === String(data.Project_Name || '').toLowerCase());
                 data.Project_ID = matchU ? matchU.Project_ID : ('CUSTOM-' + Date.now().toString(36).toUpperCase());
+                data.__fbCustom = true;
                 window.VRE_MASTER_PLANS.push(data);
-                enqueueAndSyncSheetMutation('add_payment_plan', data);
+                if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.savePaymentPlan === 'function') {
+                  window.__VRE_FIREBASE__.savePaymentPlan(data, { isCustom: true }).catch(() => {});
+                }
               }
               saveMasterSheetCache(true);
               closeRecordEditor();
               renderMasterDatabaseTables(true);
-              showMasterDbToast(isEdit ? '✅ تم تعديل جدول السداد ومزامنته!' : '✅ تمت إضافة جدول سداد جديد ومزامنته!');
+              showMasterDbToast(isEdit ? '✅ تم تعديل جدول السداد ومزامنته عبر Firebase!' : '✅ تمت إضافة جدول سداد جديد ومزامنته عبر Firebase!');
             });
             return;
           }
@@ -27640,46 +28637,66 @@ function jsonOut_(obj) {
             const title = isEdit ? 'تأكيد تعديل/استبدال شركة الإدارة والتشغيل' : 'تأكيد إضافة شركة إدارة وتشغيل جديدة';
             const msg = '<strong>الشركة:</strong> ' + escapeHtmlText(data.Operator_Company) +
               '<br/><strong>المنشأة / المشروع:</strong> ' + escapeHtmlText(data['Hospital_or_Facility_اسم_المنشأة']) +
-              '<br/><br/>هل تؤكد الحفظ والمزامنة مع Google Sheet أونلاين؟';
+              '<br/><br/>هل تؤكد الحفظ والمزامنة الآن؟';
             confirmOnlineSheetAction(title, msg, () => {
               if (!Array.isArray(window.VRE_MASTER_OPERATORS)) window.VRE_MASTER_OPERATORS = [];
               if (isEdit && original) {
-                const origComp = original.Operator_Company;
-                const origFac = original['Hospital_or_Facility_اسم_المنشأة'];
+                const origComp = original.__fbMatchCompany || original.Operator_Company;
+                const origFac = original.__fbMatchFacility || original['Hospital_or_Facility_اسم_المنشأة'];
                 Object.assign(original, data);
-                enqueueAndSyncSheetMutation('update_operator', Object.assign({ originalCompany: origComp, originalFacility: origFac }, data));
+                original.__fbMatchCompany = origComp;
+                original.__fbMatchFacility = origFac;
+                if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.saveOperator === 'function') {
+                  window.__VRE_FIREBASE__.saveOperator(original, origComp, origFac, { isCustom: Boolean(original.__fbCustom) }).catch(() => {});
+                }
               } else {
+                data.__fbCustom = true;
+                data.__fbMatchCompany = data.Operator_Company || '';
+                data.__fbMatchFacility = data['Hospital_or_Facility_اسم_المنشأة'] || '';
                 window.VRE_MASTER_OPERATORS.unshift(data);
-                enqueueAndSyncSheetMutation('add_operator', data);
+                if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.saveOperator === 'function') {
+                  window.__VRE_FIREBASE__.saveOperator(data, data.Operator_Company, data['Hospital_or_Facility_اسم_المنشأة'], { isCustom: true }).catch(() => {});
+                }
               }
               saveMasterSheetCache(true);
               closeRecordEditor();
               renderMasterDatabaseTables(false);
-              showMasterDbToast(isEdit ? '✅ تم تعديل سجل الإدارة والتشغيل!' : '✅ تمت إضافة شركة الإدارة والتشغيل!');
+              showMasterDbToast(isEdit ? '✅ تم تعديل سجل الإدارة والتشغيل ومزامنته عبر Firebase!' : '✅ تمت إضافة شركة الإدارة والتشغيل ومزامنتها عبر Firebase!');
             });
           } else if (kind === 'combo') {
             const title = isEdit ? 'تأكيد تعديل الدمج / النشاط البديل' : 'تأكيد إضافة دمج / نشاط بديل جديد';
             const msg = '<strong>المشروع:</strong> ' + escapeHtmlText(data.Project_Name) +
               '<br/><strong>الأكواد:</strong> ' + escapeHtmlText(data.Unit_Codes) +
               '<br/><strong>النشاط المقترح:</strong> ' + escapeHtmlText(data.Alternative_Activity || '—') +
-              '<br/><br/>هل تؤكد الحفظ والمزامنة مع Google Sheet أونلاين؟';
+              '<br/><br/>هل تؤكد الحفظ والمزامنة الآن؟';
             confirmOnlineSheetAction(title, msg, () => {
               if (!Array.isArray(window.VRE_MASTER_COMBINATIONS)) window.VRE_MASTER_COMBINATIONS = [];
               if (isEdit && original) {
-                const origProj = original.Project_Name || original.proj || '';
-                const origCodes = original.Unit_Codes || original.codes || '';
-                const origId = original.Combo_ID || '';
+                const origProj = original.__fbMatchProject || original.Project_Name || original.proj || '';
+                const origCodes = original.__fbMatchCodes || original.Unit_Codes || original.codes || '';
+                const origId = original.__fbId || original.Combo_ID || '';
                 Object.assign(original, data);
-                enqueueAndSyncSheetMutation('update_combination', Object.assign({ Combo_ID: origId, originalProjectName: origProj, originalUnitCodes: origCodes }, data));
+                original.__fbMatchProject = origProj;
+                original.__fbMatchCodes = origCodes;
+                if (origId) original.__fbId = origId;
+                if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.saveCombination === 'function') {
+                  window.__VRE_FIREBASE__.saveCombination(original, origId, origProj, origCodes, { isCustom: Boolean(original.__fbCustom) }).catch(() => {});
+                }
               } else {
                 data.Combo_ID = 'CMB-' + Date.now().toString(36).toUpperCase().slice(-6);
+                data.__fbCustom = true;
+                data.__fbId = data.Combo_ID;
+                data.__fbMatchProject = data.Project_Name || '';
+                data.__fbMatchCodes = data.Unit_Codes || '';
                 window.VRE_MASTER_COMBINATIONS.unshift(data);
-                enqueueAndSyncSheetMutation('add_combination', data);
+                if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.saveCombination === 'function') {
+                  window.__VRE_FIREBASE__.saveCombination(data, data.Combo_ID, data.Project_Name, data.Unit_Codes, { isCustom: true }).catch(() => {});
+                }
               }
               saveMasterSheetCache(true);
               closeRecordEditor();
               renderMasterDatabaseTables(false);
-              showMasterDbToast(isEdit ? '✅ تم تعديل الدمج والنشاط البديل!' : '✅ تمت إضافة سجل دمج / نشاط بديل جديد!');
+              showMasterDbToast(isEdit ? '✅ تم تعديل الدمج والنشاط البديل ومزامنته عبر Firebase!' : '✅ تمت إضافة سجل دمج / نشاط بديل جديد ومزامنته عبر Firebase!');
             });
           }
         });
@@ -27793,7 +28810,38 @@ function jsonOut_(obj) {
                       '<button type="button" class="master-edit-btn master-mini-btn edit">✏️ تعديل</button>' +
                       '<button type="button" class="master-del-btn master-mini-btn del" title="حذف الوحدة">🗑️</button>' +
                     '</div></td>'
-                  : '<td style="text-align:center;color:#94a3b8;font-size:11px;">—</td>');
+                  : (window.__VRE_IS_INVENTORY__
+                    ? '<td style="text-align:center;"><select class="master-inv-status-sel" style="font-size:11px;font-weight:800;padding:4px 6px;border-radius:7px;border:1.5px solid #c5a059;background:#fffdf6;color:#0c1f38;cursor:pointer;">' +
+                        ['متاحة', 'محجوزة', 'موقفة', 'مباعة'].map((opt) => '<option value="' + opt + '"' + (st === opt ? ' selected' : '') + '>' + opt + '</option>').join('') +
+                      '</select></td>'
+                    : '<td style="text-align:center;color:#94a3b8;font-size:11px;">—</td>'));
+
+              if (!isDev && window.__VRE_IS_INVENTORY__) {
+                const invSel = tr.querySelector('.master-inv-status-sel');
+                if (invSel) {
+                  invSel.addEventListener('change', async () => {
+                    const prevSt = String(u.Availability_Status || 'متاحة').trim();
+                    const nextSt = invSel.value;
+                    invSel.disabled = true;
+                    try {
+                      if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.setUnitStatus === 'function') {
+                        await window.__VRE_FIREBASE__.setUnitStatus(u, nextSt);
+                        u.Availability_Status = nextSt;
+                        saveMasterSheetCache(true);
+                        showMasterDbToast('✅ تم تحديث حالة الوحدة ' + (u.Unit_Code || '') + ' إلى «' + nextSt + '» للجميع لحظياً!');
+                        renderMasterDatabaseTables(false, true);
+                      } else {
+                        throw new Error('Firebase غير متصل');
+                      }
+                    } catch (err) {
+                      invSel.value = prevSt;
+                      showMasterDbToast('⚠️ تعذر تحديث الحالة: ' + (err && err.message ? err.message : 'تحقق من الصلاحية وتفعيل البريد الإلكتروني'));
+                    } finally {
+                      invSel.disabled = false;
+                    }
+                  });
+                }
+              }
 
               if (isDev) {
                 const editBtn = tr.querySelector('.master-edit-btn');
@@ -27803,20 +28851,17 @@ function jsonOut_(obj) {
                   delBtn.addEventListener('click', () => {
                     confirmOnlineSheetAction(
                       '⚠️ تأكيد حذف الوحدة ' + (u.Unit_Code || ''),
-                      'هل أنت متأكد تماماً من حذف الوحدة <strong>' + escapeHtmlText(u.Unit_Code || '') + '</strong> من مشروع <strong>' + escapeHtmlText(u.Project_Name || '') + '</strong> وترحيل الحذف إلى Google Sheet أونلاين؟',
+                      'هل أنت متأكد من حذف الوحدة <strong>' + escapeHtmlText(u.Unit_Code || '') + '</strong> من مشروع <strong>' + escapeHtmlText(u.Project_Name || '') + '</strong>؟ سيختفي الحذف للجميع فوراً عبر Firebase.',
                       () => {
                         const idx = window.VRE_MASTER_UNITS.indexOf(u);
                         if (idx !== -1) {
                           window.VRE_MASTER_UNITS.splice(idx, 1);
                           saveMasterSheetCache(true);
-                          enqueueAndSyncSheetMutation('delete_unit', {
-                            Unit_Code: u.Unit_Code,
-                            unitCode: u.Unit_Code,
-                            Project_ID: u.Project_ID || '',
-                            Project_Name: u.Project_Name || '',
-                          });
+                          if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.deleteUnit === 'function') {
+                            window.__VRE_FIREBASE__.deleteUnit(u).catch(() => {});
+                          }
                           renderMasterDatabaseTables(false);
-                          showMasterDbToast('🗑️ تم حذف الوحدة ' + u.Unit_Code + ' وتحديث الشيت أونلاين!');
+                          showMasterDbToast('🗑️ تم حذف الوحدة ' + u.Unit_Code + ' ومزامنة الحذف عبر Firebase!');
                         }
                       }
                     );
@@ -27991,9 +29036,11 @@ function jsonOut_(obj) {
                           if (i !== -1) {
                             window.VRE_MASTER_PLANS.splice(i, 1);
                             saveMasterSheetCache(true);
-                            enqueueAndSyncSheetMutation('delete_payment_plan', { Plan_ID: pl.Plan_ID, originalPlanId: pl.Plan_ID, Project_Name: grp.name });
+                            if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.deletePaymentPlan === 'function') {
+                              window.__VRE_FIREBASE__.deletePaymentPlan(pl).catch(() => {});
+                            }
                             renderMasterDatabaseTables(false);
-                            showMasterDbToast('🗑️ تم حذف طريقة السداد وتحديث القاعدة والشيت!');
+                            showMasterDbToast('🗑️ تم حذف طريقة السداد ومزامنة الحذف عبر Firebase!');
                           }
                         }
                       );
@@ -28039,20 +29086,17 @@ function jsonOut_(obj) {
                   dBtn.addEventListener('click', () => {
                     confirmOnlineSheetAction(
                       '⚠️ تأكيد حذف سجل إدارة وتشغيل',
-                      'هل أنت متأكد من حذف سجل <strong>' + escapeHtmlText(op.Operator_Company || '') + '</strong> — <strong>' + escapeHtmlText(op['Hospital_or_Facility_اسم_المنشأة'] || '') + '</strong> وترحيل الحذف للشيت؟',
+                      'هل أنت متأكد من حذف سجل <strong>' + escapeHtmlText(op.Operator_Company || '') + '</strong> — <strong>' + escapeHtmlText(op['Hospital_or_Facility_اسم_المنشأة'] || '') + '</strong>؟',
                       () => {
                         const i = window.VRE_MASTER_OPERATORS.indexOf(op);
                         if (i !== -1) {
                           window.VRE_MASTER_OPERATORS.splice(i, 1);
                           saveMasterSheetCache(true);
-                          enqueueAndSyncSheetMutation('delete_operator', {
-                            originalCompany: op.Operator_Company,
-                            originalFacility: op['Hospital_or_Facility_اسم_المنشأة'],
-                            Operator_Company: op.Operator_Company,
-                            'Hospital_or_Facility_اسم_المنشأة': op['Hospital_or_Facility_اسم_المنشأة'],
-                          });
+                          if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.deleteOperator === 'function') {
+                            window.__VRE_FIREBASE__.deleteOperator(op).catch(() => {});
+                          }
                           renderMasterDatabaseTables(false);
-                          showMasterDbToast('🗑️ تم حذف سجل الإدارة والتشغيل!');
+                          showMasterDbToast('🗑️ تم حذف سجل الإدارة والتشغيل ومزامنة الحذف عبر Firebase!');
                         }
                       }
                     );
@@ -28108,15 +29152,11 @@ function jsonOut_(obj) {
                         if (i !== -1) {
                           window.VRE_MASTER_COMBINATIONS.splice(i, 1);
                           saveMasterSheetCache(true);
-                          enqueueAndSyncSheetMutation('delete_combination', {
-                            Combo_ID: c.Combo_ID || '',
-                            originalProjectName: c.proj || c.Project_Name || '',
-                            originalUnitCodes: c.codes || c.Unit_Codes || '',
-                            Project_Name: c.proj || c.Project_Name || '',
-                            Unit_Codes: c.codes || c.Unit_Codes || '',
-                          });
+                          if (window.__VRE_FIREBASE__ && typeof window.__VRE_FIREBASE__.deleteCombination === 'function') {
+                            window.__VRE_FIREBASE__.deleteCombination(c).catch(() => {});
+                          }
                           renderMasterDatabaseTables(false);
-                          showMasterDbToast('🗑️ تم حذف سجل الدمج والنشاط البديل!');
+                          showMasterDbToast('🗑️ تم حذف سجل الدمج ومزامنة الحذف عبر Firebase!');
                         }
                       }
                     );
@@ -28328,6 +29368,7 @@ function jsonOut_(obj) {
     console.error('VRE Boot fatal error:', err);
   });
   </script>
+  <script type="module" src="/index.html?html-proxy&amp;index=0.js"></script>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

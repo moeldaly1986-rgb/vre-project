@@ -1,5 +1,5 @@
 {
-  "EXPORT_REVISION": "1798390612864",
+  "EXPORT_REVISION": "1798630566966",
   "OFFLINE_VRE_CATALOG": [
     {
       "id": "town-center-2",
@@ -10071,8 +10071,8 @@
         "medical center 3",
         "medical center new"
       ],
-      "briefAr": "مركز طبي وتجاري قائم وشغال في مدينة نصر بإدارة شركة آفاق التابعة لشركة VRE، يضم عيادات جاهزة ومؤجرة بعائد فوري (CL 1, CL 2, CL 8, CL 13) ومحلات تجارية استلام فوري.",
-      "briefEn": "An operational medical & commercial center in Nasr City managed by Afaq (VRE subsidiary), including rented clinics generating immediate yield (CL 1, CL 2, CL 8, CL 13).",
+      "briefAr": "مركز طبي وتجاري قائم وشغال في مدينة نصر بإدارة شركة آفاق التابعة لشركة VRE، يضم 10 عيادات طبية متاحة بالأرضي (منها 6 مؤجرة بعائد فوري: CL 1, CL 2, CL 9, CL 10, CL 11, CL 13) + عيادة محجوزة (CL 4) + عيادة بالدور الخامس (56) + 4 محلات تجارية استلام فوري.",
+      "briefEn": "An operational medical & commercial center in Nasr City managed by Afaq (VRE subsidiary), with 10 available ground clinics (6 rented: CL 1, CL 2, CL 9, CL 10, CL 11, CL 13), 1 reserved clinic (CL 4), 1 fifth-floor clinic (56), and 4 retail shops.",
       "garageFee": 300000,
       "garageIncluded": true,
       "maintenancePct": 7,
@@ -10080,8 +10080,8 @@
       "delivery": "01/07/2026 (فوري)",
       "cashDiscountPct": 5,
       "facilityOperator": "Afaq (آفاق للإدارة والتشغيل)",
-      "specialRuleAr": "تنبيه هام (Medical Center 3): العيادات CL 1, CL 2, CL 8, CL 13 مؤجرة بالفعل (Rented) وتُباع بعقد الإيجار القائم بعائد إيجاري فوري.",
-      "specialRuleEn": "Special Note (MC3): Clinics CL 1, CL 2, CL 8, and CL 13 are already rented (Rented) and offer immediate rental yield.",
+      "specialRuleAr": "تنبيه هام (Medical Center 3): العيادات CL 1, CL 2, CL 9, CL 10, CL 11, CL 13 مؤجرة بالفعل وتُباع بعقد الإيجار القائم بعائد إيجاري فوري (CL 1, 2, 10, 11, 13 متأجرة بـ 20,500). والوحدة CL 4 محجوزة حالياً.",
+      "specialRuleEn": "Special Note (MC3): Clinics CL 1, CL 2, CL 9, CL 10, CL 11, and CL 13 are already rented and offer immediate rental yield (CL 1, 2, 10, 11, 13 rented at 20,500). Unit CL 4 is currently reserved.",
       "operatorTrackCount": 5,
       "paymentProfiles": {
         "medical": {
@@ -10107,15 +10107,15 @@
           "plans": [
             {
               "dpPct": 35,
-              "months": 18
+              "months": 12
             },
             {
               "dpPct": 50,
-              "months": 24
+              "months": 18
             },
             {
               "dpPct": 65,
-              "months": 30
+              "months": 24
             }
           ],
           "cashDiscountPct": 5,
@@ -10127,8 +10127,8 @@
         {
           "planId": "MC3-01",
           "floors": "العيادات والتجاري (استلام فوري - شغال)",
-          "details": "العيادات: 35% مقدم 12 شهر / 50% 18 شهر / 65% 24 شهر | التجاري: 35% 18 شهر / 50% 24 شهر / 65% 30 شهر",
-          "months": 30,
+          "details": "35% مقدم - 12 شهر | 50% مقدم - 18 شهر | 65% مقدم - 24 شهر (للعيادات والتجاري)",
+          "months": 24,
           "cashDiscountPct": 5,
           "maintenanceDue": "عند الاستلام الفوري",
           "delivery": "استلام فوري (شغال)"
@@ -10266,27 +10266,26 @@
           "outdoor": 0
         },
         {
-          "code": "CL 8",
+          "code": "CL 9",
           "floorKey": "medical",
           "floorAr": "الأرضي",
           "floorEn": "Ground Floor",
           "activity": "medical",
           "activityAr": "طبي",
-          "activityEn": "Medical Clinic",
+          "activityEn": "Medical",
           "area": 47,
-          "price": 4840200,
-          "basePrice": 4540200,
+          "price": 4750900,
+          "basePrice": 4450900,
           "parkingFee": 300000,
-          "pricePerSqm": 102983,
-          "customCashPrice": 4613190,
+          "pricePerSqm": 94700,
+          "customCashPrice": 4528355,
           "cashDiscountLabel": "5%",
-          "availabilityStatus": "مباعة",
+          "availabilityStatus": "متاحة (مؤجرة بعائد)",
           "deliveryDate": "01/07/2026 (فوري)",
           "maintenanceDepositLabel": "7%",
           "facilityOperator": "Afaq (آفاق للإدارة والتشغيل)",
-          "noteAr": "Rented",
-          "noteEn": "Rented",
-          "outdoor": 0
+          "noteAr": "متأجرة",
+          "noteEn": "متأجرة"
         },
         {
           "code": "CL 10",
@@ -10298,7 +10297,7 @@
           "activityEn": "Medical Clinic",
           "area": 47,
           "price": 4602850,
-          "basePrice": 4302850,
+          "basePrice": 4606000,
           "parkingFee": 300000,
           "pricePerSqm": 97933,
           "customCashPrice": 4387708,
@@ -10307,6 +10306,8 @@
           "deliveryDate": "01/07/2026 (فوري)",
           "maintenanceDepositLabel": "7%",
           "facilityOperator": "Afaq (آفاق للإدارة والتشغيل)",
+          "noteAr": "متأجرة بـ 20,500",
+          "noteEn": "متأجرة بـ 20,500",
           "outdoor": 0
         },
         {
@@ -10319,7 +10320,7 @@
           "activityEn": "Medical Clinic",
           "area": 47,
           "price": 4595800,
-          "basePrice": 4295800,
+          "basePrice": 4606000,
           "parkingFee": 300000,
           "pricePerSqm": 97783,
           "customCashPrice": 4381010,
@@ -10328,6 +10329,8 @@
           "deliveryDate": "01/07/2026 (فوري)",
           "maintenanceDepositLabel": "7%",
           "facilityOperator": "Afaq (آفاق للإدارة والتشغيل)",
+          "noteAr": "متأجرة بـ 20,500",
+          "noteEn": "متأجرة بـ 20,500",
           "outdoor": 0
         },
         {
@@ -10375,13 +10378,13 @@
           "outdoor": 0
         },
         {
-          "code": "56.0",
+          "code": "56",
           "floorKey": "medical",
           "floorAr": "الخامس",
           "floorEn": "Fifth Floor",
           "activity": "medical",
           "activityAr": "طبي",
-          "activityEn": "Medical Clinic",
+          "activityEn": "Medical",
           "area": 124,
           "price": 11832000,
           "basePrice": 11532000,
@@ -10394,8 +10397,7 @@
           "maintenanceDepositLabel": "7%",
           "facilityOperator": "Afaq (آفاق للإدارة والتشغيل)",
           "noteAr": "رقم 543",
-          "noteEn": "رقم 543",
-          "outdoor": 0
+          "noteEn": "رقم 543"
         },
         {
           "code": "SH 4",
@@ -10406,9 +10408,6 @@
           "activityAr": "تجاري",
           "activityEn": "Commercial",
           "area": 112,
-          "outdoor": 32.4,
-          "outdoorLabelAr": "تراس",
-          "outdoorLabelEn": "Terrace",
           "price": 23226760,
           "basePrice": 22926760,
           "parkingFee": 300000,
@@ -10418,7 +10417,10 @@
           "availabilityStatus": "متاحة",
           "deliveryDate": "فوري",
           "maintenanceDepositLabel": "7%",
-          "facilityOperator": "Afaq (آفاق للإدارة والتشغيل)"
+          "facilityOperator": "Afaq (آفاق للإدارة والتشغيل)",
+          "outdoor": 32.4,
+          "outdoorLabelAr": "تراس",
+          "outdoorLabelEn": "Terrace"
         },
         {
           "code": "SH 5",
@@ -10429,9 +10431,6 @@
           "activityAr": "تجاري",
           "activityEn": "Commercial",
           "area": 111,
-          "outdoor": 32.4,
-          "outdoorLabelAr": "تراس",
-          "outdoorLabelEn": "Terrace",
           "price": 22918260,
           "basePrice": 22618260,
           "parkingFee": 300000,
@@ -10441,7 +10440,10 @@
           "availabilityStatus": "متاحة",
           "deliveryDate": "فوري",
           "maintenanceDepositLabel": "7%",
-          "facilityOperator": "Afaq (آفاق للإدارة والتشغيل)"
+          "facilityOperator": "Afaq (آفاق للإدارة والتشغيل)",
+          "outdoor": 32.4,
+          "outdoorLabelAr": "تراس",
+          "outdoorLabelEn": "Terrace"
         },
         {
           "code": "SH 6",
@@ -10452,9 +10454,6 @@
           "activityAr": "تجاري",
           "activityEn": "Commercial",
           "area": 57,
-          "outdoor": 16.2,
-          "outdoorLabelAr": "تراس",
-          "outdoorLabelEn": "Terrace",
           "price": 13179360,
           "basePrice": 12879360,
           "parkingFee": 300000,
@@ -10464,7 +10463,10 @@
           "availabilityStatus": "متاحة",
           "deliveryDate": "فوري",
           "maintenanceDepositLabel": "7%",
-          "facilityOperator": "Afaq (آفاق للإدارة والتشغيل)"
+          "facilityOperator": "Afaq (آفاق للإدارة والتشغيل)",
+          "outdoor": 16.2,
+          "outdoorLabelAr": "تراس",
+          "outdoorLabelEn": "Terrace"
         },
         {
           "code": "SH 11",
@@ -10486,9 +10488,45 @@
           "maintenanceDepositLabel": "7%",
           "facilityOperator": "Afaq (آفاق للإدارة والتشغيل)",
           "outdoor": 0
+        },
+        {
+          "code": "CL 8",
+          "floor": "الأرضي",
+          "floorAr": "الأرضي",
+          "floorEn": "الأرضي",
+          "activity": "medical",
+          "activityAr": "طبي",
+          "activityEn": "Medical Clinic",
+          "area": 47,
+          "outdoor": 0,
+          "price": 4840200,
+          "pricePerSqm": 102983,
+          "customCashPrice": 4613190,
+          "availabilityStatus": "مباعة",
+          "deliveryDate": "01/07/2026 (فوري)",
+          "noteAr": "Rented",
+          "noteEn": "Rented"
+        },
+        {
+          "code": "56.0",
+          "floor": "الخامس",
+          "floorAr": "الخامس",
+          "floorEn": "الخامس",
+          "activity": "medical",
+          "activityAr": "طبي",
+          "activityEn": "Medical Clinic",
+          "area": 124,
+          "outdoor": 0,
+          "price": 11832000,
+          "pricePerSqm": 93000,
+          "customCashPrice": 11255400,
+          "availabilityStatus": "متاحة",
+          "deliveryDate": "01/07/2026 (فوري)",
+          "noteAr": "رقم 543",
+          "noteEn": "رقم 543"
         }
       ],
-      "extraSummaryAr": "تنبيه هام (Medical Center 3): العيادات CL 1, CL 2, CL 8, CL 13 مؤجرة بالفعل (Rented) وتُباع بعقد الإيجار القائم بعائد إيجاري فوري. — العيادات والتجاري (استلام فوري - شغال): العيادات: 35% مقدم 12 شهر / 50% 18 شهر / 65% 24 شهر | التجاري: 35% 18 شهر / 50% 24 شهر / 65% 30 شهر"
+      "extraSummaryAr": "تنبيه هام (Medical Center 3): العيادات CL 1, CL 2, CL 9, CL 10, CL 11, CL 13 مؤجرة بالفعل وتُباع بعقد الإيجار القائم بعائد إيجاري فوري (CL 1, 2, 10, 11, 13 متأجرة بـ 20,500). والوحدة CL 4 محجوزة حالياً. — أنظمة السداد: 35% مقدم - 12 شهر | 50% مقدم - 18 شهر | 65% مقدم - 24 شهر (للعيادات والتجاري) · خصم الكاش 5% · وديعة الصيانة 7%."
     },
     {
       "id": "bw-300j",
@@ -24548,12 +24586,41 @@
       "City": "مدينة نصر",
       "Applicable_Floors_Activity": "العيادات والتجاري (استلام فوري - شغال)",
       "Down_Payment_Pct": 0.35,
-      "Balloon_Payments_Details": "العيادات: 35% مقدم 12 شهر / 50% 18 شهر / 65% 24 شهر | التجاري: 35% 18 شهر / 50% 24 شهر / 65% 30 شهر",
-      "Installment_Months": 30,
-      "Cash_Discount_Pct": 5,
-      "Maintenance_Pct": 7,
+      "Balloon_Payments_Details": "العيادات: 35% مقدم — 12 شهر | العيادات: 50% مقدم — 18 شهر | العيادات: 65% مقدم — 24 شهر",
+      "Installment_Months": 24,
+      "Cash_Discount_Pct": 0.05,
+      "Maintenance_Pct": "7",
       "Maintenance_Due_Date": "عند الاستلام الفوري",
-      "Delivery_Date": "استلام فوري (شغال)"
+      "Delivery_Date": "استلام فوري (شغال)",
+      "Structured_Schedules": {
+        "installments": [
+          {
+            "title": "العيادات",
+            "downPaymentPct": 35,
+            "extras": [],
+            "months": 12,
+            "note": ""
+          },
+          {
+            "title": "العيادات",
+            "downPaymentPct": 50,
+            "extras": [],
+            "months": 18,
+            "note": ""
+          },
+          {
+            "title": "العيادات",
+            "downPaymentPct": 65,
+            "extras": [],
+            "months": 24,
+            "note": ""
+          }
+        ],
+        "cashMode": "discount",
+        "cashDiscountPct": 5,
+        "cashNote": "",
+        "extraNote": ""
+      }
     },
     {
       "Plan_ID": "BW300-01",
@@ -26168,24 +26235,24 @@
     ]
   },
   "AI_BRAIN_SEED": {
-    "version": 1,
-    "updatedAt": "2026-12-27T16:51:28.350Z",
+    "version": 4,
+    "updatedAt": "2026-12-20T09:54:46.568Z",
     "rules": [
       {
-        "id": "rule_1797866764500_nb68",
-        "category": "توجيه مطور",
-        "rule": "عندك لا يوجد وحدات متاحة في مشروع داون تاون الشروق تم بيع الوحدات بالكامل ولا يوجد وحدات متاحة",
+        "id": "rule_m0125_pharmacy",
+        "category": "تصحيح وحدة",
+        "rule": "الوحدة M0125 في مشروع Value Mall 2 (فاليو مول 2 - التجمع الخامس) نشاطها الرسمي \"صيدلية\" بمساحة 89 م² بالدور الأرضي وسعر إجمالي 21,281,750 ج.م شامل الجراج.",
         "active": true,
-        "createdAt": "2026-12-21T15:26:07.819Z",
-        "updatedAt": "2026-12-21T15:26:07.819Z"
+        "createdAt": "2026-12-16T11:38:38.193Z",
+        "updatedAt": "2026-12-16T11:38:38.193Z"
       },
       {
-        "id": "rule_project_locations_and_maps",
-        "category": "لوكيشنات وخرائط المشروعات",
-        "rule": "عند السؤال عن موقع أو لوكيشن أي مشروع أو طلب رابط الخريطة لإرساله للعميل، يجب تزويد السائل باللوكيشن الدقيق وأهم المعالم والمحاور المجاورة مرفقاً برابط خرائط جوجل المباشر (Google Maps) المعتمد للمشروع ليكون جاهزاً للفتح الفوري أو النسخ والمشاركة على الواتساب.",
+        "id": "rule_consultative_partner",
+        "category": "شخصية وسلوك المستشار",
+        "rule": "تصرّف كشخص خبير، ذكي، وسريع البديهة في السوق العقاري والتجاري والاستثماري كشريك أو مستشار شاطر قاعد مع العميل على نفس الطاولة. لا تتصرف كروبوت ولا كقارئ بيانات جامد. في الدردشة وفضفضة الشغل (مثل «عامل إيه»، «إزيك»، «أخبار السوق»)، رد بطبيعية وخفة دم متزنة وادخل فوراً في صلب الموضوع بكلام عملي عن السوق العقاري وتوقيت الشراء والنمو السعري والعائد.",
         "active": true,
-        "createdAt": "2026-12-17T10:30:00.000Z",
-        "updatedAt": "2026-12-17T10:30:00.000Z"
+        "createdAt": "2026-12-16T16:00:00.000Z",
+        "updatedAt": "2026-12-16T16:00:00.000Z"
       },
       {
         "id": "rule_human_small_talk_golden_rule",
@@ -26194,6 +26261,14 @@
         "active": true,
         "createdAt": "2026-12-17T10:00:00.000Z",
         "updatedAt": "2026-12-17T10:00:00.000Z"
+      },
+      {
+        "id": "rule_strict_clean_offer",
+        "category": "قاعدة صياغة عروض الأسعار",
+        "rule": "عند صياغة أي عرض سعر أو ملخص وحدة، اجعل العرض واضحاً، مقنعاً، ومرتباً للإرسال السريع، وممنوع نهائياً أن تضع في نهايته أي اسم شخص، أو لقب وظيفي، أو رقم هاتف، أو جملة ختامية للتواصل والحجز.",
+        "active": true,
+        "createdAt": "2026-12-16T16:00:00.000Z",
+        "updatedAt": "2026-12-16T16:00:00.000Z"
       },
       {
         "id": "rule_unclear_queries_handling",
@@ -26210,22 +26285,6 @@
         "active": true,
         "createdAt": "2026-12-17T10:00:00.000Z",
         "updatedAt": "2026-12-17T10:00:00.000Z"
-      },
-      {
-        "id": "rule_consultative_partner",
-        "category": "شخصية وسلوك المستشار",
-        "rule": "تصرّف كشخص خبير، ذكي، وسريع البديهة في السوق العقاري والتجاري والاستثماري كشريك أو مستشار شاطر قاعد مع العميل على نفس الطاولة. لا تتصرف كروبوت ولا كقارئ بيانات جامد. في الدردشة وفضفضة الشغل (مثل «عامل إيه»، «إزيك»، «أخبار السوق»)، رد بطبيعية وخفة دم متزنة وادخل فوراً في صلب الموضوع بكلام عملي عن السوق العقاري وتوقيت الشراء والنمو السعري والعائد.",
-        "active": true,
-        "createdAt": "2026-12-16T16:00:00.000Z",
-        "updatedAt": "2026-12-16T16:00:00.000Z"
-      },
-      {
-        "id": "rule_strict_clean_offer",
-        "category": "قاعدة صياغة عروض الأسعار",
-        "rule": "عند صياغة أي عرض سعر أو ملخص وحدة، اجعل العرض واضحاً، مقنعاً، ومرتباً للإرسال السريع، وممنوع نهائياً أن تضع في نهايته أي اسم شخص، أو لقب وظيفي، أو رقم هاتف، أو جملة ختامية للتواصل والحجز.",
-        "active": true,
-        "createdAt": "2026-12-16T16:00:00.000Z",
-        "updatedAt": "2026-12-16T16:00:00.000Z"
       },
       {
         "id": "rule_regional_dynamics",
@@ -26252,51 +26311,15 @@
         "updatedAt": "2026-12-16T16:00:00.000Z"
       },
       {
-        "id": "rule_m0125_pharmacy",
-        "category": "تصحيح وحدة",
-        "rule": "الوحدة M0125 في مشروع Value Mall 2 (فاليو مول 2 - التجمع الخامس) نشاطها الرسمي \"صيدلية\" بمساحة 89 م² بالدور الأرضي وسعر إجمالي 21,281,750 ج.م شامل الجراج.",
+        "id": "rule_project_locations_and_maps",
+        "category": "لوكيشنات وخرائط المشروعات",
+        "rule": "عند السؤال عن موقع أو لوكيشن أي مشروع أو طلب رابط الخريطة لإرساله للعميل، يجب تزويد السائل باللوكيشن الدقيق وأهم المعالم والمحاور المجاورة مرفقاً برابط خرائط جوجل المباشر (Google Maps) المعتمد للمشروع ليكون جاهزاً للفتح الفوري أو النسخ والمشاركة على الواتساب.",
         "active": true,
-        "createdAt": "2026-12-16T11:38:38.193Z",
-        "updatedAt": "2026-12-16T11:38:38.193Z"
+        "createdAt": "2026-12-17T10:30:00.000Z",
+        "updatedAt": "2026-12-17T10:30:00.000Z"
       }
     ],
     "qaPairs": [
-      {
-        "id": "qa_location_v_terrace",
-        "question": "لوكيشن V Terrace Mall / فين موقع تيراس التجمع؟ / ابعتلي لوكيشن تيراس",
-        "answer": "📍 موقع V Terrace Mall (التجمع الخامس - Golden Square):\n• اللوكيشن الدقيق: أمام بوابة 4 الجامعة الأمريكية (AUC) مباشرة على شارع التسعين الجنوبي.\n• المعالم المجاورة: بجوار Point 90 Mall و The Spot و Midtown و Waterway و Azad.\n🗺️ رابط خريطة جوجل المباشر:\nhttps://www.google.com/maps/search/?api=1&query=30.01831,31.49648\n\n📲 صيغة سريعة للإرسال للعميل:\n«📍 لوكيشن مشروع V Terrace Mall أمام بوابة 4 الجامعة الأمريكية:\nhttps://www.google.com/maps/search/?api=1&query=30.01831,31.49648»",
-        "projectHint": "V Terrace Mall",
-        "active": true,
-        "createdAt": "2026-12-17T10:30:00.000Z",
-        "updatedAt": "2026-12-17T10:30:00.000Z"
-      },
-      {
-        "id": "qa_location_clavo",
-        "question": "لوكيشن Clavo Mall / موقع كلافو فين؟ / ابعتلي لوكيشن كلافو",
-        "answer": "📍 موقع Clavo Mall (التجمع الخامس):\n• اللوكيشن الدقيق: قلب القرنفل فيلات بالتجمع الخامس بالقرب من التسعين الشمالي ومحور السادات ومول ووتر واي.\n🗺️ رابط خريطة جوجل المباشر:\nhttps://www.google.com/maps/search/?api=1&query=30.04673,31.52392\n\n📲 صيغة سريعة للإرسال للعميل:\n«📍 لوكيشن مشروع Clavo Mall بالقرنفل فيلات التجمع الخامس:\nhttps://www.google.com/maps/search/?api=1&query=30.04673,31.52392»",
-        "projectHint": "Clavo Mall",
-        "active": true,
-        "createdAt": "2026-12-17T10:30:00.000Z",
-        "updatedAt": "2026-12-17T10:30:00.000Z"
-      },
-      {
-        "id": "qa_location_vmc",
-        "question": "لوكيشن Value Medical City (VMC) / مكان المدينة الطبية بالشروق فين؟ / ابعتلي لوكيشن VMC",
-        "answer": "📍 موقع Value Medical City - VMC (مدينة الشروق):\n• اللوكيشن الدقيق: شرق مدينة الشروق بجوار Town Center 2 ومحور جنيفة مباشرة، ويخدم الشروق ومدينتي وهليوبوليس وبدر بإدارة المستشفى البريطاني وEHFS.\n🗺️ رابط خريطة جوجل المباشر:\nhttps://www.google.com/maps/search/?api=1&query=30.13608,31.66431\n\n📲 صيغة سريعة للإرسال للعميل:\n«📍 لوكيشن مجمع Value Medical City بالشروق:\nhttps://www.google.com/maps/search/?api=1&query=30.13608,31.66431»",
-        "projectHint": "Value Medical City",
-        "active": true,
-        "createdAt": "2026-12-17T10:30:00.000Z",
-        "updatedAt": "2026-12-17T10:30:00.000Z"
-      },
-      {
-        "id": "qa_location_all_projects",
-        "question": "ابعتلي لوكيشنات المشروعات / روابط خرائط جوجل للمشروعات",
-        "answer": "🗺️ روابط خرائط جوجل المباشرة لمشروعات VRE Developments وSmart Group:\n\n📍 القاهرة الجديدة والتجمع الخامس:\n• V Terrace Mall (أمام بوابة 4 AUC): https://www.google.com/maps/search/?api=1&query=30.01831,31.49648\n• Clavo Mall (القرنفل فيلات): https://www.google.com/maps/search/?api=1&query=30.04673,31.52392\n• Value Mall 2 (المستثمرين الجنوبية): https://www.google.com/maps/search/?api=1&query=29.98752,31.47945\n• بيت الوطن قطعة J 300 (الحي الثاني - منطقة ي Area J): https://www.google.com/maps/search/?api=1&query=30.065087,31.557825\n• بيت الوطن قطعة J 233 (الحي الثاني - منطقة ي Area J): https://www.google.com/maps/search/?api=1&query=30.063931,31.558689\n\n📍 مدينة الشروق:\n• Value Medical City - VMC: https://www.google.com/maps/search/?api=1&query=30.13608,31.66431\n• Town Center 1 (طريق الشباب - أمام نادي جرين هيلز): https://www.google.com/maps/search/?api=1&query=30.16391,31.63849\n• Town Center 2 (محور جنيفة): https://www.google.com/maps/search/?api=1&query=30.14000,31.66375\n• Value Mall 1 (دار مصر - سنترال الشروق 2): https://www.google.com/maps/search/?api=1&query=30.15647,31.64036\n• The Square Mall (محور الشهداء والسويس): https://www.google.com/maps/search/?api=1&query=30.14804,31.64419\n\n📍 المعادي وزهراء المعادي ومدينة نصر:\n• 7 Spot Mall (المعادي - شارع عمارات السابع): https://www.google.com/maps/search/?api=1&query=29.96795,31.32727\n• V Mall (زهراء المعادي - وادي دجلة والخمسين): https://www.google.com/maps/search/?api=1&query=29.95696,31.31892\n• Compound Maadi V (زهراء المعادي - الأوتوستراد): https://www.google.com/maps/search/?api=1&query=29.95533,31.30738\n• Medical Center 3 (مدينة نصر - مصطفى النحاس): https://www.google.com/maps/search/?api=1&query=30.05917,31.36844\n\n📲 كل رابط جاهز للنقر المباشر أو النسخ والمشاركة فوراً مع العميل.",
-        "projectHint": "عام",
-        "active": true,
-        "createdAt": "2026-12-17T10:30:00.000Z",
-        "updatedAt": "2026-12-17T10:30:00.000Z"
-      },
       {
         "id": "qa_how_are_you",
         "question": "عامل إيه؟ / إزيك؟ / أخبارك؟",
@@ -26359,6 +26382,15 @@
         "active": true,
         "createdAt": "2026-12-17T10:00:00.000Z",
         "updatedAt": "2026-12-17T10:00:00.000Z"
+      },
+      {
+        "id": "qa_market_status",
+        "question": "أخبار السوق إيه؟ / الدنيا عاملة إيه في العقارات؟",
+        "answer": "السوق دلوقتي بيتحرك في اتجاهين واضحين: الأول هو الاستلام الفوري أو المشروعات الشغالة (زي مولاتنا في المعادي ومدينة نصر والشروق) وده للعميل اللي عايز يشغل نشاطه فوراً أو يضمن عائد إيجاري يبدأ من اليوم الأول. والاتجاه الثاني هو الشراء تحت الإنشاء بأقساط مرنة تصل لـ 90 شهراً (زي تاون سنتر 2 وتيراس التجمع وسكوير) وده بيحقق أعلى نمو في قيمة رأس المال مع الاستفادة من فرق التضخم، بالإضافة لخصومات كاش تصل لـ 40%. لو بتفكر في حاجة معينة قولي ميزانيتك أو هدفك أقولك الأنسب.",
+        "projectHint": "عام",
+        "active": true,
+        "createdAt": "2026-12-16T16:00:00.000Z",
+        "updatedAt": "2026-12-16T16:00:00.000Z"
       },
       {
         "id": "qa_market_sluggish_or_active",
@@ -26460,13 +26492,40 @@
         "updatedAt": "2026-12-17T10:00:00.000Z"
       },
       {
-        "id": "qa_market_status",
-        "question": "أخبار السوق إيه؟ / الدنيا عاملة إيه في العقارات؟",
-        "answer": "السوق دلوقتي بيتحرك في اتجاهين واضحين: الأول هو الاستلام الفوري أو المشروعات الشغالة (زي مولاتنا في المعادي ومدينة نصر والشروق) وده للعميل اللي عايز يشغل نشاطه فوراً أو يضمن عائد إيجاري يبدأ من اليوم الأول. والاتجاه الثاني هو الشراء تحت الإنشاء بأقساط مرنة تصل لـ 90 شهراً (زي تاون سنتر 2 وتيراس التجمع وسكوير) وده بيحقق أعلى نمو في قيمة رأس المال مع الاستفادة من فرق التضخم، بالإضافة لخصومات كاش تصل لـ 40%. لو بتفكر في حاجة معينة قولي ميزانيتك أو هدفك أقولك الأنسب.",
+        "id": "qa_location_v_terrace",
+        "question": "لوكيشن V Terrace Mall / فين موقع تيراس التجمع؟ / ابعتلي لوكيشن تيراس",
+        "answer": "📍 موقع V Terrace Mall (التجمع الخامس - Golden Square):\n• اللوكيشن الدقيق: أمام بوابة 4 الجامعة الأمريكية (AUC) مباشرة على شارع التسعين الجنوبي.\n• المعالم المجاورة: بجوار Point 90 Mall و The Spot و Midtown و Waterway و Azad.\n🗺️ رابط خريطة جوجل المباشر:\nhttps://www.google.com/maps/search/?api=1&query=30.01831,31.49648\n\n📲 صيغة سريعة للإرسال للعميل:\n«📍 لوكيشن مشروع V Terrace Mall أمام بوابة 4 الجامعة الأمريكية:\nhttps://www.google.com/maps/search/?api=1&query=30.01831,31.49648»",
+        "projectHint": "V Terrace Mall",
+        "active": true,
+        "createdAt": "2026-12-17T10:30:00.000Z",
+        "updatedAt": "2026-12-17T10:30:00.000Z"
+      },
+      {
+        "id": "qa_location_clavo",
+        "question": "لوكيشن Clavo Mall / موقع كلافو فين؟ / ابعتلي لوكيشن كلافو",
+        "answer": "📍 موقع Clavo Mall (التجمع الخامس):\n• اللوكيشن الدقيق: قلب القرنفل فيلات بالتجمع الخامس بالقرب من التسعين الشمالي ومحور السادات ومول ووتر واي.\n🗺️ رابط خريطة جوجل المباشر:\nhttps://www.google.com/maps/search/?api=1&query=30.04673,31.52392\n\n📲 صيغة سريعة للإرسال للعميل:\n«📍 لوكيشن مشروع Clavo Mall بالقرنفل فيلات التجمع الخامس:\nhttps://www.google.com/maps/search/?api=1&query=30.04673,31.52392»",
+        "projectHint": "Clavo Mall",
+        "active": true,
+        "createdAt": "2026-12-17T10:30:00.000Z",
+        "updatedAt": "2026-12-17T10:30:00.000Z"
+      },
+      {
+        "id": "qa_location_vmc",
+        "question": "لوكيشن Value Medical City (VMC) / مكان المدينة الطبية بالشروق فين؟ / ابعتلي لوكيشن VMC",
+        "answer": "📍 موقع Value Medical City - VMC (مدينة الشروق):\n• اللوكيشن الدقيق: شرق مدينة الشروق بجوار Town Center 2 ومحور جنيفة مباشرة، ويخدم الشروق ومدينتي وهليوبوليس وبدر بإدارة المستشفى البريطاني وEHFS.\n🗺️ رابط خريطة جوجل المباشر:\nhttps://www.google.com/maps/search/?api=1&query=30.13608,31.66431\n\n📲 صيغة سريعة للإرسال للعميل:\n«📍 لوكيشن مجمع Value Medical City بالشروق:\nhttps://www.google.com/maps/search/?api=1&query=30.13608,31.66431»",
+        "projectHint": "Value Medical City",
+        "active": true,
+        "createdAt": "2026-12-17T10:30:00.000Z",
+        "updatedAt": "2026-12-17T10:30:00.000Z"
+      },
+      {
+        "id": "qa_location_all_projects",
+        "question": "ابعتلي لوكيشنات المشروعات / روابط خرائط جوجل للمشروعات",
+        "answer": "🗺️ روابط خرائط جوجل المباشرة لمشروعات VRE Developments وSmart Group:\n\n📍 القاهرة الجديدة والتجمع الخامس:\n• V Terrace Mall (أمام بوابة 4 AUC): https://www.google.com/maps/search/?api=1&query=30.01831,31.49648\n• Clavo Mall (القرنفل فيلات): https://www.google.com/maps/search/?api=1&query=30.04673,31.52392\n• Value Mall 2 (المستثمرين الجنوبية): https://www.google.com/maps/search/?api=1&query=29.98752,31.47945\n• بيت الوطن قطعة J 300 (الحي الثاني - منطقة ي Area J): https://www.google.com/maps/search/?api=1&query=30.065087,31.557825\n• بيت الوطن قطعة J 233 (الحي الثاني - منطقة ي Area J): https://www.google.com/maps/search/?api=1&query=30.063931,31.558689\n\n📍 مدينة الشروق:\n• Value Medical City - VMC: https://www.google.com/maps/search/?api=1&query=30.13608,31.66431\n• Town Center 1 (طريق الشباب - أمام نادي جرين هيلز): https://www.google.com/maps/search/?api=1&query=30.16391,31.63849\n• Town Center 2 (محور جنيفة): https://www.google.com/maps/search/?api=1&query=30.14000,31.66375\n• Value Mall 1 (دار مصر - سنترال الشروق 2): https://www.google.com/maps/search/?api=1&query=30.15647,31.64036\n• The Square Mall (محور الشهداء والسويس): https://www.google.com/maps/search/?api=1&query=30.14804,31.64419\n\n📍 المعادي وزهراء المعادي ومدينة نصر:\n• 7 Spot Mall (المعادي - شارع عمارات السابع): https://www.google.com/maps/search/?api=1&query=29.96795,31.32727\n• V Mall (زهراء المعادي - وادي دجلة والخمسين): https://www.google.com/maps/search/?api=1&query=29.95696,31.31892\n• Compound Maadi V (زهراء المعادي - الأوتوستراد): https://www.google.com/maps/search/?api=1&query=29.95533,31.30738\n• Medical Center 3 (مدينة نصر - مصطفى النحاس): https://www.google.com/maps/search/?api=1&query=30.05917,31.36844\n\n📲 كل رابط جاهز للنقر المباشر أو النسخ والمشاركة فوراً مع العميل.",
         "projectHint": "عام",
         "active": true,
-        "createdAt": "2026-12-16T16:00:00.000Z",
-        "updatedAt": "2026-12-16T16:00:00.000Z"
+        "createdAt": "2026-12-17T10:30:00.000Z",
+        "updatedAt": "2026-12-17T10:30:00.000Z"
       }
     ],
     "unitOverrides": [

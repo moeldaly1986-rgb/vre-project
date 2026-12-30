@@ -136,7 +136,7 @@
       "code": "02",
       "nameAr": "Town Center (1)",
       "nameEn": "Town Center (1)",
-      "type": "تجاري - إداري",
+      "type": "تجاري وإداري وطبي",
       "floors": {
         "hasGround": true,
         "upperFloors": 3,
@@ -263,19 +263,27 @@
       "galleryImages": [],
       "floorDetails": {
         "basement-1": {
-          "planImageUrl": "/assets/floors/proj-02/basement-1.jpg"
+          "planImageUrl": "./assets/floors/proj-02/basement-1.jpg",
+          "activity": "جراج وخدمات"
         },
         "ground": {
-          "planImageUrl": "/assets/floors/proj-02/ground.jpg"
+          "planImageUrl": "./assets/floors/proj-02/ground.jpg",
+          "activity": "تجاري"
         },
         "upper-1": {
-          "planImageUrl": "/assets/floors/proj-02/upper-1.jpg"
+          "planImageUrl": "./assets/floors/proj-02/upper-1.jpg",
+          "activity": "تجاري"
         },
         "upper-2": {
-          "planImageUrl": "/assets/floors/proj-02/upper-2.jpg"
+          "planImageUrl": "./assets/floors/proj-02/upper-2.jpg",
+          "activity": "ميكس (إداري - طبي)"
         },
         "upper-3": {
-          "planImageUrl": "/assets/floors/proj-02/upper-3.jpg"
+          "planImageUrl": "./assets/floors/proj-02/upper-3.jpg",
+          "activity": "ميكس (إداري - طبي)"
+        },
+        "basement-2": {
+          "activity": "جراج وخدمات"
         }
       },
       "unitsLink": "",
@@ -287,7 +295,7 @@
       "code": "03",
       "nameAr": "Town Center (2)",
       "nameEn": "Town Center (2)",
-      "type": "تجاري - إداري",
+      "type": "تجاري وإداري وطبي",
       "floors": {
         "hasGround": true,
         "upperFloors": 4,
@@ -351,7 +359,7 @@
       "totalUnits": "108 وحدة متاحة حالياً",
       "startingPrice": "تبدأ من 2,518,462 ج.م",
       "imageUrl": "./assets/projects/img_6.webp",
-      "summary": "مول تجاري متكامل في مدينة الشروق على محور جنيفة بمساحات تجارية وتراسات متنوعة وأنظمة سداد تصل إلى 90 شهراً.",
+      "summary": "مول تجاري وإداري وطبي متكامل في مدينة الشروق على محور جنيفة بمساحات تجارية وتراسات متنوعة وأنظمة سداد تصل إلى 90 شهراً.",
       "overview": "يقع مشروع تاون سنتر (2) — Town Center (2) في موقع مميز بمدينة الشروق على محور جنيفة، ويوفر 52 وحدة تجارية متاحة في الدورين الأرضي والأول بمساحات وتراسات متنوعة وأنظمة سداد مرنة تبدأ من 0% مقدم حتى 90 شهراً وخصم كاش 40%.",
       "units": [
         {
@@ -427,19 +435,27 @@
       "galleryImages": [],
       "floorDetails": {
         "ground": {
-          "planImageUrl": "/assets/floors/proj-03/ground.jpg"
+          "planImageUrl": "./assets/floors/proj-03/ground.jpg",
+          "activity": "تجاري"
         },
         "upper-1": {
-          "planImageUrl": "/assets/floors/proj-03/upper-1.jpg"
+          "planImageUrl": "./assets/floors/proj-03/upper-1.jpg",
+          "activity": "تجاري"
         },
         "upper-2": {
-          "planImageUrl": "/assets/floors/proj-03/upper-2.jpg"
+          "planImageUrl": "./assets/floors/proj-03/upper-2.jpg",
+          "activity": "تجاري"
         },
         "upper-3": {
-          "planImageUrl": "/assets/floors/proj-03/upper-3.jpg"
+          "planImageUrl": "./assets/floors/proj-03/upper-3.jpg",
+          "activity": "ميكس (إداري - طبي)"
         },
         "upper-4": {
-          "planImageUrl": "/assets/floors/proj-03/upper-4.jpg"
+          "planImageUrl": "./assets/floors/proj-03/upper-4.jpg",
+          "activity": "ميكس (إداري - طبي)"
+        },
+        "basement-1": {
+          "activity": "جراج وخدمات"
         }
       },
       "unitsLink": "",
@@ -451,7 +467,7 @@
       "code": "04",
       "nameAr": "VALUE MALL (1) ElSherok City",
       "nameEn": "VALUE MALL (1) ElSherok City",
-      "type": "تجاري وإداري وطبي",
+      "type": "تجاري",
       "floors": {
         "hasGround": true,
         "upperFloors": 2,
@@ -561,16 +577,20 @@
       "galleryImages": [],
       "floorDetails": {
         "basement-1": {
-          "planImageUrl": "/assets/floors/proj-04/basement-1.jpg"
+          "planImageUrl": "./assets/floors/proj-04/basement-1.jpg",
+          "activity": "جراج وخدمات"
         },
         "ground": {
-          "planImageUrl": "/assets/floors/proj-04/ground.jpg"
+          "planImageUrl": "./assets/floors/proj-04/ground.jpg",
+          "activity": "تجاري"
         },
         "upper-1": {
-          "planImageUrl": "/assets/floors/proj-04/upper-1.jpg"
+          "planImageUrl": "./assets/floors/proj-04/upper-1.jpg",
+          "activity": "تجاري"
         },
         "upper-2": {
-          "planImageUrl": "/assets/floors/proj-04/upper-2.jpg"
+          "planImageUrl": "./assets/floors/proj-04/upper-2.jpg",
+          "activity": "تجاري"
         }
       },
       "unitsLink": "",
@@ -582,7 +602,7 @@
       "code": "05",
       "nameAr": "VALUE MEDICAL CITY (VMC)",
       "nameEn": "VALUE MEDICAL CITY (VMC)",
-      "type": "إداري - طبي",
+      "type": "تجاري - طبي",
       "floors": {
         "hasGround": true,
         "upperFloors": 4,
@@ -722,19 +742,27 @@
       "galleryImages": [],
       "floorDetails": {
         "ground": {
-          "planImageUrl": "/assets/floors/proj-05/ground.jpg"
+          "planImageUrl": "./assets/floors/proj-05/ground.jpg",
+          "activity": "تجاري"
         },
         "upper-1": {
-          "planImageUrl": "/assets/floors/proj-05/upper-1.jpg"
+          "planImageUrl": "./assets/floors/proj-05/upper-1.jpg",
+          "activity": "طبي"
         },
         "upper-2": {
-          "planImageUrl": "/assets/floors/proj-05/upper-2.jpg"
+          "planImageUrl": "./assets/floors/proj-05/upper-2.jpg",
+          "activity": "طبي"
         },
         "upper-3": {
-          "planImageUrl": "/assets/floors/proj-05/upper-3.jpg"
+          "planImageUrl": "./assets/floors/proj-05/upper-3.jpg",
+          "activity": "طبي"
         },
         "upper-4": {
-          "planImageUrl": "/assets/floors/proj-05/upper-4.jpg"
+          "planImageUrl": "./assets/floors/proj-05/upper-4.jpg",
+          "activity": "طبي"
+        },
+        "basement-1": {
+          "activity": "جراج وخدمات"
         }
       },
       "unitsLink": "",
@@ -886,19 +914,27 @@
       "galleryImages": [],
       "floorDetails": {
         "ground": {
-          "planImageUrl": "/assets/floors/proj-06/ground.jpg"
+          "planImageUrl": "./assets/floors/proj-06/ground.jpg",
+          "activity": "تجاري"
         },
         "upper-1": {
-          "planImageUrl": "/assets/floors/proj-06/upper-1.jpg"
+          "planImageUrl": "./assets/floors/proj-06/upper-1.jpg",
+          "activity": "تجاري"
         },
         "upper-2": {
-          "planImageUrl": "/assets/floors/proj-06/upper-2.jpg"
+          "planImageUrl": "./assets/floors/proj-06/upper-2.jpg",
+          "activity": "تجاري"
         },
         "upper-3": {
-          "planImageUrl": "/assets/floors/proj-06/upper-3.jpg"
+          "planImageUrl": "./assets/floors/proj-06/upper-3.jpg",
+          "activity": "ميكس (إداري - طبي)"
         },
         "upper-4": {
-          "planImageUrl": "/assets/floors/proj-06/upper-4.jpg"
+          "planImageUrl": "./assets/floors/proj-06/upper-4.jpg",
+          "activity": "ميكس (إداري - طبي)"
+        },
+        "basement-1": {
+          "activity": "جراج وخدمات"
         }
       },
       "unitsLink": "",
@@ -910,7 +946,7 @@
       "code": "01",
       "nameAr": "VALUE MALL (2) New Cairo",
       "nameEn": "VALUE MALL (2) New Cairo",
-      "type": "تجاري وإداري وطبي",
+      "type": "تجاري - إداري",
       "floors": {
         "hasGround": true,
         "upperFloors": 3,
@@ -921,31 +957,37 @@
         {
           "labelEn": "Roof",
           "labelAr": "الروف",
-          "yPercent": 12,
+          "yPercent": 10,
           "kind": "roof"
+        },
+        {
+          "labelEn": "3rd Floor",
+          "labelAr": "الدور الثالث",
+          "yPercent": 21,
+          "kind": "upper"
         },
         {
           "labelEn": "2nd Floor",
           "labelAr": "الدور الثاني",
-          "yPercent": 25,
+          "yPercent": 33,
           "kind": "upper"
         },
         {
           "labelEn": "1st Floor",
           "labelAr": "الدور الأول",
-          "yPercent": 40,
+          "yPercent": 45,
           "kind": "upper"
         },
         {
           "labelEn": "Ground (G)",
           "labelAr": "الدور الأرضي",
-          "yPercent": 56,
+          "yPercent": 58,
           "kind": "ground"
         },
         {
           "labelEn": "1 Basement",
           "labelAr": "البيزمنت",
-          "yPercent": 74,
+          "yPercent": 75,
           "kind": "basement"
         }
       ],
@@ -1023,10 +1065,21 @@
       "galleryImages": [],
       "floorDetails": {
         "ground": {
-          "planImageUrl": "/assets/floors/nc-01/ground.jpg"
+          "planImageUrl": "./assets/floors/nc-01/ground.jpg",
+          "activity": "تجاري"
         },
         "upper-3": {
-          "planImageUrl": "/assets/floors/nc-01/upper-3.jpg"
+          "planImageUrl": "./assets/floors/nc-01/upper-3.jpg",
+          "activity": "إداري"
+        },
+        "upper-1": {
+          "activity": "تجاري"
+        },
+        "upper-2": {
+          "activity": "تجاري"
+        },
+        "basement-1": {
+          "activity": "جراج وخدمات"
         }
       },
       "unitsLink": "",
@@ -1157,13 +1210,13 @@
       "galleryImages": [],
       "floorDetails": {
         "ground": {
-          "planImageUrl": "/assets/floors/nc-02/ground.jpg"
+          "planImageUrl": "./assets/floors/nc-02/ground.jpg"
         },
         "upper-1": {
-          "planImageUrl": "/assets/floors/nc-02/upper-1.jpg"
+          "planImageUrl": "./assets/floors/nc-02/upper-1.jpg"
         },
         "upper-3": {
-          "planImageUrl": "/assets/floors/nc-02/upper-3.jpg"
+          "planImageUrl": "./assets/floors/nc-02/upper-3.jpg"
         }
       },
       "unitsLink": "",
@@ -1447,11 +1500,11 @@
       "code": "01",
       "nameAr": "V Mall ZAHRAA",
       "nameEn": "V Mall ZAHRAA",
-      "type": "تجاري - إداري",
+      "type": "تجاري وإداري وطبي",
       "floors": {
         "hasGround": true,
         "upperFloors": 4,
-        "basements": 1
+        "basements": 2
       },
       "floorsDiagramImageUrl": "./assets/projects/img_29.webp",
       "floorsDiagramCallouts": [
@@ -1590,19 +1643,30 @@
       "galleryImages": [],
       "floorDetails": {
         "ground": {
-          "planImageUrl": "/assets/floors/md-01/ground.jpg"
+          "planImageUrl": "./assets/floors/md-01/ground.jpg",
+          "activity": "تجاري"
         },
         "upper-1": {
-          "planImageUrl": "/assets/floors/md-01/upper-1.jpg"
+          "planImageUrl": "./assets/floors/md-01/upper-1.jpg",
+          "activity": "تجاري"
         },
         "upper-2": {
-          "planImageUrl": "/assets/floors/md-01/upper-2.jpg"
+          "planImageUrl": "./assets/floors/md-01/upper-2.jpg",
+          "activity": "تجاري"
         },
         "upper-3": {
-          "planImageUrl": "/assets/floors/md-01/upper-3.jpg"
+          "planImageUrl": "./assets/floors/md-01/upper-3.jpg",
+          "activity": "ميكس (إداري - طبي)"
         },
         "upper-4": {
-          "planImageUrl": "/assets/floors/md-01/upper-4.jpg"
+          "planImageUrl": "./assets/floors/md-01/upper-4.jpg",
+          "activity": "ميكس (إداري - طبي)"
+        },
+        "basement-1": {
+          "activity": "جراج وخدمات"
+        },
+        "basement-2": {
+          "activity": "جراج وخدمات"
         }
       },
       "unitsLink": "",
@@ -1738,10 +1802,10 @@
       "code": "01",
       "nameAr": "Medical Center 3",
       "nameEn": "Medical Center 3",
-      "type": "إداري - طبي",
+      "type": "تجاري - طبي",
       "floors": {
         "hasGround": true,
-        "upperFloors": 3,
+        "upperFloors": 5,
         "basements": 1
       },
       "brands": [],
@@ -1753,27 +1817,27 @@
       "completionPercent": 100,
       "deliveryYear": "01/07/2026 (فوري)",
       "landArea": "قيد التحديث",
-      "totalUnits": "16 وحدة متاحة حالياً",
+      "totalUnits": "15 وحدة متاحة + 1 محجوزة",
       "startingPrice": "تبدأ من 4,586,400 ج.م",
-      "imageUrl": "./assets/projects/img_20.webp",
+      "imageUrl": "./assets/projects/mc3_facade.jpg",
       "summary": "مركز طبي وتجاري متكامل في الحي الثامن بمدينة نصر (فرع Smart Group) يضم وحدات تجارية استلام فوري وعيادات طبية استلام 01/07/2026.",
-      "overview": "يُعد ميديكال سنتر 3 / Medical Center New بالحي الثامن بمدينة نصر (فرع Smart Group) مركزاً طبياً وتجارياً متخصصاً يضم 7 عيادات طبية متاحة (47–50 م²) و4 وحدات تجارية استلام فوري (57–118 م²) بالإضافة إلى وحدة ريسيل مميزة بالدور الأول.",
+      "overview": "يُعد ميديكال سنتر 3 / Medical Center 3 بالحي الثامن بمدينة نصر (فرع Smart Group) مركزاً طبياً وتجارياً متخصصاً يضم 11 عيادة طبية بالدور الأرضي (10 متاحة منها 6 مؤجرة بعائد فوري، ووحدة CL 4 محجوزة)، وعيادة بالدور الخامس (وحدة 56 بمساحة 124 م²)، و4 وحدات تجارية استلام فوري بالدور الأرضي (57–118 م²).",
       "units": [
         {
           "label": "طبي — الأرضي",
           "floor": "الأرضي",
           "activity": "طبي",
           "areaRange": "من 47 م² إلى 57 م²",
-          "rooms": "أكواد مثل: CL 1، CL 2، CL 3، CL 4، CL 5 (+6 وحدة) · كاش يبدأ من 4,372,080 ج.م · شامل الجراج",
+          "rooms": "الأكواد: CL 1، CL 2، CL 3، CL 4 (محجوزة)، CL 5، CL 6، CL 9، CL 10، CL 11، CL 12، CL 13 · كاش يبدأ من 4,372,080 ج.م · شامل الجراج",
           "priceFrom": "من 4,586,400 ج.م إلى 5,886,000 ج.م",
-          "availability": "11 وحدة متاحة"
+          "availability": "10 متاحة + 1 محجوزة (CL 4)"
         },
         {
           "label": "طبي — الخامس",
           "floor": "الخامس",
           "activity": "طبي",
           "areaRange": "124 م²",
-          "rooms": "الأكواد: 56.0 · كاش يبدأ من 11,255,400 ج.م · شامل الجراج",
+          "rooms": "الأكواد: 56 · كاش 11,255,400 ج.م · شامل الجراج",
           "priceFrom": "11,832,000 ج.م",
           "availability": "1 وحدة متاحة"
         },
@@ -1784,14 +1848,14 @@
           "areaRange": "من 57 م² إلى 118 م²",
           "rooms": "الأكواد: SH 4، SH 5، SH 6، SH 11 · كاش يبدأ من 12,535,392 ج.م · شامل الجراج",
           "priceFrom": "من 13,179,360 ج.م إلى 23,226,760 ج.م",
-          "availability": "4 وحدة متاحة"
+          "availability": "4 وحدات متاحة"
         },
         {
           "label": "فرصة استثمارية مؤجرة — وحدة CL 1 (الأرضي)",
           "floor": "الأرضي",
           "activity": "طبي",
           "areaRange": "57 م²",
-          "rooms": "Rented",
+          "rooms": "متأجرة بـ 20,500",
           "priceFrom": "5,886,000 ج.م",
           "availability": "متاحة (مؤجرة بعائد)",
           "isSpecial": true,
@@ -1802,19 +1866,41 @@
           "floor": "الأرضي",
           "activity": "طبي",
           "areaRange": "57 م²",
-          "rooms": "Rented",
+          "rooms": "متأجرة بـ 20,500",
           "priceFrom": "5,886,000 ج.م",
           "availability": "متاحة (مؤجرة بعائد)",
           "isSpecial": true,
           "specialBadge": "مؤجرة بعائد فوري"
         },
         {
-          "label": "فرصة استثمارية مؤجرة — وحدة CL 8 (الأرضي)",
+          "label": "فرصة استثمارية مؤجرة — وحدة CL 9 (الأرضي)",
           "floor": "الأرضي",
           "activity": "طبي",
           "areaRange": "47 م²",
-          "rooms": "Rented",
-          "priceFrom": "4,840,200 ج.م",
+          "rooms": "متأجرة",
+          "priceFrom": "4,750,900 ج.م",
+          "availability": "متاحة (مؤجرة بعائد)",
+          "isSpecial": true,
+          "specialBadge": "مؤجرة بعائد فوري"
+        },
+        {
+          "label": "فرصة استثمارية مؤجرة — وحدة CL 10 (الأرضي)",
+          "floor": "الأرضي",
+          "activity": "طبي",
+          "areaRange": "47 م²",
+          "rooms": "متأجرة بـ 20,500",
+          "priceFrom": "4,906,000 ج.م",
+          "availability": "متاحة (مؤجرة بعائد)",
+          "isSpecial": true,
+          "specialBadge": "مؤجرة بعائد فوري"
+        },
+        {
+          "label": "فرصة استثمارية مؤجرة — وحدة CL 11 (الأرضي)",
+          "floor": "الأرضي",
+          "activity": "طبي",
+          "areaRange": "47 م²",
+          "rooms": "متأجرة بـ 20,500",
+          "priceFrom": "4,906,000 ج.م",
           "availability": "متاحة (مؤجرة بعائد)",
           "isSpecial": true,
           "specialBadge": "مؤجرة بعائد فوري"
@@ -1824,7 +1910,7 @@
           "floor": "الأرضي",
           "activity": "طبي",
           "areaRange": "47 م²",
-          "rooms": "Rented",
+          "rooms": "متأجرة بـ 20,500",
           "priceFrom": "4,906,000 ج.م",
           "availability": "متاحة (مؤجرة بعائد)",
           "isSpecial": true,
@@ -1832,12 +1918,12 @@
         }
       ],
       "paymentPlan": {
-        "downPayment": "مقدم 35%",
-        "installmentYears": "حتى 2.5 سنوات (30 شهر) · خصم كاش 5%",
-        "finishing": "تجاري استلام فوري · عيادات 01/07/2026",
+        "downPayment": "35% (12 شهر) · 50% (18 شهر) · 65% (24 شهر)",
+        "installmentYears": "حتى سنتين (24 شهر) · خصم كاش 5%",
+        "finishing": "استلام فوري (العيادات والتجاري)",
         "maintenance": "7%"
       },
-      "unitsNotes": "تنبيه هام (Medical Center 3): العيادات CL 1, CL 2, CL 8, CL 13 مؤجرة بالفعل (Rented) وتُباع بعقد الإيجار القائم بعائد إيجاري فوري.\nأنظمة السداد المعتمدة: العيادات والتجاري (استلام فوري - شغال): العيادات: 35% مقدم 12 شهر / 50% 18 شهر / 65% 24 شهر | التجاري: 35% 18 شهر / 50% 24 شهر / 65% 30 شهر\nوديعة الصيانة: 7%",
+      "unitsNotes": "تنبيه هام (Medical Center 3): العيادات CL 1, CL 2, CL 9, CL 10, CL 11, CL 13 مؤجرة بالفعل وتُباع بعقد الإيجار القائم بعائد إيجاري فوري (CL 1, 2, 10, 11, 13 متأجرة بـ 20,500). والوحدة CL 4 محجوزة حالياً.\nأنظمة السداد المعتمدة (للعيادات والتجاري): 35% مقدم - 12 شهر | 50% مقدم - 18 شهر | 65% مقدم - 24 شهر · خصم الكاش 5%\nوديعة الصيانة: 7%",
       "amenities": [
         "مصاعد طبية واسعة مطابقة لمعايير وزارة الصحة",
         "معامل تحاليل ومراكز أشعة وصيدلية بالمركز",
@@ -1859,9 +1945,81 @@
         }
       ],
       "managementCompany": "Afaq (آفاق للإدارة والتشغيل)",
-      "floorsDiagramImageUrl": "",
+      "floorsDiagramImageUrl": "./assets/projects/mc3_floors_diagram.jpg",
       "galleryImages": [],
-      "floorDetails": {},
+      "floorDetails": {
+        "ground": {
+          "activity": "تجاري"
+        },
+        "upper-1": {
+          "activity": "طبي"
+        },
+        "upper-2": {
+          "activity": "طبي"
+        },
+        "upper-3": {
+          "activity": "طبي"
+        },
+        "upper-4": {
+          "activity": "طبي"
+        },
+        "upper-5": {
+          "activity": "طبي"
+        },
+        "basement-1": {
+          "activity": "جراج وخدمات"
+        }
+      },
+      "floorsDiagramCallouts": [
+        {
+          "labelEn": "Roof",
+          "labelAr": "الروف",
+          "yPercent": 14.5,
+          "kind": "roof"
+        },
+        {
+          "labelEn": "5th Floor",
+          "labelAr": "الدور الخامس",
+          "yPercent": 22.5,
+          "kind": "upper"
+        },
+        {
+          "labelEn": "4th Floor",
+          "labelAr": "الدور الرابع",
+          "yPercent": 30.2,
+          "kind": "upper"
+        },
+        {
+          "labelEn": "3rd Floor",
+          "labelAr": "الدور الثالث",
+          "yPercent": 38,
+          "kind": "upper"
+        },
+        {
+          "labelEn": "2nd Floor",
+          "labelAr": "الدور الثاني",
+          "yPercent": 46.2,
+          "kind": "upper"
+        },
+        {
+          "labelEn": "1st Floor",
+          "labelAr": "الدور الأول",
+          "yPercent": 54.6,
+          "kind": "upper"
+        },
+        {
+          "labelEn": "Ground (G)",
+          "labelAr": "الدور الأرضي",
+          "yPercent": 66,
+          "kind": "ground"
+        },
+        {
+          "labelEn": "1 Basement",
+          "labelAr": "البيزمنت",
+          "yPercent": 80.5,
+          "kind": "basement"
+        }
+      ],
       "unitsLink": "",
       "googleMapsUrl": ""
     },
@@ -1922,19 +2080,19 @@
         },
         "upper-3": {
           "activity": "إداري",
-          "planImageUrl": "/assets/floors/other-nc-01/upper-3.jpg"
+          "planImageUrl": "./assets/floors/other-nc-01/upper-3.jpg"
         },
         "upper-2": {
           "activity": "إداري",
-          "planImageUrl": "/assets/floors/other-nc-01/upper-2.jpg"
+          "planImageUrl": "./assets/floors/other-nc-01/upper-2.jpg"
         },
         "upper-1": {
           "activity": "تجاري",
-          "planImageUrl": "/assets/floors/other-nc-01/upper-1.jpg"
+          "planImageUrl": "./assets/floors/other-nc-01/upper-1.jpg"
         },
         "ground": {
           "activity": "تجاري",
-          "planImageUrl": "/assets/floors/other-nc-01/ground.jpg"
+          "planImageUrl": "./assets/floors/other-nc-01/ground.jpg"
         },
         "basement-1": {
           "activity": "جراج"
