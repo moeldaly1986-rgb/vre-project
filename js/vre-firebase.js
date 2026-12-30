@@ -275,7 +275,8 @@ function applyUnitOverridesToMemory() {
 
 function applyProjectOverridesToMemory() {
   const list = Array.isArray(window.OFFLINE_VRE_CATALOG) ? window.OFFLINE_VRE_CATALOG : [];
-  if (!list.length || !projectOverridesMap.size) return;
+  const liveList = typeof window.__VRE_GET_LIVE_PROJECTS__ === 'function' ? (window.__VRE_GET_LIVE_PROJECTS__() || []) : [];
+  if (!projectOverridesMap.size) return;
   let changed = false;
   list.forEach((p) => {
     const pid = sanitizeId(p.id || p.nameEn || p.nameAr);
@@ -284,9 +285,28 @@ function applyProjectOverridesToMemory() {
     if (typeof ov.nameAr === 'string' && ov.nameAr && p.nameAr !== ov.nameAr) { p.nameAr = ov.nameAr; changed = true; }
     if (typeof ov.nameEn === 'string' && ov.nameEn && p.nameEn !== ov.nameEn) { p.nameEn = ov.nameEn; changed = true; }
     if (typeof ov.note === 'string' && p.note !== ov.note) { p.note = ov.note; changed = true; }
+    if (typeof ov.managementCompany === 'string' && p.facilityOperator !== ov.managementCompany) { p.facilityOperator = ov.managementCompany; changed = true; }
+    if (typeof ov.brochureUrl === 'string' && p.brochureUrl !== ov.brochureUrl) { p.brochureUrl = ov.brochureUrl; changed = true; }
+  });
+  liveList.forEach((lp) => {
+    if (!lp) return;
+    const pid = sanitizeId(lp.id || lp.nameEn || lp.nameAr);
+    const ov = projectOverridesMap.get(pid);
+    if (!ov) return;
+    if (typeof ov.nameAr === 'string' && ov.nameAr && lp.nameAr !== ov.nameAr) { lp.nameAr = ov.nameAr; changed = true; }
+    if (typeof ov.nameEn === 'string' && ov.nameEn && lp.nameEn !== ov.nameEn) { lp.nameEn = ov.nameEn; changed = true; }
+    if (typeof ov.managementCompany === 'string' && lp.managementCompany !== ov.managementCompany) { lp.managementCompany = ov.managementCompany; changed = true; }
+    if (typeof ov.brochureUrl === 'string' && lp.brochureUrl !== ov.brochureUrl) { lp.brochureUrl = ov.brochureUrl; changed = true; }
+    if (typeof ov.brochureFileName === 'string' && lp.brochureFileName !== ov.brochureFileName) { lp.brochureFileName = ov.brochureFileName; changed = true; }
   });
   if (changed && typeof window.__VRE_SYNC_CLOUD_UI__ === 'function') {
     window.__VRE_SYNC_CLOUD_UI__();
+  }
+  if (changed && typeof window.__VRE_REFRESH_DETAIL_BROCHURE_BTN__ === 'function') {
+    window.__VRE_REFRESH_DETAIL_BROCHURE_BTN__();
+  }
+  if (changed && typeof window.__VRE_REFRESH_UB_BROCHURE_BTN__ === 'function') {
+    window.__VRE_REFRESH_UB_BROCHURE_BTN__();
   }
 }
 
@@ -1245,6 +1265,80 @@ async function deleteBrainSynonymInCloud(rawId) {
   });
 }
 
+async function saveProjectOverrideToCloud(projIdOrObj, patch) {
+  if (!(await requireAdminWrite())) return;
+  const rawId = typeof projIdOrObj === 'string'
+    ? projIdOrObj
+    : ((projIdOrObj && (projIdOrObj.id || projIdOrObj.nameEn || projIdOrObj.nameAr)) || '');
+  const projectId = sanitizeId(rawId);
+  if (!projectId) return;
+  const payload = {
+    projectId,
+    updatedBy: auth.currentUser.uid,
+    updatedAt: serverTimestamp(),
+  };
+  if (patch && typeof patch.nameAr === 'string') payload.nameAr = patch.nameAr.slice(0, 120);
+  if (patch && typeof patch.nameEn === 'string') payload.nameEn = patch.nameEn.slice(0, 120);
+  if (patch && typeof patch.district === 'string') payload.district = patch.district.slice(0, 120);
+  if (patch && typeof patch.city === 'string') payload.city = patch.city.slice(0, 120);
+  if (patch && typeof patch.note === 'string') payload.note = patch.note.slice(0, 1000);
+  if (patch && typeof patch.managementCompany === 'string') payload.managementCompany = patch.managementCompany.slice(0, 200);
+  if (patch && typeof patch.brochureUrl === 'string') {
+    const u = patch.brochureUrl.trim();
+    payload.brochureUrl = (u === '' || /^https:\/\//i.test(u)) ? u.slice(0, 1000) : '';
+  }
+  if (patch && typeof patch.brochureFileName === 'string') payload.brochureFileName = patch.brochureFileName.slice(0, 160);
+  if (patch && typeof patch.hidden === 'boolean') payload.hidden = patch.hidden;
+  await upsertDocSafe('project_overrides', projectId, payload);
+}
+
+async function logChatQuestionToCloud(question, snippet, unmatched) {
+  const q = String(question || '').trim().slice(0, 500);
+  if (q.length < 2) return;
+  const logId = ('log_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8)).slice(0, 120);
+  try {
+    await setDoc(doc(db, 'ai_chat_logs', logId), {
+      logId,
+      question: q,
+      snippet: String(snippet || '').trim().slice(0, 300),
+      unmatched: Boolean(unmatched),
+      resolved: false,
+      createdAt: serverTimestamp(),
+    });
+  } catch (err) {
+    console.warn('ai_chat_logs write skipped:', err && err.message);
+  }
+}
+
+async function listChatLogsFromCloud() {
+  if (!auth.currentUser || !currentProfile || currentProfile.role !== 'admin') return [];
+  try {
+    const snap = await getDocs(query(collection(db, 'ai_chat_logs'), limit(120)));
+    const rows = [];
+    snap.forEach((d) => rows.push(Object.assign({ id: d.id }, d.data())));
+    rows.sort((a, b) => {
+      const ta = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0;
+      const tb = b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0;
+      return tb - ta;
+    });
+    return rows;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'ai_chat_logs');
+    return [];
+  }
+}
+
+async function markChatLogResolvedInCloud(logId, resolved) {
+  if (!(await requireAdminWrite())) return;
+  const id = sanitizeId(logId);
+  if (!id) return;
+  try {
+    await updateDoc(doc(db, 'ai_chat_logs', id), { resolved: resolved !== false });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, 'ai_chat_logs/' + id);
+  }
+}
+
 window.__VRE_FIREBASE__ = {
   signOut: () => fbSignOut(auth),
   signInWithEmail: signInWithEmailHelper,
@@ -1252,6 +1346,7 @@ window.__VRE_FIREBASE__ = {
   saveUnitOverride,
   addUnit: addUnitToCloud,
   deleteUnit: deleteUnitInCloud,
+  saveProjectOverride: saveProjectOverrideToCloud,
   savePaymentPlan: savePaymentPlanToCloud,
   deletePaymentPlan: deletePaymentPlanInCloud,
   saveOperator: saveOperatorToCloud,
@@ -1264,6 +1359,9 @@ window.__VRE_FIREBASE__ = {
   deleteBrainQa: deleteBrainQaInCloud,
   saveBrainSynonym: saveBrainSynonymToCloud,
   deleteBrainSynonym: deleteBrainSynonymInCloud,
+  logChatQuestion: logChatQuestionToCloud,
+  listChatLogs: listChatLogsFromCloud,
+  markChatLogResolved: markChatLogResolvedInCloud,
   openUsersModal: () => {
     if (usersModal) usersModal.classList.add('open');
     loadUsersIntoModal();
