@@ -1,5 +1,5 @@
 {
-  "EXPORT_REVISION": "1798639439296",
+  "EXPORT_REVISION": "1798645324556",
   "OFFLINE_VRE_CATALOG": [
     {
       "id": "town-center-2",
@@ -6238,7 +6238,7 @@
       "maintenanceDue": "2027-12-01",
       "delivery": "12/2028",
       "cashDiscountPct": 35,
-      "facilityOperator": "Afaq (آفاق للإدارة والتشغيل)",
+      "facilityOperator": "مكانها شركة +A",
       "operatorTrackCount": 5,
       "paymentProfiles": {
         "commercial": {
